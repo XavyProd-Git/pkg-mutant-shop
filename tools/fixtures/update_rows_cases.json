@@ -1,0 +1,3908 @@
+{
+ "_README": [
+  "THE UPDATE ROWS BOTH LANES MUST GIVE (3.99.4). One table, two readers:",
+  "  tools/test_payloads.py runs every case through the PC lane, and tools/test_update_rows.py",
+  "  through the page. The PC lane is the companion's own /api/payloads/updates (lane \"pc\"",
+  "  without ?console=, lane \"console\" with it), its row bucketed with the drawer's rule below;",
+  "  the page is phbFromConsole / phbRowsFor / phbUpsBuckets (the console's own lane).",
+  "",
+  "A CASE",
+  "  id        stable name; page_side notes and test failures refer to it.",
+  "  lane      \"pc\": this PC's folder copy answers, no console asked (no ?console=). On the",
+  "            page: the catalogue item with nothing reported by the console.",
+  "            \"console\": one console's facts answer (GET /api/payloads/updates?console=<id>).",
+  "  item      the catalogue entry exactly as web/assets/payloads-catalog.json would carry it",
+  "            (have:true = this PC's folder holds a copy, with its version/size/sha256).",
+  "  console   null for lane pc. Otherwise what that console reported:",
+  "              apps       true: it listed its installed titles (false: it could not say);",
+  "              installed  a title's installed number (app.db app_ver) - absent: not installed;",
+  "              note       its release note for this item: a title's /data/pkg-mutant-shop/taken",
+  "                         note (PC: state.taken[TID]; page: cver[\"t\"+TID]) or a payload's note",
+  "                         beside its file (PC: state.have_v[stem]; page: cver[stem]);",
+  "              payload    {stem, size}: a payload file it holds in its payload folder (PC:",
+  "                         state.have[stem] = size; page: chave[stem] = true and",
+  "                         extra.csize[stem] = size). At the item's own size it IS this PC's",
+  "                         file: its bytes beat its note, and it is proven like this PC's copy",
+  "                         (the checksum when there are two, else the length).",
+  "  release   the newest release: tag, lane (\"github\", or \"direct\" for the item's own download",
+  "            page - pkg-zone - whose version names the build itself) and its assets",
+  "            ({name, size, digest}).",
+  "            A GITHUB RELEASE READ WITHOUT A TOKEN CARRIES NO SIZES. Without a token the app asks",
+  "            GitHub's own release page first (the API only after that page fails), and the page",
+  "            prints a rounded size, so EVERY asset's size is 0 there and only its sha256 digest",
+  "            (when the page shows one) can prove a copy. That is the shape the app meets by",
+  "            default. Cases whose id ends in -web have it; most have an API-shaped twin (size and",
+  "            digest) under the same id without -web. A length proof that works on the API shape",
+  "            cannot work on the page shape: hyperhen-own-length, itemz-no-note-size-proof and",
+  "            ps4mount-offer-asset-length give another bucket as -web, by necessity.",
+  "  expect    bucket  where the drawer puts the row: \"rows\" (a counted update), \"unsure\"",
+  "                    (\"Update to <tag>\": offered, not counted) or \"nowhere\";",
+  "            have    the row's have (both lanes);",
+  "            have_from / app_version   the PC row's fields (the page may word its own).",
+  "  expect_page   where the console's own lane differs BY DESIGN (a file only a PC can place).",
+  "",
+  "THE DRAWER'S RULE (phbUpsBuckets), applied to a row u:",
+  "  rows when u.newer; otherwise nowhere unless u.why is set (and no error); held =",
+  "  u.app_version || u.have; then, IN THIS ORDER: a cannot-compare row whose held IS its",
+  "  app_version is unsure (an app's own number is never ranked against a tag, so it is never",
+  "  \"equal\" to one either - RetroArch's 01.00 against v1.0.0); held the same release as the tag",
+  "  is nowhere; held newer than the tag is nowhere (a downgrade is never offered); else unsure."
+ ],
+ "schema": 1,
+ "cases": [
+  {
+   "id": "psflycast-behind",
+   "what": "installed 01.002.064 is v1.2, so v1.3.0 is an update",
+   "lane": "console",
+   "item": {
+    "id": "psflycast",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSFlyCast",
+    "title_id": "PPSA99247",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PSFlyCast",
+    "repo": "Press5elect/PSFlycast",
+    "param_is_tag": "major.minor",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.002.064"
+   },
+   "release": {
+    "tag": "v1.3.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PSFlyCast-v1.3.0.zip",
+      "size": 21985830,
+      "digest": "sha256:efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "1.2",
+    "have_from": "installed"
+   }
+  },
+  {
+   "id": "psflycast-same",
+   "what": "installed 01.003.079 IS v1.3.0",
+   "lane": "console",
+   "item": {
+    "id": "psflycast",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSFlyCast",
+    "title_id": "PPSA99247",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PSFlyCast",
+    "repo": "Press5elect/PSFlycast",
+    "param_is_tag": "major.minor",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.003.079"
+   },
+   "release": {
+    "tag": "v1.3.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PSFlyCast-v1.3.0.zip",
+      "size": 21985830,
+      "digest": "sha256:efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v1.3.0",
+    "have_from": "installed"
+   }
+  },
+  {
+   "id": "psflycast-updated-past-note",
+   "what": "the note says v1.2.0 but the app updated itself to 01.003.079",
+   "lane": "console",
+   "item": {
+    "id": "psflycast",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSFlyCast",
+    "title_id": "PPSA99247",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PSFlyCast",
+    "repo": "Press5elect/PSFlycast",
+    "param_is_tag": "major.minor",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.003.079",
+    "note": "v1.2.0"
+   },
+   "release": {
+    "tag": "v1.3.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PSFlyCast-v1.3.0.zip",
+      "size": 21985830,
+      "digest": "sha256:efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v1.3.0",
+    "have_from": "installed"
+   }
+  },
+  {
+   "id": "psflycast-patch",
+   "what": "01.003.079 against v1.3.1: only two numbers known, so 'Update to'",
+   "lane": "console",
+   "item": {
+    "id": "psflycast",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSFlyCast",
+    "title_id": "PPSA99247",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PSFlyCast",
+    "repo": "Press5elect/PSFlycast",
+    "param_is_tag": "major.minor",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.003.079"
+   },
+   "release": {
+    "tag": "v1.3.1",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PSFlyCast-v1.3.1.zip",
+      "size": 21985830,
+      "digest": "sha256:efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "1.3",
+    "have_from": "installed",
+    "app_version": "1.3"
+   }
+  },
+  {
+   "id": "psflycast-note-decides",
+   "what": "note v1.3.1 with 01.003.085: the same two numbers, the note decides",
+   "lane": "console",
+   "item": {
+    "id": "psflycast",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSFlyCast",
+    "title_id": "PPSA99247",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PSFlyCast",
+    "repo": "Press5elect/PSFlycast",
+    "param_is_tag": "major.minor",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.003.085",
+    "note": "v1.3.1"
+   },
+   "release": {
+    "tag": "v1.3.1",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PSFlyCast-v1.3.1.zip",
+      "size": 21985830,
+      "digest": "sha256:efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v1.3.1",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "psflycast-note-then-newer",
+   "what": "...and v1.3.2 after that note is an update",
+   "lane": "console",
+   "item": {
+    "id": "psflycast",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSFlyCast",
+    "title_id": "PPSA99247",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PSFlyCast",
+    "repo": "Press5elect/PSFlycast",
+    "param_is_tag": "major.minor",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.003.085",
+    "note": "v1.3.1"
+   },
+   "release": {
+    "tag": "v1.3.2",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PSFlyCast-v1.3.2.zip",
+      "size": 21985830,
+      "digest": "sha256:efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "v1.3.1",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "psflycast-ahead",
+   "what": "installed 01.004.000 against v1.3.0: ahead, never a downgrade",
+   "lane": "console",
+   "item": {
+    "id": "psflycast",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSFlyCast",
+    "title_id": "PPSA99247",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PSFlyCast",
+    "repo": "Press5elect/PSFlycast",
+    "param_is_tag": "major.minor",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.004.000"
+   },
+   "release": {
+    "tag": "v1.3.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PSFlyCast-v1.3.0.zip",
+      "size": 21985830,
+      "digest": "sha256:efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.4",
+    "have_from": "installed",
+    "app_version": ""
+   }
+  },
+  {
+   "id": "psflycast-pc-unpacked-ahead",
+   "what": "this PC unpacked v1.3.0; the newest is v1.2.9: ahead",
+   "lane": "pc",
+   "item": {
+    "id": "psflycast",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSFlyCast",
+    "title_id": "PPSA99247",
+    "shape": "folder",
+    "ext": ".zip",
+    "asset": "PSFlyCast",
+    "repo": "Press5elect/PSFlycast",
+    "param_is_tag": "major.minor",
+    "have": true,
+    "offer": false,
+    "version": "v1.3.0",
+    "version_from": "release",
+    "size": 50000000,
+    "sha256": "",
+    "app_version": "01.003.079"
+   },
+   "console": null,
+   "release": {
+    "tag": "v1.2.9",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PSFlyCast-v1.2.9.zip",
+      "size": 21985830,
+      "digest": "sha256:efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v1.3.0",
+    "have_from": "release",
+    "app_version": ""
+   }
+  },
+  {
+   "id": "psflycast-pc-param-same",
+   "what": "this PC's hand-placed copy says 01.003.079 = v1.3.0",
+   "lane": "pc",
+   "item": {
+    "id": "psflycast",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSFlyCast",
+    "title_id": "PPSA99247",
+    "shape": "folder",
+    "ext": ".zip",
+    "asset": "PSFlyCast",
+    "repo": "Press5elect/PSFlycast",
+    "param_is_tag": "major.minor",
+    "have": true,
+    "offer": false,
+    "version": "01.003.079",
+    "version_from": "param",
+    "size": 50000000,
+    "sha256": "",
+    "app_version": "01.003.079"
+   },
+   "console": null,
+   "release": {
+    "tag": "v1.3.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PSFlyCast-v1.3.0.zip",
+      "size": 21985830,
+      "digest": "sha256:efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v1.3.0",
+    "have_from": "param"
+   }
+  },
+  {
+   "id": "psflycast-pc-param-patch",
+   "what": "...against v1.3.1 it cannot tell: 'Update to'",
+   "lane": "pc",
+   "item": {
+    "id": "psflycast",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSFlyCast",
+    "title_id": "PPSA99247",
+    "shape": "folder",
+    "ext": ".zip",
+    "asset": "PSFlyCast",
+    "repo": "Press5elect/PSFlycast",
+    "param_is_tag": "major.minor",
+    "have": true,
+    "offer": false,
+    "version": "01.003.079",
+    "version_from": "param",
+    "size": 50000000,
+    "sha256": "",
+    "app_version": "01.003.079"
+   },
+   "console": null,
+   "release": {
+    "tag": "v1.3.1",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PSFlyCast-v1.3.1.zip",
+      "size": 21985830,
+      "digest": "sha256:efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "1.3",
+    "have_from": "param",
+    "app_version": "1.3"
+   }
+  },
+  {
+   "id": "psflycast-pc-param-newer",
+   "what": "...and v1.4.0 is an update",
+   "lane": "pc",
+   "item": {
+    "id": "psflycast",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSFlyCast",
+    "title_id": "PPSA99247",
+    "shape": "folder",
+    "ext": ".zip",
+    "asset": "PSFlyCast",
+    "repo": "Press5elect/PSFlycast",
+    "param_is_tag": "major.minor",
+    "have": true,
+    "offer": false,
+    "version": "01.003.079",
+    "version_from": "param",
+    "size": 50000000,
+    "sha256": "",
+    "app_version": "01.003.079"
+   },
+   "console": null,
+   "release": {
+    "tag": "v1.4.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PSFlyCast-v1.4.0.zip",
+      "size": 21985830,
+      "digest": "sha256:efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "1.3",
+    "have_from": "param"
+   }
+  },
+  {
+   "id": "psp5-same",
+   "what": "01.000.100 IS v1.000.100 (all three numbers)",
+   "lane": "console",
+   "item": {
+    "id": "psp5",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSP5",
+    "title_id": "PPSA99131",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PPSA99131",
+    "repo": "tsuramatsu1/psp5",
+    "param_is_tag": true,
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.000.100"
+   },
+   "release": {
+    "tag": "v1.000.100",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PPSA99131.zip",
+      "size": 30000000,
+      "digest": "sha256:c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "01.000.100",
+    "have_from": "installed"
+   }
+  },
+  {
+   "id": "psp5-behind",
+   "what": "01.000.100 against v1.000.101 is an update",
+   "lane": "console",
+   "item": {
+    "id": "psp5",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSP5",
+    "title_id": "PPSA99131",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PPSA99131",
+    "repo": "tsuramatsu1/psp5",
+    "param_is_tag": true,
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.000.100"
+   },
+   "release": {
+    "tag": "v1.000.101",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PPSA99131.zip",
+      "size": 30000000,
+      "digest": "sha256:c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "01.000.100",
+    "have_from": "installed"
+   }
+  },
+  {
+   "id": "psp5-ahead",
+   "what": "01.000.100 against v1.000.099: ahead",
+   "lane": "console",
+   "item": {
+    "id": "psp5",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSP5",
+    "title_id": "PPSA99131",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PPSA99131",
+    "repo": "tsuramatsu1/psp5",
+    "param_is_tag": true,
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.000.100"
+   },
+   "release": {
+    "tag": "v1.000.099",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PPSA99131.zip",
+      "size": 30000000,
+      "digest": "sha256:c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "01.000.100",
+    "have_from": "installed",
+    "app_version": ""
+   }
+  },
+  {
+   "id": "psp5-pc-unpacked-ahead",
+   "what": "this PC unpacked v1.000.100; the newest is v1.000.099",
+   "lane": "pc",
+   "item": {
+    "id": "psp5",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "PSP5",
+    "title_id": "PPSA99131",
+    "shape": "folder",
+    "ext": ".zip",
+    "asset": "PPSA99131",
+    "repo": "tsuramatsu1/psp5",
+    "param_is_tag": true,
+    "have": true,
+    "offer": false,
+    "version": "v1.000.100",
+    "version_from": "release",
+    "size": 40000000,
+    "sha256": "",
+    "app_version": "01.000.100"
+   },
+   "console": null,
+   "release": {
+    "tag": "v1.000.099",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PPSA99131.zip",
+      "size": 30000000,
+      "digest": "sha256:c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v1.000.100",
+    "have_from": "release",
+    "app_version": ""
+   }
+  },
+  {
+   "id": "resonance-behind",
+   "what": "installed 01.39, v01.41 out: an update, not its page",
+   "lane": "console",
+   "item": {
+    "id": "resonance",
+    "kind": "homebrew",
+    "platform": "PS4",
+    "title": "Resonance",
+    "title_id": "DCST00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "Resonance",
+    "repo": "iHaiDeeZ/Resonance",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.39"
+   },
+   "release": {
+    "tag": "v01.41",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "Resonance-v01.41.pkg",
+      "size": 55443456,
+      "digest": "sha256:4747474747474747474747474747474747474747474747474747474747474747"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "01.39",
+    "have_from": "installed"
+   }
+  },
+  {
+   "id": "resonance-same",
+   "what": "installed 01.41 = v01.41",
+   "lane": "console",
+   "item": {
+    "id": "resonance",
+    "kind": "homebrew",
+    "platform": "PS4",
+    "title": "Resonance",
+    "title_id": "DCST00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "Resonance",
+    "repo": "iHaiDeeZ/Resonance",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.41"
+   },
+   "release": {
+    "tag": "v01.41",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "Resonance-v01.41.pkg",
+      "size": 55443456,
+      "digest": "sha256:4747474747474747474747474747474747474747474747474747474747474747"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "01.41",
+    "have_from": "installed"
+   }
+  },
+  {
+   "id": "resonance-stale-note",
+   "what": "note v01.39, installed 01.41: the newer of the two",
+   "lane": "console",
+   "item": {
+    "id": "resonance",
+    "kind": "homebrew",
+    "platform": "PS4",
+    "title": "Resonance",
+    "title_id": "DCST00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "Resonance",
+    "repo": "iHaiDeeZ/Resonance",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.41",
+    "note": "v01.39"
+   },
+   "release": {
+    "tag": "v01.41",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "Resonance-v01.41.pkg",
+      "size": 55443456,
+      "digest": "sha256:4747474747474747474747474747474747474747474747474747474747474747"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "01.41",
+    "have_from": "installed"
+   }
+  },
+  {
+   "id": "itemz-proof-over-note",
+   "what": "installed 1.14 = this PC's copy = release 1.09's asset by checksum; the old note 1.08 does not outrank the bytes",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.14",
+    "note": "1.08"
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 62849024,
+      "digest": "sha256:7373737373737373737373737373737373737373737373737373737373737373"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.09",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "itemz-otherbytes-note",
+   "what": "...release 1.09 is OTHER bytes: the note 1.08 decides",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.14",
+    "note": "1.08"
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 5,
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "1.08",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "itemz-ahead-of-proven",
+   "what": "installed 1.15, past the folder's 1.14 which IS 1.09: nothing to offer, whatever the note says",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.15",
+    "note": "1.08"
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 62849024,
+      "digest": "sha256:7373737373737373737373737373737373737373737373737373737373737373"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.15",
+    "have_from": "installed",
+    "app_version": ""
+   }
+  },
+  {
+   "id": "itemz-behind-proven",
+   "what": "installed 1.13, behind the folder's 1.14 which IS 1.09: offered 1.09",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.13"
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 62849024,
+      "digest": "sha256:7373737373737373737373737373737373737373737373737373737373737373"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "1.13",
+    "have_from": "installed",
+    "app_version": "1.13"
+   }
+  },
+  {
+   "id": "itemz-no-note-no-proof",
+   "what": "installed 1.14, no note, other bytes: the build's own number is never ranked against the tag - 'Update to 1.09'",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.14"
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 5,
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "1.14",
+    "have_from": "installed",
+    "app_version": "1.14"
+   }
+  },
+  {
+   "id": "itemz-no-note-size-proof",
+   "what": "no note, no checksum, the asset is this PC's copy's exact length: a size proves it when no note is involved",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.14"
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 62849024,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.09",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "itemz-note-size-only",
+   "what": "...but a size alone never outranks the console's note 1.08",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.14",
+    "note": "1.08"
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 62849024,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "1.08",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "itemz-note-same-tag",
+   "what": "the note says 1.09 and the newest is 1.09: current",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.14",
+    "note": "1.09"
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 5,
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.09",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "itemz-holds-none",
+   "what": "the console holds none: this PC's 1.14 answers, unranked - 'Update to'",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 5,
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "1.14",
+    "have_from": "folder",
+    "app_version": "1.14"
+   }
+  },
+  {
+   "id": "itemz-holds-none-proven",
+   "what": "...and when this PC's copy IS 1.09's asset, current",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 62849024,
+      "digest": "sha256:7373737373737373737373737373737373737373737373737373737373737373"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.09",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "itemz-pc-no-proof",
+   "what": "this PC's 1.14 against a tag 1.09 with other bytes: 'Update to 1.09'",
+   "lane": "pc",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": null,
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 5,
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "1.14",
+    "have_from": "",
+    "app_version": "1.14"
+   }
+  },
+  {
+   "id": "itemz-pc-proven",
+   "what": "this PC's 1.14 IS 1.09's asset: current",
+   "lane": "pc",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": null,
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 62849024,
+      "digest": "sha256:7373737373737373737373737373737373737373737373737373737373737373"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.09",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "itemz-pc-equal-tag-unproven",
+   "what": "a GitHub tag that reads 1.14 is still not the build's number: 'Update to 1.14'",
+   "lane": "pc",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": null,
+   "release": {
+    "tag": "1.14",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 5,
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "1.14",
+    "have_from": "",
+    "app_version": "1.14"
+   }
+  },
+  {
+   "id": "itemz-pkgzone-same",
+   "what": "pkg-zone's 1.14 IS this PC's 1.14 (live)",
+   "lane": "pc",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg",
+    "source_index": "https://pkg-zone.com/details/ITEM00001",
+    "source_match": "/download/ps5/ITEM00001/"
+   },
+   "console": null,
+   "release": {
+    "tag": "1.14",
+    "lane": "direct",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 0,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.14",
+    "have_from": ""
+   }
+  },
+  {
+   "id": "itemz-pkgzone-newer",
+   "what": "a console on 1.14, pkg-zone now 1.15: an update",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg",
+    "source_index": "https://pkg-zone.com/details/ITEM00001",
+    "source_match": "/download/ps5/ITEM00001/"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.14"
+   },
+   "release": {
+    "tag": "1.15",
+    "lane": "direct",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.15.pkg",
+      "size": 0,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "1.14",
+    "have_from": "installed"
+   }
+  },
+  {
+   "id": "itemz-pkgzone-same-console",
+   "what": "a console on 1.14, pkg-zone 1.14: current",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg",
+    "source_index": "https://pkg-zone.com/details/ITEM00001",
+    "source_match": "/download/ps5/ITEM00001/"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.14"
+   },
+   "release": {
+    "tag": "1.14",
+    "lane": "direct",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 0,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.14",
+    "have_from": "installed"
+   }
+  },
+  {
+   "id": "retroarch-console-beta",
+   "what": "installed 01.00 against v1.0.0-beta.1: 'Update to'",
+   "lane": "console",
+   "item": {
+    "id": "PPSA99169",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "RetroArch (PS5)",
+    "title_id": "PPSA99169",
+    "shape": "folder",
+    "ext": ".zip",
+    "asset": "PS5_RetroArch",
+    "repo": "mihawk-99/PS5_RetroArch",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.00"
+   },
+   "release": {
+    "tag": "v1.0.0-beta.1",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_RetroArch-v1.0.0-beta.1.zip",
+      "size": 788929239,
+      "digest": "sha256:abababababababababababababababababababababababababababababababab"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "01.00",
+    "have_from": "installed",
+    "app_version": "01.00"
+   }
+  },
+  {
+   "id": "retroarch-console-final",
+   "what": "installed 01.00 against v1.0.0: an app's own number is never 'equal' to a tag - 'Update to'",
+   "lane": "console",
+   "item": {
+    "id": "PPSA99169",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "RetroArch (PS5)",
+    "title_id": "PPSA99169",
+    "shape": "folder",
+    "ext": ".zip",
+    "asset": "PS5_RetroArch",
+    "repo": "mihawk-99/PS5_RetroArch",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.00"
+   },
+   "release": {
+    "tag": "v1.0.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_RetroArch-v1.0.0.zip",
+      "size": 788929239,
+      "digest": "sha256:abababababababababababababababababababababababababababababababab"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "01.00",
+    "have_from": "installed",
+    "app_version": "01.00"
+   }
+  },
+  {
+   "id": "retroarch-pc-final",
+   "what": "this PC's hand-placed 01.00 against v1.0.0: 'Update to'",
+   "lane": "pc",
+   "item": {
+    "id": "PPSA99169",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "RetroArch (PS5)",
+    "title_id": "PPSA99169",
+    "shape": "folder",
+    "ext": ".zip",
+    "asset": "PS5_RetroArch",
+    "repo": "mihawk-99/PS5_RetroArch",
+    "have": true,
+    "offer": false,
+    "version": "01.00",
+    "version_from": "param",
+    "size": 2472706579,
+    "sha256": "",
+    "app_version": "01.00"
+   },
+   "console": null,
+   "release": {
+    "tag": "v1.0.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_RetroArch-v1.0.0.zip",
+      "size": 788929239,
+      "digest": "sha256:abababababababababababababababababababababababababababababababab"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "01.00",
+    "have_from": "param",
+    "app_version": "01.00"
+   }
+  },
+  {
+   "id": "retroarch-pc-beta",
+   "what": "...and against v1.0.0-beta.1",
+   "lane": "pc",
+   "item": {
+    "id": "PPSA99169",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "RetroArch (PS5)",
+    "title_id": "PPSA99169",
+    "shape": "folder",
+    "ext": ".zip",
+    "asset": "PS5_RetroArch",
+    "repo": "mihawk-99/PS5_RetroArch",
+    "have": true,
+    "offer": false,
+    "version": "01.00",
+    "version_from": "param",
+    "size": 2472706579,
+    "sha256": "",
+    "app_version": "01.00"
+   },
+   "console": null,
+   "release": {
+    "tag": "v1.0.0-beta.1",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_RetroArch-v1.0.0-beta.1.zip",
+      "size": 788929239,
+      "digest": "sha256:abababababababababababababababababababababababababababababababab"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "01.00",
+    "have_from": "param",
+    "app_version": "01.00"
+   }
+  },
+  {
+   "id": "retroarch-console-note",
+   "what": "installed 01.00, note v1.0.0-beta.1, final v1.0.0 out: an update",
+   "lane": "console",
+   "item": {
+    "id": "PPSA99169",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "RetroArch (PS5)",
+    "title_id": "PPSA99169",
+    "shape": "folder",
+    "ext": ".zip",
+    "asset": "PS5_RetroArch",
+    "repo": "mihawk-99/PS5_RetroArch",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.00",
+    "note": "v1.0.0-beta.1"
+   },
+   "release": {
+    "tag": "v1.0.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_RetroArch-v1.0.0.zip",
+      "size": 788929239,
+      "digest": "sha256:abababababababababababababababababababababababababababababababab"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "v1.0.0-beta.1",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "retroarch-pc-unpacked-ahead",
+   "what": "this PC unpacked v1.0.0-beta.2; the newest is beta.1: ahead (its app_version 01.00 is NOT handed over)",
+   "lane": "pc",
+   "item": {
+    "id": "PPSA99169",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "RetroArch (PS5)",
+    "title_id": "PPSA99169",
+    "shape": "folder",
+    "ext": ".zip",
+    "asset": "PS5_RetroArch",
+    "repo": "mihawk-99/PS5_RetroArch",
+    "have": true,
+    "offer": false,
+    "version": "v1.0.0-beta.2",
+    "version_from": "release",
+    "size": 2472706579,
+    "sha256": "",
+    "app_version": "01.00"
+   },
+   "console": null,
+   "release": {
+    "tag": "v1.0.0-beta.1",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_RetroArch-v1.0.0-beta.1.zip",
+      "size": 788929239,
+      "digest": "sha256:abababababababababababababababababababababababababababababababab"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v1.0.0-beta.2",
+    "have_from": "release",
+    "app_version": ""
+   }
+  },
+  {
+   "id": "mihawkos-installed",
+   "what": "installed 01.000.000 against v0.4-alpha: 'Update to'",
+   "lane": "console",
+   "item": {
+    "id": "mihawkos",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "MihawkOS",
+    "title_id": "PPSA99170",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PPSA99170",
+    "repo": "mihawk-99/PS5_MihawkOS",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.000.000"
+   },
+   "release": {
+    "tag": "v0.4-alpha",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PPSA99170.zip",
+      "size": 9000000,
+      "digest": "sha256:1212121212121212121212121212121212121212121212121212121212121212"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "01.000.000",
+    "have_from": "installed",
+    "app_version": "01.000.000"
+   }
+  },
+  {
+   "id": "mihawkos-note-behind",
+   "what": "note v0.3-alpha, v0.4-alpha out: an update",
+   "lane": "console",
+   "item": {
+    "id": "mihawkos",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "MihawkOS",
+    "title_id": "PPSA99170",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PPSA99170",
+    "repo": "mihawk-99/PS5_MihawkOS",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.000.000",
+    "note": "v0.3-alpha"
+   },
+   "release": {
+    "tag": "v0.4-alpha",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PPSA99170.zip",
+      "size": 9000000,
+      "digest": "sha256:1212121212121212121212121212121212121212121212121212121212121212"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "v0.3-alpha",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "mihawkos-note-same",
+   "what": "note v0.4-alpha = the newest",
+   "lane": "console",
+   "item": {
+    "id": "mihawkos",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "MihawkOS",
+    "title_id": "PPSA99170",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PPSA99170",
+    "repo": "mihawk-99/PS5_MihawkOS",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.000.000",
+    "note": "v0.4-alpha"
+   },
+   "release": {
+    "tag": "v0.4-alpha",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PPSA99170.zip",
+      "size": 9000000,
+      "digest": "sha256:1212121212121212121212121212121212121212121212121212121212121212"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v0.4-alpha",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "mihawkos-v1",
+   "what": "installed 01.000.000 against v1.0: never 'equal' - 'Update to'",
+   "lane": "console",
+   "item": {
+    "id": "mihawkos",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "MihawkOS",
+    "title_id": "PPSA99170",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PPSA99170",
+    "repo": "mihawk-99/PS5_MihawkOS",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.000.000"
+   },
+   "release": {
+    "tag": "v1.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PPSA99170.zip",
+      "size": 9000000,
+      "digest": "sha256:1212121212121212121212121212121212121212121212121212121212121212"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "01.000.000",
+    "have_from": "installed",
+    "app_version": "01.000.000"
+   }
+  },
+  {
+   "id": "xplorer-pc",
+   "what": "this PC's 02.08 against pkg-zone's 2.07: ahead",
+   "lane": "pc",
+   "item": {
+    "id": "LAPY20009",
+    "kind": "homebrew",
+    "platform": "PS4",
+    "title": "PS4-Xplorer",
+    "title_id": "LAPY20009",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "LAPY20009",
+    "repo": null,
+    "source_index": "https://pkg-zone.com/details/LAPY20009",
+    "source_match": "/download/ps4/LAPY20009/",
+    "have": true,
+    "version": "02.08",
+    "version_from": "",
+    "app_version": "02.08",
+    "size": 63832064,
+    "sha256": "9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e",
+    "file": "PS4-Xplorer 2.0 (LAPY20009) - 2.08.pkg"
+   },
+   "console": null,
+   "release": {
+    "tag": "2.07",
+    "lane": "direct",
+    "assets": [
+     {
+      "name": "PS4_LAPY20009_v2.07.pkg",
+      "size": 0,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "02.08",
+    "have_from": "",
+    "app_version": ""
+   }
+  },
+  {
+   "id": "xplorer-console",
+   "what": "a console on 02.08 against 2.07: ahead",
+   "lane": "console",
+   "item": {
+    "id": "LAPY20009",
+    "kind": "homebrew",
+    "platform": "PS4",
+    "title": "PS4-Xplorer",
+    "title_id": "LAPY20009",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "LAPY20009",
+    "repo": null,
+    "source_index": "https://pkg-zone.com/details/LAPY20009",
+    "source_match": "/download/ps4/LAPY20009/",
+    "have": true,
+    "version": "02.08",
+    "version_from": "",
+    "app_version": "02.08",
+    "size": 63832064,
+    "sha256": "9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e",
+    "file": "PS4-Xplorer 2.0 (LAPY20009) - 2.08.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "02.08"
+   },
+   "release": {
+    "tag": "2.07",
+    "lane": "direct",
+    "assets": [
+     {
+      "name": "PS4_LAPY20009_v2.07.pkg",
+      "size": 0,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "02.08",
+    "have_from": "installed",
+    "app_version": ""
+   }
+  },
+  {
+   "id": "xplorer-console-old-note",
+   "what": "...with an old note 2.06: still ahead, never handed back to it",
+   "lane": "console",
+   "item": {
+    "id": "LAPY20009",
+    "kind": "homebrew",
+    "platform": "PS4",
+    "title": "PS4-Xplorer",
+    "title_id": "LAPY20009",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "LAPY20009",
+    "repo": null,
+    "source_index": "https://pkg-zone.com/details/LAPY20009",
+    "source_match": "/download/ps4/LAPY20009/",
+    "have": true,
+    "version": "02.08",
+    "version_from": "",
+    "app_version": "02.08",
+    "size": 63832064,
+    "sha256": "9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e",
+    "file": "PS4-Xplorer 2.0 (LAPY20009) - 2.08.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "02.08",
+    "note": "2.06"
+   },
+   "release": {
+    "tag": "2.07",
+    "lane": "direct",
+    "assets": [
+     {
+      "name": "PS4_LAPY20009_v2.07.pkg",
+      "size": 0,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "02.08",
+    "have_from": "installed",
+    "app_version": ""
+   }
+  },
+  {
+   "id": "xplorer-console-newer",
+   "what": "a console on 02.08, pkg-zone 2.09: an update",
+   "lane": "console",
+   "item": {
+    "id": "LAPY20009",
+    "kind": "homebrew",
+    "platform": "PS4",
+    "title": "PS4-Xplorer",
+    "title_id": "LAPY20009",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "LAPY20009",
+    "repo": null,
+    "source_index": "https://pkg-zone.com/details/LAPY20009",
+    "source_match": "/download/ps4/LAPY20009/",
+    "have": true,
+    "version": "02.08",
+    "version_from": "",
+    "app_version": "02.08",
+    "size": 63832064,
+    "sha256": "9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e",
+    "file": "PS4-Xplorer 2.0 (LAPY20009) - 2.08.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "02.08"
+   },
+   "release": {
+    "tag": "2.09",
+    "lane": "direct",
+    "assets": [
+     {
+      "name": "PS4_LAPY20009_v2.09.pkg",
+      "size": 0,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "02.08",
+    "have_from": "installed"
+   }
+  },
+  {
+   "id": "ps4mount-sent-over-old-note",
+   "what": "this PC's v0.4.17-beta copy was SENT over a v0.4.16-beta note: the console holds this PC's bytes, which ARE the release",
+   "lane": "console",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "file": "ps4mount-ps4.elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": true,
+    "version": "v0.4.17-beta",
+    "version_from": "release",
+    "size": 2340160,
+    "sha256": "6161616161616161616161616161616161616161616161616161616161616161"
+   },
+   "console": {
+    "apps": true,
+    "note": "v0.4.16-beta",
+    "payload": {
+     "stem": "ps4mount",
+     "size": 2340160
+    }
+   },
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 2340160,
+      "digest": "sha256:6161616161616161616161616161616161616161616161616161616161616161"
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 2340624,
+      "digest": "sha256:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v0.4.17-beta",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "ps4mount-offer-asset-length",
+   "what": "the console's copy is the newest asset's exact length under an old note: that release",
+   "lane": "console",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": false,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": "",
+    "offer": true
+   },
+   "console": {
+    "apps": true,
+    "note": "v0.4.16-beta",
+    "payload": {
+     "stem": "ps4mount",
+     "size": 2340160
+    }
+   },
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 2340160,
+      "digest": "sha256:6161616161616161616161616161616161616161616161616161616161616161"
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 2340624,
+      "digest": "sha256:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v0.4.17-beta",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "ps4mount-older-sent-over-newer-note",
+   "what": "this PC's OLDER v0.4.16-beta was sent over a v0.4.17-beta note: the console runs v0.4.16-beta",
+   "lane": "console",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "file": "ps4mount-ps4.elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": true,
+    "version": "v0.4.16-beta",
+    "version_from": "release",
+    "size": 2330112,
+    "sha256": "6060606060606060606060606060606060606060606060606060606060606060"
+   },
+   "console": {
+    "apps": true,
+    "note": "v0.4.17-beta",
+    "payload": {
+     "stem": "ps4mount",
+     "size": 2330112
+    }
+   },
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 2340160,
+      "digest": "sha256:6161616161616161616161616161616161616161616161616161616161616161"
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 2340624,
+      "digest": "sha256:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "v0.4.16-beta",
+    "have_from": "folder"
+   }
+  },
+  {
+   "id": "ps4mount-console-fetched-older",
+   "what": "the console fetched v0.4.16-beta itself (its own length): offered v0.4.17-beta",
+   "lane": "console",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": false,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": "",
+    "offer": true
+   },
+   "console": {
+    "apps": true,
+    "note": "v0.4.16-beta",
+    "payload": {
+     "stem": "ps4mount",
+     "size": 2300000
+    }
+   },
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 2340160,
+      "digest": "sha256:6161616161616161616161616161616161616161616161616161616161616161"
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 2340624,
+      "digest": "sha256:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "v0.4.16-beta",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "ps4mount-other-length-no-note",
+   "what": "the console holds ANOTHER length and no note: this PC's version is not that console's - nothing to rank, 'Update to'",
+   "lane": "console",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "file": "ps4mount-ps4.elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": true,
+    "version": "v0.4.17-beta",
+    "version_from": "release",
+    "size": 2340160,
+    "sha256": "6161616161616161616161616161616161616161616161616161616161616161"
+   },
+   "console": {
+    "apps": true,
+    "payload": {
+     "stem": "ps4mount",
+     "size": 2300000
+    }
+   },
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 2340160,
+      "digest": "sha256:6161616161616161616161616161616161616161616161616161616161616161"
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 2340624,
+      "digest": "sha256:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "",
+    "have_from": ""
+   }
+  },
+  {
+   "id": "ps4mount-pc",
+   "what": "this PC's copy IS the release",
+   "lane": "pc",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "file": "ps4mount-ps4.elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": true,
+    "version": "v0.4.17-beta",
+    "version_from": "release",
+    "size": 2340160,
+    "sha256": "6161616161616161616161616161616161616161616161616161616161616161"
+   },
+   "console": null,
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 2340160,
+      "digest": "sha256:6161616161616161616161616161616161616161616161616161616161616161"
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 2340624,
+      "digest": "sha256:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v0.4.17-beta",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "y2jb-stray-note",
+   "what": "a stray y2jb_update.zip.elf with an old note proves nothing; this PC's copy IS the newest",
+   "lane": "console",
+   "item": {
+    "id": "y2jb-autoloader",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "Y2JB Autoloader",
+    "shape": "file",
+    "ext": ".zip",
+    "file": "y2jb_update.zip",
+    "place": "/data/y2jb_update.zip",
+    "asset": "y2jb_update",
+    "repo": "itsPLK/ps5-y2jb-autoloader",
+    "have": true,
+    "version": "v1.0.3-185cdf8",
+    "version_from": "release",
+    "size": 1405397,
+    "sha256": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e"
+   },
+   "console": {
+    "apps": true,
+    "note": "v1.0.0-fb17d16",
+    "payload": {
+     "stem": "y2jb_update.zip",
+     "size": 999
+    }
+   },
+   "release": {
+    "tag": "v1.0.3-185cdf8",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "download0.dat",
+      "size": 5000,
+      "digest": "sha256:d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0"
+     },
+     {
+      "name": "y2jb_update.zip",
+      "size": 1405397,
+      "digest": "sha256:5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v1.0.3-185cdf8",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "y2jb-newer",
+   "what": "a newer release: the PC places it (an update); a console alone cannot - its row says so",
+   "lane": "console",
+   "item": {
+    "id": "y2jb-autoloader",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "Y2JB Autoloader",
+    "shape": "file",
+    "ext": ".zip",
+    "file": "y2jb_update.zip",
+    "place": "/data/y2jb_update.zip",
+    "asset": "y2jb_update",
+    "repo": "itsPLK/ps5-y2jb-autoloader",
+    "have": true,
+    "version": "v1.0.3-185cdf8",
+    "version_from": "release",
+    "size": 1405397,
+    "sha256": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e"
+   },
+   "console": {
+    "apps": true,
+    "note": "v1.0.0-fb17d16",
+    "payload": {
+     "stem": "y2jb_update.zip",
+     "size": 999
+    }
+   },
+   "release": {
+    "tag": "v1.0.4-ab12cd3",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "download0.dat",
+      "size": 5000,
+      "digest": "sha256:d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0"
+     },
+     {
+      "name": "y2jb_update.zip",
+      "size": 1405500,
+      "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "v1.0.3-185cdf8",
+    "have_from": "folder"
+   },
+   "expect_page": {
+    "bucket": "unsure",
+    "why": "needs-pc"
+   }
+  },
+  {
+   "id": "versionless-holds-none",
+   "what": "the console holds none; this PC's versionless copy IS 0.4's asset",
+   "lane": "console",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": {
+    "apps": true
+   },
+   "release": {
+    "tag": "0.4",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 99624,
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 132352,
+      "digest": "sha256:fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "0.4",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "versionless-holds-none-newer",
+   "what": "...and against 0.5 with other bytes: nothing to rank - 'Update to'",
+   "lane": "console",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": {
+    "apps": true
+   },
+   "release": {
+    "tag": "0.5",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 99624,
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 140000,
+      "digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "",
+    "have_from": "folder"
+   }
+  },
+  {
+   "id": "versionless-holds-copy",
+   "what": "the console holds this PC's copy (same length, no note)",
+   "lane": "console",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": {
+    "apps": true,
+    "payload": {
+     "stem": "nanodns",
+     "size": 132352
+    }
+   },
+   "release": {
+    "tag": "0.4",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 99624,
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 132352,
+      "digest": "sha256:fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "0.4",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "versionless-pc",
+   "what": "this PC's versionless copy IS 0.4's asset",
+   "lane": "pc",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": null,
+   "release": {
+    "tag": "0.4",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 99624,
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 132352,
+      "digest": "sha256:fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "0.4",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "onionhen-beta-to-final",
+   "what": "the console holds this PC's v0.9.0-beta2: the v0.9.0 final is an update",
+   "lane": "console",
+   "item": {
+    "id": "onionhen",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "OnionHEN",
+    "shape": "elf",
+    "file": "OnionHEN.elf",
+    "asset": "onionhen",
+    "repo": "aydencharles/onionHEN",
+    "have": true,
+    "version": "v0.9.0-beta2",
+    "version_from": "release",
+    "size": 4675888,
+    "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   },
+   "console": {
+    "apps": true,
+    "payload": {
+     "stem": "onionhen",
+     "size": 4675888
+    }
+   },
+   "release": {
+    "tag": "v0.9.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "OnionHEN.elf",
+      "size": 4676224,
+      "digest": "sha256:1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "v0.9.0-beta2",
+    "have_from": "folder"
+   }
+  },
+  {
+   "id": "onionhen-pc-ahead",
+   "what": "this PC's v0.9.1 against v0.9.0: ahead",
+   "lane": "pc",
+   "item": {
+    "id": "onionhen",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "OnionHEN",
+    "shape": "elf",
+    "file": "OnionHEN.elf",
+    "asset": "onionhen",
+    "repo": "aydencharles/onionHEN",
+    "have": true,
+    "version": "v0.9.1",
+    "version_from": "release",
+    "size": 4677000,
+    "sha256": "e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1"
+   },
+   "console": null,
+   "release": {
+    "tag": "v0.9.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "OnionHEN.elf",
+      "size": 4676224,
+      "digest": "sha256:1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v0.9.1",
+    "have_from": "release",
+    "app_version": ""
+   }
+  },
+  {
+   "id": "hyperhen-own-length",
+   "what": "a console copy with no note, the asset's exact length: that release",
+   "lane": "console",
+   "item": {
+    "id": "hyperhen",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "HyperHEN",
+    "shape": "elf",
+    "ext": ".elf",
+    "asset": "HyperHEN",
+    "repo": "Michele-M-Media/HYPERHEN",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "payload": {
+     "stem": "hyperhen",
+     "size": 123456
+    }
+   },
+   "release": {
+    "tag": "v0.9.2",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "HyperHEN-v0.9.2.elf",
+      "size": 123456,
+      "digest": "sha256:abababababababababababababababababababababababababababababababab"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v0.9.2",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "vita3k-alpha",
+   "what": "note 'alpha', release 'alpha': the same word is the same release",
+   "lane": "console",
+   "item": {
+    "id": "vita3k",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Vita3K",
+    "title_id": "PPSA99300",
+    "shape": "zip",
+    "ext": ".zip",
+    "asset": "PPSA99300",
+    "repo": "tsuramatsu1/Vita3K-PS5",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "installed": "01.000.000",
+    "note": "alpha"
+   },
+   "release": {
+    "tag": "alpha",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PPSA99300.zip",
+      "size": 19523688,
+      "digest": "sha256:bebebebebebebebebebebebebebebebebebebebebebebebebebebebebebebebe"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "alpha",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "versionless-sent-over-note",
+   "what": "this PC's versionless copy was SENT over a 0.3 note: the console holds this PC's bytes, which ARE 0.4's asset",
+   "lane": "console",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": {
+    "apps": true,
+    "note": "0.3",
+    "payload": {
+     "stem": "nanodns",
+     "size": 132352
+    }
+   },
+   "release": {
+    "tag": "0.4",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 99624,
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 132352,
+      "digest": "sha256:fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "0.4",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "versionless-sent-over-note-nodigest",
+   "what": "...the 0.4 release read from the API with every asset's size and no digest (an older upload): no checksum pair, so the length proves it",
+   "lane": "console",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": {
+    "apps": true,
+    "note": "0.3",
+    "payload": {
+     "stem": "nanodns",
+     "size": 132352
+    }
+   },
+   "release": {
+    "tag": "0.4",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 99624,
+      "digest": ""
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 132352,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "0.4",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "versionless-sent-over-note-newer-web",
+   "what": "...and against 0.5, other bytes, read off GitHub's page: the note 0.3 answers - an update",
+   "lane": "console",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": {
+    "apps": true,
+    "note": "0.3",
+    "payload": {
+     "stem": "nanodns",
+     "size": 132352
+    }
+   },
+   "release": {
+    "tag": "0.5",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 0,
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 0,
+      "digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "0.3",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "versionless-sent-over-note-same-length-other-bytes",
+   "what": "...0.4's asset is this copy's exact length but another checksum: the checksum decides, the note 0.3 answers",
+   "lane": "console",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": {
+    "apps": true,
+    "note": "0.3",
+    "payload": {
+     "stem": "nanodns",
+     "size": 132352
+    }
+   },
+   "release": {
+    "tag": "0.4",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 99624,
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 132352,
+      "digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "0.3",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "api-nodigest-stale-folder-version",
+   "what": "this PC's copy says v0.4.16-beta and is exactly as long as the v0.4.17-beta asset, which has no digest; the console holds it under a v0.4.15-beta note: the length proves it, whatever the note",
+   "lane": "console",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "file": "ps4mount-ps4.elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": true,
+    "version": "v0.4.16-beta",
+    "version_from": "release",
+    "size": 2340160,
+    "sha256": "6060606060606060606060606060606060606060606060606060606060606060"
+   },
+   "console": {
+    "apps": true,
+    "note": "v0.4.15-beta",
+    "payload": {
+     "stem": "ps4mount",
+     "size": 2340160
+    }
+   },
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 2340160,
+      "digest": ""
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 2340624,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v0.4.17-beta",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "api-nodigest-stale-folder-version-pc",
+   "what": "...the same copy on the PC lane",
+   "lane": "pc",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "file": "ps4mount-ps4.elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": true,
+    "version": "v0.4.16-beta",
+    "version_from": "release",
+    "size": 2340160,
+    "sha256": "6060606060606060606060606060606060606060606060606060606060606060"
+   },
+   "console": null,
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 2340160,
+      "digest": ""
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 2340624,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v0.4.17-beta",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "ps4mount-same-length-other-checksum",
+   "what": "...but with a digest that is NOT this copy's: the checksum decides - v0.4.16-beta, offered v0.4.17-beta",
+   "lane": "console",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "file": "ps4mount-ps4.elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": true,
+    "version": "v0.4.16-beta",
+    "version_from": "release",
+    "size": 2340160,
+    "sha256": "6060606060606060606060606060606060606060606060606060606060606060"
+   },
+   "console": {
+    "apps": true,
+    "note": "v0.4.15-beta",
+    "payload": {
+     "stem": "ps4mount",
+     "size": 2340160
+    }
+   },
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 2340160,
+      "digest": "sha256:6161616161616161616161616161616161616161616161616161616161616161"
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 2340624,
+      "digest": "sha256:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "v0.4.16-beta",
+    "have_from": "folder"
+   }
+  },
+  {
+   "id": "versionless-sent-over-note-web",
+   "what": "a versionless copy sent over a 0.3 note, the release read off GitHub's page: this PC's checksum IS 0.4's digest",
+   "lane": "console",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": {
+    "apps": true,
+    "note": "0.3",
+    "payload": {
+     "stem": "nanodns",
+     "size": 132352
+    }
+   },
+   "release": {
+    "tag": "0.4",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 0,
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 0,
+      "digest": "sha256:fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "0.4",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "versionless-holds-copy-web",
+   "what": "the console holds this PC's versionless copy, no note; page lane",
+   "lane": "console",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": {
+    "apps": true,
+    "payload": {
+     "stem": "nanodns",
+     "size": 132352
+    }
+   },
+   "release": {
+    "tag": "0.4",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 0,
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 0,
+      "digest": "sha256:fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "0.4",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "versionless-holds-none-web",
+   "what": "the console holds none; this PC's copy IS 0.4's digest; page lane",
+   "lane": "console",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": {
+    "apps": true
+   },
+   "release": {
+    "tag": "0.4",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 0,
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 0,
+      "digest": "sha256:fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "0.4",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "versionless-pc-web",
+   "what": "this PC's versionless copy IS 0.4's digest; page lane",
+   "lane": "pc",
+   "item": {
+    "id": "nanodns",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "nanodns",
+    "shape": "elf",
+    "file": "nanodns.elf",
+    "asset": "nanodns",
+    "repo": "drakmor/nanoDNS",
+    "have": true,
+    "version": "",
+    "version_from": "",
+    "size": 132352,
+    "sha256": "fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+   },
+   "console": null,
+   "release": {
+    "tag": "0.4",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "nanodns-ps4.elf",
+      "size": 0,
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "name": "nanodns.elf",
+      "size": 0,
+      "digest": "sha256:fcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfcfc"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "0.4",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "ps4mount-sent-over-old-note-web",
+   "what": "this PC's v0.4.17-beta sent over a v0.4.16-beta note; page lane: the digest proves it",
+   "lane": "console",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "file": "ps4mount-ps4.elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": true,
+    "version": "v0.4.17-beta",
+    "version_from": "release",
+    "size": 2340160,
+    "sha256": "6161616161616161616161616161616161616161616161616161616161616161"
+   },
+   "console": {
+    "apps": true,
+    "note": "v0.4.16-beta",
+    "payload": {
+     "stem": "ps4mount",
+     "size": 2340160
+    }
+   },
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 0,
+      "digest": "sha256:6161616161616161616161616161616161616161616161616161616161616161"
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 0,
+      "digest": "sha256:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v0.4.17-beta",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "ps4mount-offer-asset-length-web",
+   "what": "the console's copy is the newest asset's length under an old note, but the page lane states no length: the note answers",
+   "lane": "console",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": false,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": "",
+    "offer": true
+   },
+   "console": {
+    "apps": true,
+    "note": "v0.4.16-beta",
+    "payload": {
+     "stem": "ps4mount",
+     "size": 2340160
+    }
+   },
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 0,
+      "digest": "sha256:6161616161616161616161616161616161616161616161616161616161616161"
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 0,
+      "digest": "sha256:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "v0.4.16-beta",
+    "have_from": "taken"
+   }
+  },
+  {
+   "id": "ps4mount-older-sent-over-newer-note-web",
+   "what": "this PC's OLDER v0.4.16-beta sent over a v0.4.17-beta note; page lane: it runs v0.4.16-beta",
+   "lane": "console",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "file": "ps4mount-ps4.elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": true,
+    "version": "v0.4.16-beta",
+    "version_from": "release",
+    "size": 2330112,
+    "sha256": "6060606060606060606060606060606060606060606060606060606060606060"
+   },
+   "console": {
+    "apps": true,
+    "note": "v0.4.17-beta",
+    "payload": {
+     "stem": "ps4mount",
+     "size": 2330112
+    }
+   },
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 0,
+      "digest": "sha256:6161616161616161616161616161616161616161616161616161616161616161"
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 0,
+      "digest": "sha256:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "v0.4.16-beta",
+    "have_from": "folder"
+   }
+  },
+  {
+   "id": "ps4mount-pc-web",
+   "what": "this PC's copy IS the release by its digest; page lane",
+   "lane": "pc",
+   "item": {
+    "id": "ps4mount-ps4",
+    "kind": "payload",
+    "platform": "PS4",
+    "title": "PS4Mount PS4",
+    "shape": "elf",
+    "ext": ".elf",
+    "file": "ps4mount-ps4.elf",
+    "asset": "ps4mount-ps4",
+    "repo": "Vld439/PS4Mount-PS4",
+    "have": true,
+    "version": "v0.4.17-beta",
+    "version_from": "release",
+    "size": 2340160,
+    "sha256": "6161616161616161616161616161616161616161616161616161616161616161"
+   },
+   "console": null,
+   "release": {
+    "tag": "v0.4.17-beta",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "ps4mount-ps4.elf",
+      "size": 0,
+      "digest": "sha256:6161616161616161616161616161616161616161616161616161616161616161"
+     },
+     {
+      "name": "ps4mount-ps4.bin",
+      "size": 0,
+      "digest": "sha256:0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v0.4.17-beta",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "hyperhen-own-length-web",
+   "what": "a console copy with no note and the page lane: no length to prove it by - 'Update to'",
+   "lane": "console",
+   "item": {
+    "id": "hyperhen",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "HyperHEN",
+    "shape": "elf",
+    "ext": ".elf",
+    "asset": "HyperHEN",
+    "repo": "Michele-M-Media/HYPERHEN",
+    "have": false,
+    "offer": true,
+    "version": "",
+    "version_from": "",
+    "size": 0,
+    "sha256": ""
+   },
+   "console": {
+    "apps": true,
+    "payload": {
+     "stem": "hyperhen",
+     "size": 123456
+    }
+   },
+   "release": {
+    "tag": "v0.9.2",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "HyperHEN-v0.9.2.elf",
+      "size": 0,
+      "digest": "sha256:abababababababababababababababababababababababababababababababab"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "",
+    "have_from": ""
+   }
+  },
+  {
+   "id": "y2jb-stray-note-web",
+   "what": "the stray note again, page lane: this PC's checksum IS the newest",
+   "lane": "console",
+   "item": {
+    "id": "y2jb-autoloader",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "Y2JB Autoloader",
+    "shape": "file",
+    "ext": ".zip",
+    "file": "y2jb_update.zip",
+    "place": "/data/y2jb_update.zip",
+    "asset": "y2jb_update",
+    "repo": "itsPLK/ps5-y2jb-autoloader",
+    "have": true,
+    "version": "v1.0.3-185cdf8",
+    "version_from": "release",
+    "size": 1405397,
+    "sha256": "5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e"
+   },
+   "console": {
+    "apps": true,
+    "note": "v1.0.0-fb17d16",
+    "payload": {
+     "stem": "y2jb_update.zip",
+     "size": 999
+    }
+   },
+   "release": {
+    "tag": "v1.0.3-185cdf8",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "download0.dat",
+      "size": 0,
+      "digest": "sha256:d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0"
+     },
+     {
+      "name": "y2jb_update.zip",
+      "size": 0,
+      "digest": "sha256:5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "v1.0.3-185cdf8",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "onionhen-beta-to-final-web",
+   "what": "this PC's v0.9.0-beta2 on the console, page lane: the final is an update",
+   "lane": "console",
+   "item": {
+    "id": "onionhen",
+    "kind": "payload",
+    "platform": "PS5",
+    "title": "OnionHEN",
+    "shape": "elf",
+    "file": "OnionHEN.elf",
+    "asset": "onionhen",
+    "repo": "aydencharles/onionHEN",
+    "have": true,
+    "version": "v0.9.0-beta2",
+    "version_from": "release",
+    "size": 4675888,
+    "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   },
+   "console": {
+    "apps": true,
+    "payload": {
+     "stem": "onionhen",
+     "size": 4675888
+    }
+   },
+   "release": {
+    "tag": "v0.9.0",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "OnionHEN.elf",
+      "size": 0,
+      "digest": "sha256:1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "rows",
+    "have": "v0.9.0-beta2",
+    "have_from": "folder"
+   }
+  },
+  {
+   "id": "itemz-proof-over-note-web",
+   "what": "installed 1.14 = this PC's copy = 1.09's digest, note 1.08; page lane",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.14",
+    "note": "1.08"
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 0,
+      "digest": "sha256:7373737373737373737373737373737373737373737373737373737373737373"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.09",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "itemz-no-note-size-proof-web",
+   "what": "no note, no digest, and the page lane states no length: nothing proves it - 'Update to 1.09'",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true,
+    "installed": "1.14"
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 0,
+      "digest": ""
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "unsure",
+    "have": "1.14",
+    "have_from": "installed",
+    "app_version": "1.14"
+   }
+  },
+  {
+   "id": "itemz-holds-none-proven-web",
+   "what": "the console holds none, this PC's copy IS 1.09's digest; page lane",
+   "lane": "console",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": {
+    "apps": true
+   },
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 0,
+      "digest": "sha256:7373737373737373737373737373737373737373737373737373737373737373"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.09",
+    "have_from": "release"
+   }
+  },
+  {
+   "id": "itemz-pc-proven-web",
+   "what": "this PC's 1.14 IS 1.09's digest; page lane",
+   "lane": "pc",
+   "item": {
+    "id": "ITEM00001",
+    "kind": "homebrew",
+    "platform": "PS5",
+    "title": "Itemzflow Game Manager",
+    "title_id": "ITEM00001",
+    "shape": "pkg",
+    "ext": ".pkg",
+    "asset": "ITEM00001",
+    "repo": "LightningMods/Itemzflow",
+    "own_numbers": true,
+    "have": true,
+    "version": "1.14",
+    "version_from": "",
+    "app_version": "1.14",
+    "size": 62849024,
+    "sha256": "7373737373737373737373737373737373737373737373737373737373737373",
+    "file": "PS5_ITEM00001_v1.14.pkg"
+   },
+   "console": null,
+   "release": {
+    "tag": "1.09",
+    "lane": "github",
+    "assets": [
+     {
+      "name": "PS5_ITEM00001_v1.14.pkg",
+      "size": 0,
+      "digest": "sha256:7373737373737373737373737373737373737373737373737373737373737373"
+     }
+    ]
+   },
+   "expect": {
+    "bucket": "nowhere",
+    "have": "1.09",
+    "have_from": "release"
+   }
+  }
+ ]
+}
