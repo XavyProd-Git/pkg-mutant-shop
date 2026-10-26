@@ -1,0 +1,660 @@
+/* pms_keep.h - WHAT THE BOOT KEEPS, AND WHEN A PAYLOAD MAY BE RESTARTED, DECIDED ONE WAY.
+ *
+ * Two questions both consoles answer and used to answer differently:
+ *
+ *   1. At boot, which bytes does our payload folder (PB_DIR) keep for a payload this build
+ *      carries - the file already there, the bundled copy, or the copy Payload Manager / GoldHEN
+ *      starts it from? 3.99.4 answered by note TAG and file SIZE, so a phone place with no tag, a
+ *      3.99.4 companion's send (no note at all) and every update whose tag this build could not
+ *      compare were overwritten by the bundle at the next power cycle - "updates come back".
+ *      Now the answer is by sha256, and a file somebody delivered on purpose is never replaced by
+ *      a guess (CONTRACT_3995 B4).
+ *   2. May a running payload be restarted - after an Update (pms_restart_decide, C3.1) or on the
+ *      owner's own Restart press (pms_explicit_restart_decide, C3.2)? The companion
+ *      (payloads.restart_decision / explicit_restart_decision) and the page (phbRestartWanted /
+ *      phbExplicitRestart) carry the same two tables; tools/test_boot_keep_c.py runs this copy
+ *      over the shared case files so the three cannot drift.
+ *   3. May an address a device announced be kept as a PC (pms_pc_addr_ok, E6/E7)? Every address
+ *      in a console's PC table is dialled, so the two consoles keep the same ones.
+ *
+ * Pure functions: no file I/O, no hashing, no locks, no allocation. The caller reads every sha
+ * (fp_sha_now), parses the note (pms_note.h) and does every write the answer asks for. The version
+ * rule is passed in (ver_cmp: 1 newer, -1 older, 0 the same, -2 cannot tell), because the PS4
+ * defines it further down its file than it includes this.
+ *
+ * Every string an answer points to is either one of the caller's inputs or a literal here, so an
+ * answer is valid for as long as the inputs are.
+ */
+#ifndef PMS_KEEP_H
+#define PMS_KEEP_H
+
+#include "pms_note.h"
+
+/* ---- the literal lists ------------------------------------------------------------------- */
+
+/* THE NEVER SET: never staged at boot and never restarted by any lane, automatic or explicit.
+   A HEN, kstuff or a loader must not run twice in one boot, killing Payload Manager kills the
+   manager itself, and the installer must match the shop that spawns it. The same literal list is
+   payloads.NEVER_AUTO and the page's PHB_NEVER_AUTO; tools/test_payloads.py checks the three. */
+static const char *const PMS_NEVER_AUTO[] = {
+    "pldmgr", "pms-installer", "pkg-mutant-shop", "kstuff", "onionhen", "hyperhen",
+    "webkit-autoloader-installer", "ps5-linux-loader", "byepervisor", "byepervisor-reborn",
+    "byepervisor_reborn", "etahen"
+};
+#define PMS_NEVER_AUTO_COUNT ((int)(sizeof(PMS_NEVER_AUTO) / sizeof(PMS_NEVER_AUTO[0])))
+
+/* THE GAME-GUARD SET: restarting one of these can pull a running game out from under the owner.
+   ShadowMountPlus and ps4mount mount games; nanodns is the console's DNS when it points at
+   127.0.0.1. payloads.GAME_GUARD and the page's PHB_GAME_GUARD are the same list. */
+static const char *const PMS_GAME_GUARD[] = { "shadowmountplus", "ps4mount", "nanodns" };
+#define PMS_GAME_GUARD_COUNT ((int)(sizeof(PMS_GAME_GUARD) / sizeof(PMS_GAME_GUARD[0])))
+
+/* ASCII case-insensitive equality; NULL equals only NULL. Not strcasecmp: neither header may
+   depend on what each SDK's libc names it. */
+static inline int pms_eq_ci(const char *a, const char *b) {
+    if (!a || !b) return a == b;
+    for (; *a && *b; a++, b++) {
+        char x = *a, y = *b;
+        if (x >= 'A' && x <= 'Z') x = (char)(x - 'A' + 'a');
+        if (y >= 'A' && y <= 'Z') y = (char)(y - 'A' + 'a');
+        if (x != y) return 0;
+    }
+    return *a == *b;
+}
+
+/* ASCII white space: what Python's str.strip() and JavaScript's trim() both take off a word. */
+static inline int pms_ws(char c) {
+    return c == ' ' || c == '\t' || c == '\n' || c == '\v' || c == '\f' || c == '\r';
+}
+
+/* A WORD FROM A CATALOGUE OR A REQUEST IS READ TRIMMED AND IN ANY CASE. payloads._decision_inputs
+   and the page's phbRestartRule lowercase and trim every stem and on_update before they compare,
+   so " ftpsrv " is ftpsrv and "MANUAL" is manual there; compared exactly here, the shared case
+   file split the three (an explicit restart allowed for a manual payload). `lit` is one of this
+   file's lowercase literals. */
+static inline int pms_word_is(const char *s, const char *lit) {
+    if (!s || !lit) return 0;
+    while (pms_ws(*s)) s++;
+    size_t n = strlen(s), m = strlen(lit);
+    while (n && pms_ws(s[n - 1])) n--;
+    if (n != m) return 0;
+    for (size_t i = 0; i < n; i++) {
+        char x = s[i];
+        if (x >= 'A' && x <= 'Z') x = (char)(x - 'A' + 'a');
+        if (x != lit[i]) return 0;
+    }
+    return 1;
+}
+
+static inline int pms_in_list(const char *const *list, int n, const char *stem) {
+    if (!stem || !stem[0]) return 0;
+    for (int i = 0; i < n; i++)
+        if (pms_word_is(stem, list[i])) return 1;
+    return 0;
+}
+
+static inline int pms_never_auto(const char *stem) {
+    return pms_in_list(PMS_NEVER_AUTO, PMS_NEVER_AUTO_COUNT, stem);
+}
+
+static inline int pms_game_guard(const char *stem) {
+    return pms_in_list(PMS_GAME_GUARD, PMS_GAME_GUARD_COUNT, stem);
+}
+
+/* ---- restart decisions (CONTRACT_3995 C3) ------------------------------------------------ */
+
+/* TWO NAMES, BOTH CHECKED. `stem` is the catalogue's (the file's stem, the PAYLOAD_POLICY key);
+   `proc` is the name Payload Manager lists the process under, when the catalogue gives one (F2).
+   The NEVER set, the game-guard set and the ftpsrv transfer rule are keyed by catalogue stems, so
+   a caller that handed over only the process name would let Payload Manager be restarted under a
+   name of its own. Every set test here looks at both names, so either order is safe; only the
+   restart worker's pid match uses `proc` alone. */
+typedef struct {
+    const char *stem;        /* the catalogue stem */
+    const char *proc;        /* the process name when it differs; NULL or "" = the same as stem */
+    const char *plat;        /* "PS5" or "PS4" */
+    int running;             /* > 0 only when it is known to run; 0 and -1 (unknown) are not */
+    int ours;                /* this shop's own ELF */
+    const char *on_update;   /* "restart", "stage" or "manual"; NULL or "" = the C3.4 default */
+    int jailbreak;           /* catalogue layer == "jailbreak" */
+    int helper;              /* a helper extra (helper_for) */
+    int game_guard;          /* catalogue game_guard; the stem's membership of the set counts too */
+    int game_running;        /* a non-system big app is running (A1 `game`) */
+    int transfer_running;    /* pms_transfer_running(): the console busy, or the PC pushing to it */
+} pms_restart_in;
+
+typedef struct {
+    const char *action;      /* update: "stage" | "restart"; explicit: "refuse" | "restart" | "restart-ours" */
+    const char *why;         /* "" when it restarts */
+} pms_restart_out;
+
+/* A2/C3: a transfer is running when the console says it is busy (leaving out the job that is
+   asking, which the caller knows) or the PC has one queued for this console. */
+static inline int pms_transfer_running(int busy, int pc_busy) {
+    return busy != 0 || pc_busy != 0;
+}
+
+/* C3.4: what on_update means when the catalogue leaves it out. A jailbreak-layer item, ours and a
+   helper are only ever staged; any other payload is restarted. A word this rule does not know is
+   read as "stage": an unknown policy never restarts anything. */
+static inline const char *pms_on_update_eff(const pms_restart_in *in) {
+    const char *u = in->on_update;
+    while (u && pms_ws(*u)) u++;
+    if (u && u[0]) {
+        if (pms_word_is(u, "restart")) return "restart";
+        if (pms_word_is(u, "stage"))   return "stage";
+        if (pms_word_is(u, "manual"))  return "manual";
+        return "stage";
+    }
+    return (in->jailbreak || in->ours || in->helper) ? "stage" : "restart";
+}
+
+static inline int pms_restart_never(const pms_restart_in *in) {
+    return pms_never_auto(in->stem) || pms_never_auto(in->proc);
+}
+
+static inline int pms_restart_guarded(const pms_restart_in *in) {
+    return (in->game_guard || pms_game_guard(in->stem) || pms_game_guard(in->proc))
+           && in->game_running;
+}
+
+static inline int pms_restart_transfer(const pms_restart_in *in) {
+    return (pms_word_is(in->stem, "ftpsrv") || pms_word_is(in->proc, "ftpsrv"))
+           && in->transfer_running;
+}
+
+static inline void pms_restart_set(pms_restart_out *out, const char *action, const char *why) {
+    out->action = action;
+    out->why = why;
+}
+
+/* C3.1: WHAT AN UPDATE DOES TO A PAYLOAD THAT MAY BE RUNNING. "stage" puts the new bytes where it
+   starts from and leaves the running copy alone; "restart" stops it and starts the new one. */
+static inline void pms_restart_decide(const pms_restart_in *in, pms_restart_out *out) {
+    if (in->running <= 0)                    { pms_restart_set(out, "stage", "not-running"); return; }
+    if (in->ours || pms_restart_never(in))   { pms_restart_set(out, "stage", "never"); return; }
+    if (in->jailbreak)                       { pms_restart_set(out, "stage", "jailbreak-layer"); return; }
+    if (in->helper)                          { pms_restart_set(out, "stage", "helper"); return; }
+    if (pms_eq_ci(in->plat, "PS4"))          { pms_restart_set(out, "stage", "ps4-cannot-stop"); return; }
+    const char *u = pms_on_update_eff(in);
+    if (!strcmp(u, "manual"))                { pms_restart_set(out, "stage", "manual"); return; }
+    if (strcmp(u, "restart") != 0)           { pms_restart_set(out, "stage", "stage-only"); return; }
+    if (pms_restart_guarded(in))             { pms_restart_set(out, "stage", "game-running"); return; }
+    if (pms_restart_transfer(in))            { pms_restart_set(out, "stage", "transfer-running"); return; }
+    pms_restart_set(out, "restart", "");
+}
+
+/* C3.2: THE OWNER'S OWN RESTART PRESS. Always armed and pressed twice, so the stage-only rule does
+   not apply; everything that protects the console or a game still does. Ours restarts through the
+   existing hand-over ("restart-ours"), which only the PC performs. */
+static inline void pms_explicit_restart_decide(const pms_restart_in *in, pms_restart_out *out) {
+    if (in->ours)                            { pms_restart_set(out, "restart-ours", ""); return; }
+    if (in->running <= 0)                    { pms_restart_set(out, "refuse", "not-running"); return; }
+    if (pms_restart_never(in))               { pms_restart_set(out, "refuse", "never"); return; }
+    if (in->jailbreak)                       { pms_restart_set(out, "refuse", "jailbreak-layer"); return; }
+    if (in->helper)                          { pms_restart_set(out, "refuse", "helper"); return; }
+    if (pms_eq_ci(in->plat, "PS4"))          { pms_restart_set(out, "refuse", "ps4-cannot-stop"); return; }
+    if (!strcmp(pms_on_update_eff(in), "manual")) { pms_restart_set(out, "refuse", "manual"); return; }
+    if (pms_restart_guarded(in))             { pms_restart_set(out, "refuse", "game-running"); return; }
+    if (pms_restart_transfer(in))            { pms_restart_set(out, "refuse", "transfer-running"); return; }
+    pms_restart_set(out, "restart", "");
+}
+
+/* A7.2: why a payload is still running the old copy, from the explicit decision on the same
+   facts. "" when nothing is pending (it is not running, or the reason is not one of the table's). */
+static inline const char *pms_pending_why(const pms_restart_out *x, int autoload) {
+    if (!x || !x->action) return "";
+    if (!strcmp(x->action, "restart") || !strcmp(x->action, "restart-ours")) return "restart";
+    const char *w = x->why ? x->why : "";
+    if (!strcmp(w, "game-running"))      return "game-running";
+    if (!strcmp(w, "transfer-running"))  return "transfer-running";
+    if (!strcmp(w, "ps4-cannot-stop") || !strcmp(w, "manual")) return "restart-console";
+    if (!strcmp(w, "never") || !strcmp(w, "jailbreak-layer") || !strcmp(w, "helper"))
+        return autoload ? "next-boot" : "restart-console";
+    return "";
+}
+
+/* D1: the queue row's `next` for a pending reason. */
+static inline const char *pms_next_for_why(const char *why) {
+    if (!why || !why[0]) return "";
+    if (!strcmp(why, "game-running"))     return "after-game";
+    if (!strcmp(why, "transfer-running")) return "after-transfer";
+    return why;
+}
+
+/* WHY A RESTART WAS LEFT OUT, SAID AS A SENTENCE (D1, D2). A restart step that did not run carries
+   its reason for people to read: the console's own Queue and every PC's mirror of it print the
+   step's msg, and "game-running" is a code, not something to show the owner. These are the PC's own
+   words for the same codes (_PL_SKIP_SAID in companion/server.py; tools/test_boot_keep_c.py holds
+   the two equal), so a step reads the same whichever lane did the work. The code itself stays in
+   the job's `why`. A code nobody wrote words for still reads as a sentence, never as itself. */
+static inline const char *pms_restart_said(const char *why) {
+    static const char *const SAID[][2] = {
+        { "game-running",     "A game is running" },
+        { "transfer-running", "A transfer is running" },
+        { "never",            "This app never restarts it" },
+        { "jailbreak-layer",  "This app never restarts it" },
+        { "helper",           "A helper is started from Payload Manager" },
+        { "ps4-cannot-stop",  "A PS4 cannot stop a payload" },
+        { "manual",           "It is stopped and started from its own panel" },
+        { "stage-only",       "The new copy waits for its next start" },
+        { "busy",             "Another restart was running" },
+        { "not-in-catalogue", "The console does not know it" },
+        { "not-running",      "It is not running" },
+    };
+    for (size_t i = 0; why && i < sizeof(SAID) / sizeof(SAID[0]); i++)
+        if (!strcmp(why, SAID[i][0])) return SAID[i][1];
+    return "It was not restarted";
+}
+
+/* THE TRANSPORT'S WORDS, FIT FOR A SCREEN (D2). A console download that did not finish says why in
+   brackets - "The download did not finish (connection dropped at 1234 bytes)." - and that sentence is
+   its step, its job's msg and A1's `err`, which every PC's mirror of it shows. The transports write
+   for the log: a raw code ("connect=0x80431234", "... (0x8095f006)") or the path they could not
+   write ("cannot write /mnt/usb0/..."), which tell the person reading the row nothing they can act
+   on. This keeps their words and drops the rest: a bracketed code goes, a reply made only of codes
+   becomes one plain sentence, and so does a file that could not be created. The caller logs the raw
+   words first, so nothing is lost for whoever has to find out why. `out` is one line of at most
+   osz - 1 bytes, never cut inside a character; "" when there were no words. */
+#define PMS_PLAIN_NO_LINK "this console's connection to that site failed"
+#define PMS_PLAIN_NO_FILE "the file could not be created on that drive"
+static inline int pms_plain_hexd(char c) {
+    return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
+}
+/* "0x" and at least one hex digit, at s. */
+static inline int pms_plain_code_at(const char *s) {
+    return s[0] == '0' && (s[1] == 'x' || s[1] == 'X') && pms_plain_hexd(s[2]);
+}
+static inline void pms_plain_words(const char *raw, char *out, size_t osz) {
+    char t[512];
+    size_t n = 0, i = 0;
+    int codes = 0, open_code = 0, letters = 0;
+    if (!out || !osz) return;
+    out[0] = 0;
+    if (!raw || !raw[0]) return;
+    /* the path is where it failed, not what to do about it */
+    if (!strncmp(raw, "cannot write ", 13)) { snprintf(out, osz, "%s", PMS_PLAIN_NO_FILE); return; }
+    while (raw[i]) {
+        size_t j = i + (raw[i] == ' ');
+        if (raw[j] == '(' && pms_plain_code_at(raw + j + 1)) {        /* " (0x8095f006)" */
+            size_t k = j + 3;
+            while (pms_plain_hexd(raw[k])) k++;
+            if (raw[k] == ')') { i = k + 1; codes++; continue; }
+        }
+        if (i == 0 || raw[i - 1] == ' ') {                              /* "connect=0x80431234" */
+            size_t k = i;
+            while (raw[k] && raw[k] != ' ' && raw[k] != '=') k++;
+            if (k > i && raw[k] == '=' && pms_plain_code_at(raw + k + 1)) {
+                size_t m = k + 3;
+                while (pms_plain_hexd(raw[m])) m++;
+                if (!raw[m] || raw[m] == ' ') {
+                    if (k - i == 4 && !strncmp(raw + i, "open", 4)) open_code = 1;
+                    codes++;
+                    i = m;
+                    continue;
+                }
+            }
+        }
+        if (n + 1 >= sizeof(t)) {
+            /* full: never keep half of a character */
+            if ((((unsigned char)raw[i]) & 0xC0) == 0x80) {
+                while (n > 0 && (((unsigned char)t[n - 1]) & 0xC0) == 0x80) n--;
+                if (n > 0 && ((unsigned char)t[n - 1]) >= 0xC0) n--;
+            }
+            break;
+        }
+        t[n++] = raw[i++];
+    }
+    t[n] = 0;
+    pms_note_clean(t, n, out, osz - 1);
+    for (size_t k = 0; out[k]; k++) {
+        if ((out[k] >= 'a' && out[k] <= 'z') || (out[k] >= 'A' && out[k] <= 'Z')) letters = 1;
+        /* a code in a shape this does not know: the whole answer is the plain sentence */
+        if (pms_plain_code_at(out + k)) { codes++; letters = 0; break; }
+    }
+    if (codes && !letters) snprintf(out, osz, "%s", open_code ? PMS_PLAIN_NO_FILE : PMS_PLAIN_NO_LINK);
+}
+
+/* ---- what may be kept as a PC (CONTRACT E6, E7) ----------------------------------------- */
+
+/* A PORT OF EITHER CONSOLE'S OWN STACK. A PC's companion answers on a port of its own (8710, or
+   a spare one for a test run); nothing a PC runs listens on these, and a plain HTTP request sent
+   to one of them is not harmless: an ELF loader reads it as a payload, and one bare connection to
+   GoldHEN's loader stops it listening until the next boot. Refused on ANY address, because the
+   other console on the network is an address too. Every port the catalogue names for a payload of
+   either console is here, but our own 8710, which is also a companion's (test_boot_keep_c holds
+   the catalogue and this list together). */
+static inline int pms_pc_port_refused(int port) {
+    static const int OWN[] = {
+        9020, 9021,     /* the ELF loaders */
+        9090,           /* GoldHEN's loader (a PS4) */
+        2121, 1337,     /* GoldHEN's FTP and its other listener; the FTP servers on a PS5 */
+        8084,           /* Payload Manager */
+        9045,           /* OmniPad's controller-frame injector, which nothing may touch */
+        8095,           /* OmniPad's own API */
+        10101,          /* ShadowMountPlus's own API */
+        8770,           /* ps4mount's API, on either console */
+        53,             /* nanodns, a console's own DNS */
+        3232, 9081,     /* the kernel log listeners */
+        9028,           /* a HEN's own control port */
+        12800,          /* the old install daemon's */
+    };
+    for (size_t i = 0; i < sizeof(OWN) / sizeof(OWN[0]); i++)
+        if (OWN[i] == port) return 1;
+    return 0;
+}
+
+/* WHAT AN ANNOUNCEMENT MAY LEAVE IN A CONSOLE'S PC TABLE (3.99.5). /api/register-pc is a GET that
+   any device on the network can send - a browser sends no Sec-Fetch headers to a private http
+   address - and every address the table holds is dialled: by the release question the console
+   asks a PC (E7), by the library merge, and by every window that adopts a PC from /api/companion.
+   So only ANOTHER MACHINE is kept: four dotted numbers (one to three digits, no leading zero, each
+   at most 255), never 0.x, 127.x or 255.255.255.255, never the console's own address (`self`; NULL
+   when it is not known), and never a port of either console's own stack. Four dotted numbers also
+   keep a quote out of every reply that prints the address. The PS4's pc_addr_ok was the first copy
+   of this rule; this one holds the ports of both consoles. 1 when it may be kept. */
+static inline int pms_pc_addr_ok(const char *ip, int port, const char *self) {
+    if (!ip || port <= 0 || port > 65535 || pms_pc_port_refused(port)) return 0;
+    unsigned o[4] = { 0, 0, 0, 0 };
+    const char *p = ip;
+    for (int i = 0; i < 4; i++) {
+        int digits = 0;
+        while (p[digits] >= '0' && p[digits] <= '9') digits++;
+        if (digits < 1 || digits > 3 || (digits > 1 && p[0] == '0')) return 0;
+        for (int k = 0; k < digits; k++) o[i] = o[i] * 10 + (unsigned)(p[k] - '0');
+        if (o[i] > 255) return 0;
+        p += digits;
+        if (i < 3 && *p++ != '.') return 0;
+    }
+    if (*p || o[0] == 0 || o[0] == 127 || (o[0] & o[1] & o[2] & o[3]) == 255) return 0;
+    return !self || strcmp(ip, self) != 0;
+}
+
+/* ---- the console's own guard: its PAYLOAD_POLICY row ------------------------------------- */
+
+/* One row of the generated PAYLOAD_POLICY[] (payload_versions.h), as the console reads it. The
+   console parses no catalogue, so this row is the only place it learns that a stem is a HEN, a
+   helper or a manual one. */
+typedef struct {
+    int  jailbreak, helper, game_guard;
+    char on_update;          /* 'r', 's' or 'm'; anything else never restarts */
+    const char *stem;        /* the row's catalogue stem (PMS_POLICY_ROW fills it); NULL = unknown */
+} pms_policy;
+
+static inline const char *pms_policy_word(char c) {
+    return c == 'r' ? "restart" : c == 'm' ? "manual" : "stage";
+}
+
+/* WHICH PAYLOAD_POLICY ROW IS THIS PAYLOAD'S. By the catalogue stem first, then by the process
+   name: the generated table keys xpsemu-helper by its stem with proc "helper", and "helper" is
+   all Payload Manager's list shows of it. One row's stem and proc against the payload's: 2 is a
+   match by stem, 1 a match by process name (the row's proc, or its stem when it has none; the
+   payload's proc, or its stem when it has none), 0 none. */
+static inline int pms_policy_match(const char *row_stem, const char *row_proc, const char *stem,
+                                   const char *proc) {
+    const char *rp = (row_proc && row_proc[0]) ? row_proc : row_stem;
+    const char *pn = (proc && proc[0]) ? proc : stem;
+    if (stem && stem[0] && pms_eq_ci(row_stem, stem)) return 2;
+    if (pn && pn[0] && rp && pms_eq_ci(rp, pn)) return 1;
+    return 0;
+}
+
+/* The best row over a whole table: a stem match beats a process-name match, and the first row
+   wins a tie. -1 when none matches. Walks the rows by their size because the generated row type
+   has no name; PMS_POLICY_FIND is how a caller uses it. */
+static inline int pms_policy_pick(int count, const char *stem, const char *proc,
+                                  const void *stem0, const void *proc0, size_t stride) {
+    int best = -1, rank = 0;
+    for (int i = 0; i < count; i++) {
+        const char *rs, *rp;
+        memcpy(&rs, (const unsigned char *)stem0 + (size_t)i * stride, sizeof(rs));
+        memcpy(&rp, (const unsigned char *)proc0 + (size_t)i * stride, sizeof(rp));
+        int m = pms_policy_match(rs, rp, stem, proc);
+        if (m > rank) { rank = m; best = i; }
+    }
+    return best;
+}
+
+/* k = PMS_POLICY_FIND(PAYLOAD_POLICY, PAYLOAD_POLICY_COUNT, stem, proc); then, when k >= 0,
+   PMS_POLICY_ROW(PAYLOAD_POLICY, k, &row) and pass &row to pms_console_restart_decide (NULL when
+   k < 0: no row, never restarted). */
+#define PMS_POLICY_FIND(tab, count, want_stem, want_proc)                                      \
+    pms_policy_pick((count), (want_stem), (want_proc), &(tab)[0].stem, &(tab)[0].proc,        \
+                    sizeof((tab)[0]))
+#define PMS_POLICY_ROW(tab, k, row)                                                            \
+    ((row)->jailbreak = (tab)[k].jailbreak != 0, (row)->helper = (tab)[k].helper != 0,          \
+     (row)->game_guard = (tab)[k].game_guard != 0, (row)->on_update = (tab)[k].on_update,      \
+     (row)->stem = (tab)[k].stem)
+
+/* DEFENCE IN DEPTH (C3.3). A restart=1 that reaches the console is decided again here from the
+   console's own facts and its own policy row - whatever the request said about the stem. `facts`
+   carries stem, proc, plat, running, ours, game_running and transfer_running; its jailbreak, helper,
+   game_guard and on_update are IGNORED and taken from `row` instead. A stem with no row is never
+   restarted ("not-in-catalogue"), and the console never restarts itself: ours is the PC's
+   hand-over ("ours"). `explicit_press` selects C3.2 instead of C3.1.
+   A ROW FOUND BY A PROCESS NAME DECIDES BY ITS CATALOGUE STEM. The NEVER and game-guard sets are
+   catalogue stems, so when the row's stem is not the name the facts carry, the decision runs on
+   the row's stem with that name as the process name. */
+static inline void pms_console_restart_decide(const pms_restart_in *facts, const pms_policy *row,
+                                              int explicit_press, pms_restart_out *out) {
+    pms_restart_in in = *facts;
+    if (row && row->stem && row->stem[0] && !pms_eq_ci(row->stem, facts->stem)) {
+        in.proc = (facts->proc && facts->proc[0]) ? facts->proc : facts->stem;
+        in.stem = row->stem;
+    }
+    in.jailbreak  = row ? row->jailbreak : 0;
+    in.helper     = row ? row->helper : 0;
+    in.game_guard = row ? row->game_guard : 0;
+    in.on_update  = row ? pms_policy_word(row->on_update) : "";
+    if (explicit_press) pms_explicit_restart_decide(&in, out);
+    else                pms_restart_decide(&in, out);
+    const char *no = explicit_press ? "refuse" : "stage";
+    if (!strcmp(out->action, "restart-ours"))        pms_restart_set(out, no, "ours");
+    else if (!strcmp(out->action, "restart") && !row) pms_restart_set(out, no, "not-in-catalogue");
+}
+
+/* ---- the boot keep rule (CONTRACT_3995 B4) ----------------------------------------------- */
+
+enum { PMS_KEEP_FILE = 1, PMS_WRITE_BUNDLE = 2, PMS_ADOPT_SLOT = 3 };
+
+/* "" IS "THERE IS NONE", NEVER "COULD NOT TELL". A PB_DIR file that exists but could not be hashed
+   must not be passed as file_sha "" - that reads as no file, and the bundle would be written over
+   bytes somebody delivered. The caller leaves such a row as it is and logs it. A slot that could
+   not be hashed may be passed as "": the rule then never adopts, pairs with or stages it. */
+typedef struct {
+    const char     *file_sha;      /* PB_DIR's file, "" when there is no file */
+    const char     *bundle_sha;    /* the copy this build carries */
+    const char     *bver;          /* the bundle's release, "" when the catalogue gives none */
+    const pms_note *note;          /* PB_DIR's note for the stem, parsed; NULL when there is none */
+    const char     *known_v;       /* file_sha named by the journal or PAYLOAD_KNOWN (A3 1 and 3) */
+    const char     *slot_sha;      /* PS5 primary slot / PS4 primary GoldHEN copy, "" = none */
+    const char     *slot_v;        /* that copy's version by A3, "" = unknown */
+    int             slot_writable; /* 0 for a NEVER stem, our own ELF, pms-installer */
+    int             may_stage;     /* PS5 !autostart_disabled(); PS4 1 */
+    int             own_build;     /* pms-installer: built with this shop, carries no bver */
+} pms_keep_in;
+
+typedef struct {
+    int         action;            /* PMS_KEEP_FILE / PMS_WRITE_BUNDLE / PMS_ADOPT_SLOT */
+    const char *why;               /* one word for the boot log */
+    const char *fv;                /* the file's version (step 1), "" when unknown */
+    int         delivered;         /* a press (or an adoption) put these bytes here */
+    int         paired;            /* PB_DIR holds what the slot holds */
+    int         write_bytes;       /* PB_DIR's bytes change: write the bundle, or copy the slot */
+    int         write_note;        /* write note_tag / note_sha / note_by as PB_DIR's note */
+    const char *note_tag, *note_sha, *note_by;
+    const char *pv, *ps, *pby;     /* PB_DIR once final: version, sha, the note's by */
+    int         stage_slot;        /* step 3: put PB_DIR's file into the slot (pb_stage_keep_ran) */
+} pms_keep_out;
+
+static inline const char *pms_s(const char *s) { return s ? s : ""; }
+
+/* A NOTE ONLY A PRESS OR AN ADOPTION WRITES. The boot's own `bundle` and `boot` notes never count:
+   counted, a row with no bver (pms-installer) would keep the previous build's bundle for ever. */
+static inline int pms_by_delivered(const char *by) {
+    return by && (!strcmp(by, "pc") || !strcmp(by, "console") || !strcmp(by, "phone")
+                  || !strcmp(by, "slot") || !strcmp(by, "self"));
+}
+
+/* Bytes somebody pressed for - the only PB_DIR copy the boot may carry into a slot (step 3). */
+static inline int pms_by_press(const char *by) {
+    return by && (!strcmp(by, "pc") || !strcmp(by, "console") || !strcmp(by, "phone"));
+}
+
+/* The note PB_DIR should carry is (tag, sha, by); 1 when the one there is anything else. */
+static inline int pms_note_differs(const pms_note *n, const char *tag, const char *sha,
+                                   const char *by) {
+    if (!n) return 1;
+    return strcmp(n->tag, pms_s(tag)) != 0 || !pms_sha_eq(n->sha, sha) || strcmp(n->by, pms_s(by)) != 0;
+}
+
+/* 1 when version a is newer than version b by rule V; never for "cannot tell". */
+static inline int pms_newer(int (*ver_cmp)(const char *, const char *), const char *a,
+                            const char *b) {
+    return a && a[0] && b && b[0] && ver_cmp(a, b) == 1;
+}
+
+/* B4: CHOOSE PB_DIR's BYTES FOR ONE BUNDLED ROW, AND SAY WHAT TO WRITE. Returns out->action.
+ *
+ * Step 0 - our own build's parts (pms-installer) are always this build's.
+ * Step 1 - name the file: a note naming these bytes, the journal / PAYLOAD_KNOWN, the bundle
+ *          itself, a legacy note over other bytes; and whether a press delivered it, and whether
+ *          it is the slot's copy (paired).
+ * Step 2 - choose: a named file against the bundle by rule V (ties keep the file; "cannot tell"
+ *          keeps what 3.99.4 kept), the winner against the slot (only a strictly newer slot that
+ *          holds other bytes is adopted); an unnamed file that was delivered or paired is KEPT -
+ *          an unknown version is never replaced by a guess; an unnamed file nobody delivered gets
+ *          the bundle, which is then held against the slot exactly as the bundle is when there is
+ *          no file at all.
+ *          THE HAND-COPIED FILE GOES THROUGH 2b TOO. Read literally, B4 writes the bundle and
+ *          stops; the next boot then names that bundle by bver, finds the slot newer and adopts
+ *          it - two boots, two writes, and between them an autostart row would launch the older
+ *          bundle from PB_DIR beside a newer slot. Holding the bundle against the slot at once
+ *          gives the second boot's answer on the first.
+ * Step 3 - a slot older than bytes a press delivered is staged; a copy the boot itself wrote or
+ *          kept never changes a slot, so a new shop build never upgrades autoloaded payloads on
+ *          its own.
+ */
+static inline int pms_keep_decide(const pms_keep_in *in, pms_keep_out *out,
+                                  int (*ver_cmp)(const char *, const char *)) {
+    const char *file = pms_s(in->file_sha), *bsha = pms_s(in->bundle_sha);
+    const char *bver = pms_s(in->bver), *known = pms_s(in->known_v);
+    const char *slot = pms_s(in->slot_sha), *slot_v = pms_s(in->slot_v);
+    const pms_note *note = in->note;
+    int have_file = pms_hex64_ok(file);
+    int have_slot = pms_hex64_ok(slot);
+    int note_names_file = note && have_file && pms_sha_eq(note->sha, file);
+    /* LEGACY = A NOTE THAT SAYS A VERSION BUT NAMES NO BYTES (no sha line). An empty note file,
+       or one with nothing but a by= line, says nothing at all and is read as no note - 3.99.4
+       kept a file only for a note with a tag, and an empty one here kept a hand-copied file
+       for ever ("cannot-compare-legacy") where the same file with no note got the bundle. */
+    int legacy = note && !pms_note_is_v2(note) && note->tag[0];
+    int file_is_bundle = have_file && pms_sha_eq(file, bsha);
+    const char *win_v = "", *win_sha = "";         /* the winner, for step 2b */
+    memset(out, 0, sizeof(*out));
+    out->fv = "";
+    out->why = "";
+
+    if (in->own_build) {                           /* step 0 */
+        out->action = file_is_bundle ? PMS_KEEP_FILE : PMS_WRITE_BUNDLE;
+        out->why = file_is_bundle ? "own-build" : "own-build-replaced";
+        if (file_is_bundle) out->fv = bver;
+        goto notes;
+    }
+
+    if (have_file) {                               /* step 1 */
+        if (note_names_file && note->tag[0])           out->fv = note->tag;
+        else if (known[0])                             out->fv = known;
+        else if (file_is_bundle)                       out->fv = bver;
+        else if (legacy)                               out->fv = note->tag;
+        out->delivered = note_names_file && pms_by_delivered(note->by);
+        out->paired = have_slot && pms_sha_eq(slot, file);
+    }
+
+    if (!have_file) {                              /* step 2: no file */
+        /* A slot holding the bundle's own bytes is the bundle, whatever the journal calls it:
+           adopted, its by=slot note would count as delivered and outlast a later real release
+           of the name it was given (ties keep the file). */
+        if (have_slot && !pms_sha_eq(slot, bsha) && pms_newer(ver_cmp, slot_v, bver)) {
+            out->action = PMS_ADOPT_SLOT; out->why = "no-file-slot-newer";
+        } else {
+            out->action = PMS_WRITE_BUNDLE; out->why = "no-file";
+        }
+        goto notes;
+    }
+    if (out->fv[0]) {                              /* step 2a: a named file against the bundle */
+        int c = ver_cmp(out->fv, bver);
+        int keep;
+        if (c == 1)       { keep = 1; out->why = "file-newer"; }
+        else if (c == 0)  { keep = 1; out->why = "file-same"; }
+        else if (c == -1) { keep = 0; out->why = "bundle-newer"; }
+        else if (out->delivered)  { keep = 1; out->why = "cannot-compare-delivered"; }
+        else if (bver[0])         { keep = 0; out->why = "cannot-compare-bundle"; }
+        else if (legacy && !file_is_bundle) { keep = 1; out->why = "cannot-compare-legacy"; }
+        else                      { keep = 0; out->why = "cannot-compare-bundle"; }
+        out->action = keep ? PMS_KEEP_FILE : PMS_WRITE_BUNDLE;
+        win_v = keep ? out->fv : bver;
+        win_sha = keep ? file : bsha;
+    } else if (out->delivered || out->paired) {    /* an unknown version is never replaced by a guess */
+        out->action = PMS_KEEP_FILE;
+        out->why = out->delivered ? "unknown-delivered" : "unknown-paired";
+        goto notes;
+    } else {                                       /* copied by hand: the bundle */
+        out->action = PMS_WRITE_BUNDLE;
+        out->why = "unknown-by-hand";
+        win_v = bver;
+        win_sha = bsha;
+    }
+    /* step 2b: the winner against the slot - only a strictly newer slot is adopted.
+       NEVER THE WINNER'S OWN BYTES. A slot holding exactly what PB_DIR keeps is not a newer copy,
+       however it is named: A3 names a copy journal-first and step 1 names the file note-first,
+       so the same sha can carry two names. "Adopting" it changed no byte, rewrote a press's
+       note as by=slot and flipped the shown version on the boot after a stage (fuzz: 387 of
+       6.51 million start states). */
+    if (have_slot && slot_v[0] && !pms_sha_eq(slot, win_sha) && pms_newer(ver_cmp, slot_v, win_v)) {
+        out->action = PMS_ADOPT_SLOT;
+        out->why = "slot-newer";
+    }
+
+notes:
+    if (out->action == PMS_KEEP_FILE) {
+        out->pv = out->fv;
+        out->ps = file;
+        /* A NOTE THAT ALREADY NAMES THESE BYTES IS LEFT AS IT IS, so a press's by=pc|console|phone
+           survives every boot. A legacy note (a tag, no sha line) is left too: rewriting it as
+           by=boot would remove the very fact that kept the file, and the next boot would put the
+           bundle back. Any other note - none, one that names other bytes, one that says nothing -
+           is rewritten.
+           WHO WROTE IT COUNTS ONLY WITH THE BYTES. A legacy note's `by` names no file ("v0.7.0\n\n
+           by=pc" is a tag and a claim), so pby is "" and step 3 stages nothing from it: a slot is
+           only ever given bytes a press is proven to have delivered. */
+        if (note_names_file) {
+            out->pby = note->by;
+        } else if (legacy) {
+            out->pby = "";
+        } else {
+            out->write_note = 1;
+            out->note_tag = out->fv; out->note_sha = file; out->note_by = "boot";
+            out->pby = "boot";
+        }
+    } else if (out->action == PMS_WRITE_BUNDLE) {
+        out->pv = bver; out->ps = bsha; out->pby = "bundle";
+        out->write_bytes = !file_is_bundle;
+        out->note_tag = bver; out->note_sha = bsha; out->note_by = "bundle";
+        out->write_note = pms_note_differs(note, bver, bsha, "bundle");
+    } else {                                       /* PMS_ADOPT_SLOT */
+        out->pv = slot_v; out->ps = slot; out->pby = "slot";
+        out->write_bytes = !(have_file && pms_sha_eq(file, slot));
+        out->note_tag = slot_v; out->note_sha = slot; out->note_by = "slot";
+        out->write_note = pms_note_differs(note, slot_v, slot, "slot");
+    }
+    if (!out->write_note) { out->note_tag = ""; out->note_sha = ""; out->note_by = ""; }
+
+    /* step 3: reconcile the second copy, only with bytes a press delivered */
+    out->stage_slot = in->slot_writable && in->may_stage && !in->own_build && have_slot
+                      && !pms_sha_eq(slot, out->ps) && slot_v[0] && out->pv[0]
+                      && ver_cmp(slot_v, out->pv) == -1 && pms_by_press(out->pby);
+    return out->action;
+}
+
+#endif /* PMS_KEEP_H */

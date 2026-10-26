@@ -1,0 +1,765 @@
+{
+  "_README": [
+    "VERSIONS THIS APP HAS PROVEN, KEYED BY THE FILE'S OWN sha256.",
+    "",
+    "Some payloads write no version into their binary and none into their filename - ftpsrv, nanodns,",
+    "ShadowMountPlus and OnionHEN are all like that - so the catalogue would have to show a blank where",
+    "a version belongs. But when the file on disk is byte-for-byte the size of an asset in an upstream",
+    "release, it IS that release, and that is evidence rather than a guess.",
+    "",
+    "The running app makes that comparison whenever it checks for updates, and writes what it learned",
+    "here. The generator then stamps it into the catalogue, so the answer ships inside both ELFs and is",
+    "there on a console with no PC and no internet - which is where a version is least guessable and",
+    "most wanted. The key is the sha256, so a different build of the same project never inherits it.",
+    "",
+    "Nothing here is hand-written and nothing needs to be. Delete a line and the app will learn it",
+    "again the next time it checks."
+  ],
+  "versions": {
+    "fba508465a8c892882e88e2834ac2b6c445583b81629257764725528f3f5fd6a": {
+      "version": "1.16-ng-stable",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "aa7e9d94e32ef866e40844146330028329f8a8a529244e2ecc319ff9d8b0f5f9": {
+      "version": "0.4",
+      "from": "drakmor/nanoDNS",
+      "asset": "nanodns-ps4.elf"
+    },
+    "f19ae469b25453a7a4af4529527521d31f143100f18a2c6839666e7121c8bd32": {
+      "version": "1.16-ng-stable",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "fcfb7d47c3b295560ea1603dc015f7c4950353ef0faca16428bd425680ef1fc5": {
+      "version": "0.4",
+      "from": "drakmor/nanoDNS",
+      "asset": "nanodns.elf"
+    },
+    "3f716a7b2220c7e87e87452ae05cad689ef842d3beb4cdad6c526cb6dfc2b6b5": {
+      "version": "1.7beta2",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "aa3f98847948e2ae8ea600c3f437e28247a0a4f8b73651a046d2859924bf97b3": {
+      "version": "v0.0.13",
+      "from": "aydencharles/onionHEN",
+      "asset": "OnionHEN.elf"
+    },
+    "2a7427e20ba7a70bd8cd01e47eb00ee7ca82db82dff3da7884f48f9c3fcbe95a": {
+      "version": "1.7beta3",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "c587a0e92158d0a64f1c78e10a9743709b3ab194bee2d4cf8ffdd3147c3a7530": {
+      "version": "v0.9.0-beta1",
+      "from": "aydencharles/onionHEN",
+      "asset": "OnionHEN.elf"
+    },
+    "fc4e5f715e76660ce34bde2adb10eaf1d069cb2cdf06f7a380896dfb62bd0c4a": {
+      "version": "1.7beta4",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "a6de0af1d2b427cad5f69a32203407115d91b71e8291f92acf2545a5850a7600": {
+      "version": "v2.5",
+      "from": "elripalda/Porpoise-Dolphin-Emulator-for-PS5",
+      "asset": "Porpoise-2.5.zip"
+    },
+    "7eb4e599c2be96fc835874969788a7aca5c81d6d33a5228bf414ad031d535cfa": {
+      "version": "vk-285-130",
+      "from": "Swordpdf/PS5SX2",
+      "asset": "PS5SX2-vk-285-130.zip"
+    },
+    "66260113cd7806426689ec19489a4f2c363ee6b99db50d43766d109ba94ce7e6": {
+      "version": "Alpha-2",
+      "from": "ZiZc3/XPSemu",
+      "asset": "PPSA97358.zip"
+    },
+    "dd2e78af126d9d115df147a0f2bff6269de7a3eee5a556e06b6c21726a36f087": {
+      "version": "v0.9.0-beta2",
+      "from": "aydencharles/onionHEN",
+      "asset": "OnionHEN.elf"
+    },
+    "e85fd63b705498488f39c09c9aea6f9fa22e0df2e932865de49a8cedf25172d5": {
+      "version": "1.7-beta5fix1",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "02c28f0ce26ae21fdcfc75f02de44030a64e4fcb07d8ac635ed5a04ae2e82c4d": {
+      "version": "v1.0.2-dev-ff3826a",
+      "from": "itsPLK/ps5-y2jb-autoloader",
+      "asset": "y2jb_update.zip"
+    },
+    "9a099b48e0c7f21618878b59cf7c1a310573b4a86c1847f42f0120a6977edf88": {
+      "version": "rarch-v1.22.2-15",
+      "from": "gen04177/rarch-ps4",
+      "asset": "IV0000-BGEN00070_00-RARCH00000000000.pkg"
+    },
+    "167624d93ecd1bc1146f55785505fe9405ad1d17f626bba6502abe024d3c6802": {
+      "version": "v04.16",
+      "from": "iHaiDeeZ/DolphinPS4",
+      "asset": "DolphinPS4-v04.16.pkg"
+    },
+    "efe92ae36266ccb3774e91ae1c3ff54cbcaaf0ea4d0073771e27d1802dbeaf48": {
+      "version": "v0.39",
+      "from": "RoberixStudios/rpcs3-port-for-ps4",
+      "asset": "RPCS3.PORT.FOR.PS4.v0.39.by.Roberix.Studio.pkg"
+    },
+    "8ad56d7a1add21943d02c2e76fddadd72ab7ceec6b984438884229942e026d83": {
+      "version": "v3.99.2",
+      "from": "XavyProd-Git/pkg-mutant-shop",
+      "asset": "PKG-MUTANT-SHOP-PS4.elf"
+    },
+    "ab9a6cb4d3b1daf139d4d646e402b1cf569071acd64599c936d7a3a6164dc779": {
+      "version": "v1.11",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "339d9471b79a75df06aefbb9a21f8fd42e919c2ca0643dc3d6d0698221119cc8": {
+      "version": "v3.99.2",
+      "from": "XavyProd-Git/pkg-mutant-shop",
+      "asset": "PKG-MUTANT-SHOP.elf"
+    },
+    "2a42054fd9725e1d9595ff4add95abc30e5b49446fcdcb96c06775a376a841c4": {
+      "version": "v0.6.3",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.6.3.elf"
+    },
+    "72467a3d8697961d611603956c4e63d96904197e57b175ff73e41d80badcaf25": {
+      "version": "v0.6.0",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "c2fb6f6bf39a94572f2b34390d5fae7ccd257c734417709a248acb6cd6e18522": {
+      "version": "1.7beta6",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "f662c75a502e4f1bc41b055dcb490625f8222c499ce437dc80f439a3a279e93f": {
+      "version": "v0.6.1",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.6.1.elf"
+    },
+    "5e76e327cd0a85481096b7206e05047bc3fc169122326be1d5a2c9f9c714033b": {
+      "version": "v1.0.3-185cdf8",
+      "from": "itsPLK/ps5-y2jb-autoloader",
+      "asset": "y2jb_update.zip"
+    },
+    "6b03ec37c9e7e89645784cbd8555a87d02f96a70182413c7cfea42049d0dee1d": {
+      "version": "v03.30",
+      "from": "iHaiDeeZ/Crema",
+      "asset": "Crema-v03.30.pkg"
+    },
+    "ec87ad20f78be2d7cb82e9d77e72352b079e049baac3c1a211960ccd6f252e62": {
+      "version": "1.7beta6-fix2",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "e8730c816fe762c52a9aa88c2116520569fa4448c49ff4c2035001ab9427601a": {
+      "version": "v0.6.1",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "82cbb1e70f8a562317d6b65269cf6aa0d7d94e22df4f1ac89a260ca0ec261252": {
+      "version": "v1.10",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "ec5212794dc6e44ee8e70fd0549abec6d3dac8c3e03ddbeafd9f869ffe97d4e8": {
+      "version": "v1.09",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "17294fb95736b9871457c255c0fa2ce2fc2c0401f5cc5b26abd077393b018361": {
+      "version": "v1.08",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "eb730eccd1a333f94e918076d053b4d20701f7c97e6356e591cebabfb4e0fa2d": {
+      "version": "v1.07",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "c8523b06ae2eab935f93e8a538ee3ef36df4ffd6bbc301ecdbff21ff12d654f2": {
+      "version": "v1.06",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "aa735e79f5daa9a4bc4f7f1c9e84c90a9665da9d03c7e94a964af5090678954c": {
+      "version": "v1.05",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "df425cf117cb4d2a3e9dfbb49ec4c4b8cf198f0d9c5cf3728d1a840d97a92220": {
+      "version": "v1.04",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "54df47a48d9c5ee4338ef70ba66093908a4f2845e53468bdd7c080b65d7488c1": {
+      "version": "v1.03",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "7dab39a466ae9438e245435f0d9e87d014c4ca51ff6ad6901613d33aca769195": {
+      "version": "v1.02",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "5f006261c6dfdde9ce558d245363e6f4acb8a7e1571cfced4174ecf54ed5da45": {
+      "version": "v1.01",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "512a1908dd45ed774e62d90d50f8a488aff177567ea6ec5b81deee451e9f182a": {
+      "version": "v1.00",
+      "from": "EchoStretch/kstuff-lite",
+      "asset": "kstuff.elf"
+    },
+    "c35b8f6dbe4355be7e55891e6b326d82f3d6aae8483f6cf0e27d372b0aea97ae": {
+      "version": "HYPERHEN_V0_9_2",
+      "from": "Michele-M-Media/HYPERHEN",
+      "asset": "HyperHEN-v0.9.2.elf"
+    },
+    "513fe648d8b72b5e3df83f4dd40a36f957108bf93e82e13450ca76e24699fb36": {
+      "version": "vk-285-177",
+      "from": "Swordpdf/PS5SX2",
+      "asset": "PS5SXHelper-no-data-mount.elf"
+    },
+    "f7960126abe5ad30869fbe01235fecf2bfac71bd90ee3b9c9eb22810b699e736": {
+      "version": "vk-285-177",
+      "from": "Swordpdf/PS5SX2",
+      "asset": "PS5SXHelper.elf"
+    },
+    "3fd3707a2eee7cd68a3a019d3fec19e923db444dd0811d90102ddbf26398484f": {
+      "version": "vk-285-171",
+      "from": "Swordpdf/PS5SX2",
+      "asset": "PS5SXHelper-no-data-mount.elf"
+    },
+    "9fa809eb10e1fe5149b2d031f55497d7b050e950ec5aec38bac7ebe1ef6da153": {
+      "version": "vk-285-171",
+      "from": "Swordpdf/PS5SX2",
+      "asset": "PS5SXHelper.elf"
+    },
+    "737d95a8a1545447c4166b094005704465e420f79f54e882e30e7f9e4cde6210": {
+      "version": "vk-285-139",
+      "from": "Swordpdf/PS5SX2",
+      "asset": "PS5SXHelper.elf"
+    },
+    "61270150b202550480fe3725c9e4c59035ddff8e94e128d627861e4ac6dd06e4": {
+      "version": "v0.4.17-beta",
+      "from": "Vld439/PS4Mount-PS4",
+      "asset": "ps4mount-ps4.elf"
+    },
+    "6512e34602fca492341be9dd03ff817c9f4f3d301affcded281faf413c64ad4b": {
+      "version": "v0.4.16-beta",
+      "from": "Vld439/PS4Mount-PS4",
+      "asset": "ps4mount-ps4.elf"
+    },
+    "5935e80caef50d39cd4e937111ad921b6f8055974c7ffe9772f7eac8873026a8": {
+      "version": "v0.4.15-beta",
+      "from": "Vld439/PS4Mount-PS4",
+      "asset": "ps4mount-ps4.elf"
+    },
+    "25f7a1592f5a917073e69e97548e814f76df74723a0acda0c3cb2d757b5211ea": {
+      "version": "v0.2.0-beta",
+      "from": "Vld439/PS4Mount-PS4",
+      "asset": "ps4mount-ps4.elf"
+    },
+    "c688e18ed6aa281438fb3bf2b05ff6fab4b9d91c7cd9c102dfec1c22fda3503f": {
+      "version": "v0.1.0-beta",
+      "from": "Vld439/PS4Mount-PS4",
+      "asset": "ps4mount-ps4.elf"
+    },
+    "31c8a3479937e310f758d36d87c937c91ae942921fa4645473b3d228a7d88959": {
+      "version": "Alpha-2.1",
+      "from": "ZiZc3/XPSemu",
+      "asset": "helper.elf"
+    },
+    "29c271432859a394d433329c7a58c7df27912ad7fa5551cd2ac0374f834bf716": {
+      "version": "Alpha-2",
+      "from": "ZiZc3/XPSemu",
+      "asset": "helper.elf"
+    },
+    "1f1f7c883d5d998be1d95d7d80b718f85180f8156f257661b0f445a7c6b7c212": {
+      "version": "v0.9.0",
+      "from": "aydencharles/onionHEN",
+      "asset": "OnionHEN.elf"
+    },
+    "a5c8dafe2af2681e8014421400c4ade4183a8d8be6dad6080dbd0930fa159e00": {
+      "version": "v0.0.12",
+      "from": "aydencharles/onionHEN",
+      "asset": "OnionHEN.elf"
+    },
+    "edc5663c32bad01df9c4045bc93c1bdfecafd84c3414774ef42c522744d40868": {
+      "version": "v0.0.11",
+      "from": "aydencharles/onionHEN",
+      "asset": "OnionHEN.elf"
+    },
+    "fd6618fa00f4fc8ba437334aa20577acd79307fea19f6e210477a23d24fa18b6": {
+      "version": "v0.0.10",
+      "from": "aydencharles/onionHEN",
+      "asset": "OnionHEN.elf"
+    },
+    "5a800488c3727d32bbbd46dba0a4f8a418aa9e3ad6b5830c49bb85baad609f46": {
+      "version": "v0.0.9",
+      "from": "aydencharles/onionHEN",
+      "asset": "OnionHEN.elf"
+    },
+    "00677d6cfac752f1da395d2aeddfee1b5f8f3a3175c524bb0ca90afd9ea0d624": {
+      "version": "v1.0.4-hotfix1",
+      "from": "diegobarbosaa/OmniPad-PS5",
+      "asset": "OmniPad-PS5-1.0.4.elf"
+    },
+    "fdd8bc43cb33ea77eee9e7b9cf0997260fed9cf21f1b36ad05c2bb772a847dc9": {
+      "version": "v1.0.4-beta-test",
+      "from": "diegobarbosaa/OmniPad-PS5",
+      "asset": "OmniPad-PS5-1.0.4.elf"
+    },
+    "a8f9d7f76e8749912508ade0cd5c78076b5bbf1271813c78c80c3d3d9d4777ee": {
+      "version": "1.7beta7",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "7c00d7ca71f29c12a4201063cfe9c69f21570a91df7e58d67ff6e157c08456a2": {
+      "version": "1.7beta6-fix1",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "0d54a8467ec3544e1c7b365c9f100b2bf42bf4633cb768bde7c8f16b6cfb5375": {
+      "version": "1.7beta5",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "f15653fe90d81e5f82841ca693c0599d307c384d6454c1b0cc18190ae1ef4812": {
+      "version": "1.7alpha8",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "42a215e10d655a6fcca4d837e28efe051993d7e72cb630e9ff83d4b10d5b0c70": {
+      "version": "1.7alpha7",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "a35246fb3bb6042b25653b51cdcbc33254b40339342bf1d2dd0d2eceee2ca526": {
+      "version": "1.6beta16",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "8ab32f4cede840a73515c05697fe81759bc98cf41fc22b43e09943262f447e99": {
+      "version": "1.6test15-fix2",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "9ce685d2b42f740a9d67f7fec3965a757c93202c50cf41a3a4d4bd18a77e6165": {
+      "version": "1.6beta3",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "d39967ad5ba13862011847c5128267a3eead1c464f789186c4ab10b4bd6d64d2": {
+      "version": "1.6beta2",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "a81ee83ff5fb088e3a0064e60a6ddbd4c4b4a37ab310a9564789f7a2e87b1b2a": {
+      "version": "1.6beta1",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "689749049fd5837322231b746cc4d058a4963fdd123e7b1637089aeea4d9294f": {
+      "version": "1.5beta6-fix1",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "11efc0b3663c8a7d52b14c2e69b261c6214fd9f9676eab13c9c3b29381c22a10": {
+      "version": "1.5beta5",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "50ec650afac0c309c197fe1929e913fb31343f7afdd68dfa2cd42ec89546b1eb": {
+      "version": "1.5beta4",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "2b06cfb7895321eef8c4e618d3cebd65c1016d2a63c5e7b45a8d3b9aa8621b15": {
+      "version": "1.5beta3-fix2",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "ba0f8a4e27dff8bd8aabe5dde4b6985067082c0815f18b4eed03e3a05d96f74c": {
+      "version": "1.5beta2",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "204a3e43f38c37d5e75336d3f4f9c7340a638a035d7af5b402abbf85f58375b8": {
+      "version": "1.15-beta",
+      "from": "drakmor/ShadowMountPlus",
+      "asset": "shadowmountplus.elf"
+    },
+    "8052c75c040a5f5f32e834eb8259f782b8a24b0527a912ab902120a1188deec2": {
+      "version": "1.6-ng-test2",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "6364e0529416f400be123c52acdcda68efd5179d971c060286022131fd047b8e": {
+      "version": "1.6-ng-test2",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "c40e8f7d741234d0b61036826d8db2bf8ddb6a8e8e2ea591bb473743d8fb3c54": {
+      "version": "1.16-ng-test1",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "1eb52ed530d8441686e108b4abc0785f6e124c974f3d522d5c7b08b94a927bf9": {
+      "version": "1.16-ng-test1",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "f6fdc1c870b6179d537c6e1e6a941707a38c36bfd7bd0d5e64418f5744e07f24": {
+      "version": "1.15-ng-stable",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "913a443af847b6861ec11748e2640f62d1fc1027076f576aa0ddccab8507311f": {
+      "version": "1.15-ng-stable",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "853b9519acb25fefc27b54ce664eb476510dd1abf1a73b2e567cafb3f87727bb": {
+      "version": "1.15-ng-beta9",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "cddb7b2951949ae1a92b0aeb5c08b73e18450569dd16c21aa88d2754464a805a": {
+      "version": "1.15-ng-beta9",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "85852655a891cdb2e9a7dc023b2318b8358187a50196faa5646f8e66970be55a": {
+      "version": "1.15-ng-beta8",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "e033fb02371ed45b42cb07b5979b490d1938af19229fd73e883ebf4cbfad2520": {
+      "version": "1.15-ng-beta8",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "2b30018f335f77a448b3bf868e8284ab0cef950ec48074311dffbc48146eb414": {
+      "version": "1.15-ng-beta7",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "d0219821732633decf6376c3c9c4ae398970e22978574ec00d0509826a36a01b": {
+      "version": "1.15-ng-beta7",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "115878d2e1728993c15fa72c9533fee5cc7ed3256b621b96b4433831e83ca673": {
+      "version": "1.15-ng-beta6-fix1",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "7de461e97017d6653be8cd0ba095769d399a1ec86691cf68936f421417b2afc3": {
+      "version": "1.15-ng-beta6-fix1",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "253d743e50754892d597bb0569cddf6f5d20f3395c2938596e83ac93d24373dd": {
+      "version": "1.15-ng-beta6",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "4aba3ca741d183b49642c7c705f85ed9167b2bb9a6fe54de141fb4af694e0a88": {
+      "version": "1.15-ng-beta6",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "f4ee4badfe192d6888b42096072aad1ed15cf76387289a5b177d3e9becc4914c": {
+      "version": "1.15-ng-beta5",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "e1d0ebb892d982a7a5f4f4401f5c0af1d35106f8a00e6e8298a0f61ab827d9bd": {
+      "version": "1.15-ng-beta5",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "c72a9a1ffda6f6ee07d2678420220262b890a26dd1ac987133545f6b1a54390c": {
+      "version": "1.15-ng-beta4",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "efc550bc58b3c59ec9835cbd9841d2cccbf07c4252dd35a5f6208266c96188fe": {
+      "version": "1.15-ng-beta4",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "5b13d38db6b026853ad07d6ea4b27f856f7dea25fb1af21ad0cea959ca60d2ea": {
+      "version": "1.15-ng-beta3",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps4.elf"
+    },
+    "36276a63e018a9f787cb1faf63130b80a61067e57ca77d4fb6a00e9386bdc10f": {
+      "version": "1.15-ng-beta3",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "2ad9dfe3036da32aad70f7be7f6c93367d6e08daec9247cd93cbcf73764ae338": {
+      "version": "1.15-ng-beta2",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "9d168ade991ac8e884209a3603826e93682c82899c3204e7b94d89f2653f350d": {
+      "version": "1.15-ng-beta1",
+      "from": "drakmor/ftpsrv",
+      "asset": "ftpsrv-ps5.elf"
+    },
+    "09b7c87903dc28f5bbb40855572776adb10afa1b61f310fac5a9550f6dbd033b": {
+      "version": "0.3",
+      "from": "drakmor/nanoDNS",
+      "asset": "nanodns-ps4.elf"
+    },
+    "ce1c8b31036ab948da65b362a4b6f249ffca8a555fc5bc4b051ec65d041bc944": {
+      "version": "0.3",
+      "from": "drakmor/nanoDNS",
+      "asset": "nanodns.elf"
+    },
+    "8c2d0dedfd02f544facc22cf79d7b0bb04fa49f69896e6c25ce5ee13e35b45fa": {
+      "version": "0.2",
+      "from": "drakmor/nanoDNS",
+      "asset": "nanodns-ps4.elf"
+    },
+    "278732b2f5ae801d5f9a303d8fc96d97f7bf153833aa058534a41ef028d76c86": {
+      "version": "0.2",
+      "from": "drakmor/nanoDNS",
+      "asset": "nanodns.elf"
+    },
+    "cc18b5461a0e868b31b5ac77bda9902cc7354864f55de86f77945ad6ce2985f3": {
+      "version": "0.1",
+      "from": "drakmor/nanoDNS",
+      "asset": "nanodns.elf"
+    },
+    "9a99fdeb2be8ebee823b14636e0aac5721386feabcfe97e27dc6d5b3e4158bb7": {
+      "version": "v0.7.0",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "23ef99696af8da139fafd13e97e0d1f94968f2e745cb79e45a6aa71bc6391549": {
+      "version": "v0.5.1",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "656988c71c6057207986498083c1fd219b17a94d7d98f94dde50162680c33787": {
+      "version": "v0.5.0",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "338c325b5a237e6ecee6aeda4dd0e50e5bc5676aef7a59a4c9079308048f3680": {
+      "version": "v0.4.4",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "206fa653a7230939f6a2db2a518cd234a5dc3799fa8dc83ac5e8d8e09f4ebb7c": {
+      "version": "v0.4.3-experimental",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "29b9224e7f07948d1f4b5766af0e6c1aa32fb3bdd990abb7e737a2f680ffe2c7": {
+      "version": "v0.4.2",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "c4c24a5c1e03cf9f8edf752567041270f6e99fa73af98bce8e884a7e20286c7d": {
+      "version": "v0.4.1",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "0d8a81191eb674344a13cc69a53e56eba21c1fec6cf9efbf51ae5b456218844d": {
+      "version": "v0.4.0",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "67d7248cd3cc3e4bd6ed063e1242e492ae6c33b94b60c1bdb031e8df0ccf6193": {
+      "version": "v0.3.4",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "071561a0cb23aab3ba2b4a6077e26794e6932ed418d37821ad48d79cce3d1f03": {
+      "version": "v0.3.3",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "193d00e918c29c0c8c7fd7fe2b7eb4a158132aeaeeda599f40817b63e8f3c9ae": {
+      "version": "v0.3.2",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "99716c915d8872576992d284bda6853d1623562ea6914217ec0aec0206205550": {
+      "version": "v0.3.1",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "dec36e1cdb2fa6c2b108477d1734b9f94c2bd11adf30be10ce43fe91df8f8e8f": {
+      "version": "v0.3.0",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "e6da85cd166fd9a44efc46c5309f61784ceb72aa9e0aa879f512148d72adc499": {
+      "version": "v0.2.0",
+      "from": "gasb07/ps4mount",
+      "asset": "ps4mount.elf"
+    },
+    "0cd5e0cc89ca4db6586dc1ff6f335caa4e33b50951c0ef86f5d1ea971f34e9c5": {
+      "version": "v0.6.2",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.6.2.elf"
+    },
+    "5165cbe4c13360828bd0f5d558cdbb9e2d55b0660b1dc7f7a58d3f4ee9e23285": {
+      "version": "v0.6.1",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.6.1.elf"
+    },
+    "5b31079d81d6467f2754edd1d6dbe63b0306502e135c21a425ecb263e39e2059": {
+      "version": "v0.6.0",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.6.0.elf"
+    },
+    "62b3ba2a4937c2afc502f9a4e7242cca538610ebb4ae2800c7c6f72e7f268e7c": {
+      "version": "v0.5.2",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.5.2.elf"
+    },
+    "05617c69ea145d1c11b8f7a6b7d3bd9e6df3831afd25d71a4ac85d63fb8e28aa": {
+      "version": "v0.5.1",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.5.1.elf"
+    },
+    "1fe181908027fc625147ac888288ed1bee72a378b4751d36a8a8e0582d306169": {
+      "version": "v0.5.0",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.5.0.elf"
+    },
+    "ed6039f1f62a9de5016721e003a11da001a09695718e5b893424d9af0a5d56a2": {
+      "version": "v0.4.2",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.4.2.elf"
+    },
+    "8f26faf1f6e831150af3284e2cca4944917f073efedfb4db0335cfab75a17951": {
+      "version": "v0.4.1",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.4.1.elf"
+    },
+    "460808dead44100c4cb6e4ad8a768ffd1c5445afc7d1cb83e2727030240a85fd": {
+      "version": "v0.4.0",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.4.0.elf"
+    },
+    "8a214dcc190c893b1dea43ab64cb89c431a34630906c31413f6f44c0389b698e": {
+      "version": "v0.3.3",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.3.3.elf"
+    },
+    "518740adbacccb9094fadb07dd424c53ee290f38306449ccc9d6957fdf813c0b": {
+      "version": "v0.3.1",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.3.1.elf"
+    },
+    "18cdd03af7aed869be8e9ca37856ad159f34d8e816a036f366d176bf8516821d": {
+      "version": "v0.3.0",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.3.0.elf"
+    },
+    "511c6b687c5a4245323977f5d851f81050c7c7f88aa16b58ae47111a5280d792": {
+      "version": "v0.2.0",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.2.0.elf"
+    },
+    "33029ec7e3fb82f63839582169ab44f01650547870050e4ee8f76eaaa8733ce2": {
+      "version": "v0.1.1",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr-v0.1.1.elf"
+    },
+    "71ef59287f1c708e3c16575574a45396d3d6ac1b5bf3ca518b1e3bf9485d224c": {
+      "version": "v0.1.0",
+      "from": "itsPLK/ps5-payload-manager",
+      "asset": "pldmgr_v0.1.0.elf"
+    },
+    "b4dc090ea7f22529d507e684909ab4524a21a6a26777a425bf787dbffc5b419c": {
+      "version": "v0.6.0",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.6.0.elf"
+    },
+    "f990e48e8330231d2066a7b8ab6dc25fda83b2cc36cb426c472b35b33767451a": {
+      "version": "v0.5.2",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.5.2.elf"
+    },
+    "80083f76383944e1f87c2d4126e4e067cd70bd8013feb538575bc2cb08258a78": {
+      "version": "v0.5.1",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.5.1.elf"
+    },
+    "83c2128520267515fe2f197db35427bb95b7273934e52ad3c6bf668a4ef27b7f": {
+      "version": "v0.5.0",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.5.0.elf"
+    },
+    "179d5e52ec3e0f595900b40883c0e10cc1fba1efc275a547f47e828d45d05915": {
+      "version": "v0.4.0",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.4.0.elf"
+    },
+    "69beea7c4460d283606889f7ae1685f32e8fb7203274c279eeefa97fe4f1eb17": {
+      "version": "v0.3.1",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.3.1.elf"
+    },
+    "0d4ca326cdb060a00e12b904ce46e9e3a0b935f44f261c2d63f2a0a6d7f98d57": {
+      "version": "v0.3.0",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.3.0.elf"
+    },
+    "e8cfaaf19855ae58a12394ab2277e2f878903594c6a6a84b04174324e0e92d6a": {
+      "version": "v0.2.1",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.2.1.elf"
+    },
+    "162892ca3d6ae9b89764fa6447401b94e62148b21855a9b971b41458955accc1": {
+      "version": "v0.1.1",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.1.1.elf"
+    },
+    "9bd7d73b30d590546284cea1f0f6e8ef7b4af0f3be27e8798da8cd12cbc244ad": {
+      "version": "v0.1.0",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.1.0.elf"
+    },
+    "3e34a741fcba833baab12d6ed4ee2d22c2ebb34280a54489984e1ad8c83412bc": {
+      "version": "v0.0.3",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.0.3.elf"
+    },
+    "0ac7f5abe646c8a3ee24ddd3dd2ffb7d722cb2ad50950d3da495ef986825c0dc": {
+      "version": "v0.0.2",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.0.2.elf"
+    },
+    "e668511ff4020c9cd4030532c11d67e8b431256ee548ffcf0206b3ee8b8ec4fb": {
+      "version": "v0.0.1",
+      "from": "itsPLK/ps5-webkit-autoloader",
+      "asset": "webkit-autoloader-installer_v0.0.1.elf"
+    },
+    "2ecaaac60f9575235e064c4800051e839115d10b60fee8446b4d2416a22afc6a": {
+      "version": "v2026.10.22-all11-13",
+      "from": "soniciso1/ps5-linux-loader",
+      "asset": "ps5-linux-loader.elf"
+    },
+    "419b393fcec1fd9fc43210dbfb2b1b7e2c5bf1bea384738705fd313ff599b333": {
+      "version": "v13.60",
+      "from": "soniciso1/ps5-linux-loader",
+      "asset": "ps5-linux-loader.elf"
+    }
+  }
+}
