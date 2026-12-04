@@ -1,0 +1,3 @@
+# EVERY FILE COMES OUT OF GIT AS IT WENT IN. The cheat library, the fixtures and the bundles are compared by their bytes, and a
+# shell script with Windows line endings does not run: no line ending is changed for anybody's settings.
+* -text

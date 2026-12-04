@@ -1,0 +1,2582 @@
+{
+ "_README": [
+  "THE RESTART DECISIONS, ONE TABLE FOR THREE IMPLEMENTATIONS (CONTRACT C3, G2.3).",
+  "",
+  "`cases`: each row's `in` goes through payloads.restart_decision (C3.1, an Update) and",
+  "payloads.explicit_restart_decision (C3.2, the owner's Restart press) - and through",
+  "shared/pms_keep.h's pms_restart_decide / pms_explicit_restart_decide and the page's",
+  "phbRestartWanted / phbExplicitRestart - and every answer must equal `update` / `explicit`.",
+  "`pending_why` is A7.2's pending.why for a payload that runs the old copy, from the",
+  "explicit answer and `autoload` (payloads.pending_why, pms_pending_why); \"\" when nothing",
+  "is pending.",
+  "",
+  "Inputs: stem is the catalogue stem and `proc` (optional) the name the process",
+  "runs as - the NEVER set, the game guard and ftpsrv are tested against both; running is",
+  "true / false / null (null = the console did not check it, which is not running);",
+  "on_update is the catalogue word or \"\" for its default; game_guard the catalogue flag (the",
+  "game-guard list counts too); game_running = a non-system big app runs; transfer_running =",
+  "the console is busy or the PC has a transfer to it queued.",
+  "Stems and on_update are read trimmed and case-insensitively, and a running count above 0 is running.",
+  "",
+  "`policy_cases`: the console's own guard (C3.3). `row` is the stem's PAYLOAD_POLICY row",
+  "(null = none) and replaces whatever the request said about the stem; `explicit` selects",
+  "C3.2. Run by the C half only.",
+  "",
+  "Every expectation here is written by hand from the contract. Nothing in this file is",
+  "produced by an implementation it tests.",
+  "",
+  "4.0.0 (CONTRACT D6, E4, E7.13) - the rows named \"4.0.0 ...\":",
+  "  on_update takes two more words, both STAGE-ONLY FOR A RESTART: \"run-once\" (an installer whose",
+  "  update is one run of the staged copy, done by its own action - POST /api/payloads/run-once) and",
+  "  \"self-update\" (Payload Manager, which switches to the copy placed in its own folder at its next",
+  "  start). Update: ... manual, run-once -> stage/run-once, self-update -> stage/self-update, then",
+  "  stage-only, game-running, transfer-running. Restart press: ... manual, run-once -> refuse/run-once,",
+  "  self-update -> refuse/self-update, then game-running, transfer-running. pending_why: self-update",
+  "  is next-boot whatever autoload is; run-once is \"\" (an installer leaves nothing running). The",
+  "  jailbreak, helper and PS4 rules stay before the word; the NEVER set stays first. The rows use stems",
+  "  OUTSIDE the NEVER set (an-installer, a-self-updater), so `never` does not mask the new branches;",
+  "  webkit-autoloader-installer (run-once) and pldmgr (self-update) keep `never`.",
+  "  E7.13's rows name the stems 4.0.0 adds to NEVER_AUTO (browserps5, pswloader, ps5debug-ng,",
+  "  bazzite-bootc-loader - and noupdate, ps4debug-ng, patch-bundle-loader-prospero) and to GAME_GUARD",
+  "  (kraken-mount), in all three homes.",
+  "  policy_cases: the generated PAYLOAD_POLICY chars 'o' (run-once) and 'u' (self-update); a char this",
+  "  build does not know reads as stage (J order 8).",
+  "  Each 4.0.0 row carries `pins`: the contract line and the C function it holds. No reader takes",
+  "  `pins` as an input.",
+  "",
+  "`_said` and `_refuse` (4.0.0, CONTRACT D6) ARE NOT COMMENTS. They are the one text",
+  "  for the two new reasons, which no table had: `_said[why]` is the restart step's tip -",
+  "  companion/server.py _PL_SKIP_SAID[why] and shared/pms_keep.h pms_restart_said(why), word for word",
+  "  (tools/test_boot_keep_c.py already holds those two equal, so they change together); `_refuse[why]`",
+  "  is the explicit press's refusal, server.py _PL_REFUSE[why] (%s = the item's name). Their keys start",
+  "  with \"_\" because tools/test_boot_keep_c.py reads every other top-level list as cases.",
+  "",
+  "PERTURBED (each once, on a copy of the tree):",
+  "# PERTURBED: pms_restart_decide's run-once branch removed -> \"4.0.0 D6: an installer (run-once) running, outside the NEVER set - an Update stages it\" (update)",
+  "# PERTURBED: pms_explicit_restart_decide's self-update refusal removed -> \"4.0.0 D6: a self-updating payload (self-update) running, outside the NEVER set\" (explicit)",
+  "# PERTURBED: pms_pending_why's self-update -> next-boot removed -> \"4.0.0 D6: the same self-updater in autoload - still the next boot\" (pending)",
+  "# PERTURBED: pms_policy_word without 'o' -> policy \"4.0.0 D6: an 'o' (run-once) row - an Update stages\" and \"... - a restart=1&explicit=1 is refused\"",
+  "# PERTURBED: pms_policy_word without 'u' -> policy \"4.0.0 D6: a 'u' (self-update) row - an Update stages\"",
+  "# PERTURBED: the policy word decided FIRST in pms_restart_decide -> the D6 order rows (an installer / a self-updater not running; the jailbreak-layer, helper and PS4 rows; policy \"an 'o' row of the jailbreak layer\") and both E4 rows",
+  "# PERTURBED: webkit-autoloader-installer, then pldmgr, taken out of PMS_NEVER_AUTO -> \"4.0.0 E4: the WebKit autoloader installer ...\", \"4.0.0 E4: Payload Manager, self-update ...\"",
+  "# PERTURBED: pms_policy_word's unknown char read as restart -> policy \"4.0.0 J order 8: a policy char this build does not know reads as stage\""
+ ],
+ "cases": [
+  {
+   "name": "ShadowMountPlus running, no game, no transfer",
+   "in": {
+    "stem": "shadowmountplus",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "restart",
+    "why": ""
+   },
+   "explicit": {
+    "action": "restart",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "ps4mount (PS5) running, no game",
+   "in": {
+    "stem": "ps4mount",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "restart",
+    "why": ""
+   },
+   "explicit": {
+    "action": "restart",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "ftpsrv (PS5) running, no transfer",
+   "in": {
+    "stem": "ftpsrv",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "restart",
+    "why": ""
+   },
+   "explicit": {
+    "action": "restart",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "ftpsrv (PS5) running while a game runs - ftpsrv is not game-guarded",
+   "in": {
+    "stem": "ftpsrv",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "restart",
+    "why": ""
+   },
+   "explicit": {
+    "action": "restart",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "nanodns running while a transfer runs - only ftpsrv waits for transfers",
+   "in": {
+    "stem": "nanodns",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": false,
+    "transfer_running": true
+   },
+   "update": {
+    "action": "restart",
+    "why": ""
+   },
+   "explicit": {
+    "action": "restart",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "a payload with no on_update takes the default: restart",
+   "in": {
+    "stem": "some-payload",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "restart",
+    "why": ""
+   },
+   "explicit": {
+    "action": "restart",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "ShadowMountPlus stopped",
+   "in": {
+    "stem": "shadowmountplus",
+    "plat": "PS5",
+    "running": false,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "not-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "not-running"
+   },
+   "autoload": false,
+   "pending_why": ""
+  },
+  {
+   "name": "ShadowMountPlus, running unknown (the console did not check it)",
+   "in": {
+    "stem": "shadowmountplus",
+    "plat": "PS5",
+    "running": null,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "not-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "not-running"
+   },
+   "autoload": false,
+   "pending_why": ""
+  },
+  {
+   "name": "kstuff stopped - not-running comes before the jailbreak rule",
+   "in": {
+    "stem": "kstuff",
+    "plat": "PS5",
+    "running": false,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "not-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "not-running"
+   },
+   "autoload": false,
+   "pending_why": ""
+  },
+  {
+   "name": "OmniPad stopped",
+   "in": {
+    "stem": "omnipad",
+    "plat": "PS5",
+    "running": false,
+    "ours": false,
+    "on_update": "manual",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "not-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "not-running"
+   },
+   "autoload": false,
+   "pending_why": ""
+  },
+  {
+   "name": "our own shop running: an Update stages, the Restart press is the hand-over",
+   "in": {
+    "stem": "pkg-mutant-shop",
+    "plat": "PS5",
+    "running": true,
+    "ours": true,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "restart-ours",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "our own shop not running (the console answered from it anyway): the press is ours",
+   "in": {
+    "stem": "pkg-mutant-shop",
+    "plat": "PS5",
+    "running": false,
+    "ours": true,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "not-running"
+   },
+   "explicit": {
+    "action": "restart-ours",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "our own shop on a PS4: still the hand-over",
+   "in": {
+    "stem": "pkg-mutant-shop",
+    "plat": "PS4",
+    "running": true,
+    "ours": true,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "restart-ours",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "kstuff running, in Payload Manager's autoload",
+   "in": {
+    "stem": "kstuff",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": true,
+   "pending_why": "next-boot"
+  },
+  {
+   "name": "kstuff running, not in autoload",
+   "in": {
+    "stem": "kstuff",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "OnionHEN running",
+   "in": {
+    "stem": "onionhen",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "HyperHEN running",
+   "in": {
+    "stem": "hyperhen",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "Payload Manager running (stage, in the NEVER set)",
+   "in": {
+    "stem": "pldmgr",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "Payload Manager running, in autoload",
+   "in": {
+    "stem": "pldmgr",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": true,
+   "pending_why": "next-boot"
+  },
+  {
+   "name": "the PS5 Linux loader running",
+   "in": {
+    "stem": "ps5-linux-loader",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "the WebKit autoloader installer running",
+   "in": {
+    "stem": "webkit-autoloader-installer",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "pms-installer running",
+   "in": {
+    "stem": "pms-installer",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "etaHEN running",
+   "in": {
+    "stem": "etahen",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "byepervisor_reborn (the underscore spelling) running",
+   "in": {
+    "stem": "byepervisor_reborn",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "a NEVER stem whose catalogue row says restart is still never restarted",
+   "in": {
+    "stem": "pldmgr",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "a jailbreak-layer payload outside the NEVER set, catalogue says restart",
+   "in": {
+    "stem": "y2jb-loader",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "jailbreak-layer"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "jailbreak-layer"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "the same, in autoload",
+   "in": {
+    "stem": "y2jb-loader",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "jailbreak-layer"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "jailbreak-layer"
+   },
+   "autoload": true,
+   "pending_why": "next-boot"
+  },
+  {
+   "name": "a jailbreak-layer payload with no on_update",
+   "in": {
+    "stem": "some-hen",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "jailbreak-layer"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "jailbreak-layer"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "XPSemu's helper running (run stem 'helper')",
+   "in": {
+    "stem": "helper",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "",
+    "jailbreak": false,
+    "helper": true,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "helper"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "helper"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "PS5SX2's helper running, in autoload",
+   "in": {
+    "stem": "ps5sxhelper",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": true,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "helper"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "helper"
+   },
+   "autoload": true,
+   "pending_why": "next-boot"
+  },
+  {
+   "name": "a helper while a game runs: the helper rule comes first",
+   "in": {
+    "stem": "ps5sxhelper",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": true,
+    "game_guard": false,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "helper"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "helper"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "ftpsrv on the PS4 running",
+   "in": {
+    "stem": "ftpsrv",
+    "plat": "PS4",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "ps4-cannot-stop"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "ps4-cannot-stop"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "PS4Mount-PS4 running with a game: the PS4 rule comes first",
+   "in": {
+    "stem": "ps4mount",
+    "plat": "PS4",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "ps4-cannot-stop"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "ps4-cannot-stop"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "ftpsrv on the PS4 with a transfer",
+   "in": {
+    "stem": "ftpsrv",
+    "plat": "PS4",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": true
+   },
+   "update": {
+    "action": "stage",
+    "why": "ps4-cannot-stop"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "ps4-cannot-stop"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "nanodns on the PS4",
+   "in": {
+    "stem": "nanodns",
+    "plat": "PS4",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "ps4-cannot-stop"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "ps4-cannot-stop"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "OmniPad running (manual)",
+   "in": {
+    "stem": "omnipad",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "manual",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "manual"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "manual"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "OmniPad running while a game runs",
+   "in": {
+    "stem": "omnipad",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "manual",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "manual"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "manual"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "an on_update:stage payload: the Update stages, the explicit press restarts",
+   "in": {
+    "stem": "some-payload",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "stage-only"
+   },
+   "explicit": {
+    "action": "restart",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "an on_update:stage, game-guarded payload pressed while a game runs",
+   "in": {
+    "stem": "some-mounter",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "stage-only"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "game-running"
+   },
+   "autoload": false,
+   "pending_why": "game-running"
+  },
+  {
+   "name": "an on_update word the rule does not know reads as stage",
+   "in": {
+    "stem": "some-payload",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "sometimes",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "stage-only"
+   },
+   "explicit": {
+    "action": "restart",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "ShadowMountPlus running with a game",
+   "in": {
+    "stem": "shadowmountplus",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "game-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "game-running"
+   },
+   "autoload": false,
+   "pending_why": "game-running"
+  },
+  {
+   "name": "ShadowMountPlus running with the folder app FAKE77031 (Playden) as the game",
+   "in": {
+    "stem": "shadowmountplus",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "game-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "game-running"
+   },
+   "autoload": false,
+   "pending_why": "game-running"
+  },
+  {
+   "name": "ps4mount (PS5) running with a game",
+   "in": {
+    "stem": "ps4mount",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "game-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "game-running"
+   },
+   "autoload": false,
+   "pending_why": "game-running"
+  },
+  {
+   "name": "nanodns running with a game",
+   "in": {
+    "stem": "nanodns",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "game-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "game-running"
+   },
+   "autoload": false,
+   "pending_why": "game-running"
+  },
+  {
+   "name": "nanodns with a game but its catalogue flag missing: the game-guard list still holds",
+   "in": {
+    "stem": "nanodns",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "game-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "game-running"
+   },
+   "autoload": false,
+   "pending_why": "game-running"
+  },
+  {
+   "name": "a game-guarded payload with a transfer but no game",
+   "in": {
+    "stem": "shadowmountplus",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": false,
+    "transfer_running": true
+   },
+   "update": {
+    "action": "restart",
+    "why": ""
+   },
+   "explicit": {
+    "action": "restart",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "ftpsrv (PS5) running while a transfer runs",
+   "in": {
+    "stem": "ftpsrv",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": true
+   },
+   "update": {
+    "action": "stage",
+    "why": "transfer-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "transfer-running"
+   },
+   "autoload": false,
+   "pending_why": "transfer-running"
+  },
+  {
+   "name": "ftpsrv (PS5) with a game AND a transfer: the transfer holds it",
+   "in": {
+    "stem": "ftpsrv",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": true,
+    "transfer_running": true
+   },
+   "update": {
+    "action": "stage",
+    "why": "transfer-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "transfer-running"
+   },
+   "autoload": false,
+   "pending_why": "transfer-running"
+  },
+  {
+   "name": "a Payload Manager process under a file stem of its own is still never restarted (proc)",
+   "in": {
+    "stem": "pldmgr-loader",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false,
+    "proc": "pldmgr"
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "kstuff found by its process name under another file stem: never (proc)",
+   "in": {
+    "stem": "kstuff-loader",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false,
+    "proc": "kstuff"
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "ShadowMountPlus's process under a short file stem keeps the game guard (proc)",
+   "in": {
+    "stem": "smp",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": true,
+    "transfer_running": false,
+    "proc": "shadowmountplus"
+   },
+   "update": {
+    "action": "stage",
+    "why": "game-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "game-running"
+   },
+   "autoload": false,
+   "pending_why": "game-running"
+  },
+  {
+   "name": "a process named ftpsrv waits for a transfer whatever its file is called (proc)",
+   "in": {
+    "stem": "ftp-server",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": true,
+    "proc": "ftpsrv"
+   },
+   "update": {
+    "action": "stage",
+    "why": "transfer-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "transfer-running"
+   },
+   "autoload": false,
+   "pending_why": "transfer-running"
+  },
+  {
+   "name": "a process name in no set changes nothing (proc)",
+   "in": {
+    "stem": "some-service",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": true,
+    "transfer_running": false,
+    "proc": "some-service-ps5"
+   },
+   "update": {
+    "action": "restart",
+    "why": ""
+   },
+   "explicit": {
+    "action": "restart",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "OmniPad (manual) running and in autoload: still only a console restart switches it",
+   "in": {
+    "stem": "omnipad",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "manual",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "manual"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "manual"
+   },
+   "autoload": true,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "a PS4 payload running and listed to start at boot: a PS4 cannot stop it, so a console restart switches it",
+   "in": {
+    "stem": "ps4mount",
+    "plat": "PS4",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "ps4-cannot-stop"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "ps4-cannot-stop"
+   },
+   "autoload": true,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "on_update in capitals is the word it spells: MANUAL is manual",
+   "in": {
+    "stem": "omnipad",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "MANUAL",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "manual"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "manual"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "a stem with spaces around it is still ftpsrv, and waits for a transfer",
+   "in": {
+    "stem": " ftpsrv ",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": true
+   },
+   "update": {
+    "action": "stage",
+    "why": "transfer-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "transfer-running"
+   },
+   "autoload": false,
+   "pending_why": "transfer-running"
+  },
+  {
+   "name": "on_update with spaces and a capital is the word it spells: Restart",
+   "in": {
+    "stem": "some-service",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": " Restart ",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "restart",
+    "why": ""
+   },
+   "explicit": {
+    "action": "restart",
+    "why": ""
+   },
+   "autoload": false,
+   "pending_why": "restart"
+  },
+  {
+   "name": "a running count above 0 is running (nanodns with a game: held back)",
+   "in": {
+    "stem": "nanodns",
+    "plat": "PS5",
+    "running": 1,
+    "ours": false,
+    "on_update": "restart",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "game-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "game-running"
+   },
+   "autoload": false,
+   "pending_why": "game-running"
+  },
+  {
+   "name": "4.0.0 D6: an installer (run-once) running, outside the NEVER set - an Update stages it",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: pms_restart_decide run-once -> stage/run-once; pms_explicit_restart_decide -> refuse/run-once; pms_pending_why run-once -> ''",
+   "in": {
+    "stem": "an-installer",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "run-once",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "run-once"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "run-once"
+   },
+   "autoload": false,
+   "pending_why": ""
+  },
+  {
+   "name": "4.0.0 D6: the same installer in autoload - an installer leaves nothing pending",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: pms_pending_why('run-once', autoload) is '' whatever autoload is",
+   "in": {
+    "stem": "an-installer",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "run-once",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "run-once"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "run-once"
+   },
+   "autoload": true,
+   "pending_why": ""
+  },
+  {
+   "name": "4.0.0 D6: an installer (run-once) that is not running",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: not-running comes first on both decisions",
+   "in": {
+    "stem": "an-installer",
+    "plat": "PS5",
+    "running": false,
+    "ours": false,
+    "on_update": "run-once",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "not-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "not-running"
+   },
+   "autoload": false,
+   "pending_why": ""
+  },
+  {
+   "name": "4.0.0 D6: an installer while a game runs - the run-once word comes before the game guard",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: run-once is decided before game-running (pms_keep.h 189 / 210)",
+   "in": {
+    "stem": "an-installer",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "run-once",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "run-once"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "run-once"
+   },
+   "autoload": false,
+   "pending_why": ""
+  },
+  {
+   "name": "4.0.0 D6: run-once in capitals with spaces is the word it spells",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: pms_word_is - read trimmed and in any case",
+   "in": {
+    "stem": "an-installer",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": " RUN-ONCE ",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "run-once"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "run-once"
+   },
+   "autoload": false,
+   "pending_why": ""
+  },
+  {
+   "name": "4.0.0 D6: a jailbreak-layer row that says run-once is still the jailbreak layer",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: the jailbreak rule stays first (pms_keep.h 184 / 204)",
+   "in": {
+    "stem": "an-installer",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "run-once",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "jailbreak-layer"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "jailbreak-layer"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "4.0.0 D6: a helper that says run-once is still a helper",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: the helper rule comes before the policy word",
+   "in": {
+    "stem": "an-installer",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "run-once",
+    "jailbreak": false,
+    "helper": true,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "helper"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "helper"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "4.0.0 D6: run-once on a PS4 - a PS4 cannot stop a payload",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: ps4-cannot-stop comes before the policy word",
+   "in": {
+    "stem": "an-installer",
+    "plat": "PS4",
+    "running": true,
+    "ours": false,
+    "on_update": "run-once",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "ps4-cannot-stop"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "ps4-cannot-stop"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "4.0.0 D6: a self-updating payload (self-update) running, outside the NEVER set",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: pms_restart_decide self-update -> stage/self-update; pms_explicit_restart_decide -> refuse/self-update; pms_pending_why self-update -> next-boot",
+   "in": {
+    "stem": "a-self-updater",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "self-update",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "self-update"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "self-update"
+   },
+   "autoload": false,
+   "pending_why": "next-boot"
+  },
+  {
+   "name": "4.0.0 D6: the same self-updater in autoload - still the next boot",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: pms_pending_why('self-update', autoload) is next-boot whatever autoload is",
+   "in": {
+    "stem": "a-self-updater",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "self-update",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "self-update"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "self-update"
+   },
+   "autoload": true,
+   "pending_why": "next-boot"
+  },
+  {
+   "name": "4.0.0 D6: a self-updater that is not running",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: not-running comes first on both decisions",
+   "in": {
+    "stem": "a-self-updater",
+    "plat": "PS5",
+    "running": false,
+    "ours": false,
+    "on_update": "self-update",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "not-running"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "not-running"
+   },
+   "autoload": false,
+   "pending_why": ""
+  },
+  {
+   "name": "4.0.0 D6: a self-updater while a game and a transfer run - the policy word comes first",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: self-update is decided before game-running and transfer-running",
+   "in": {
+    "stem": "a-self-updater",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "self-update",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": true,
+    "game_running": true,
+    "transfer_running": true
+   },
+   "update": {
+    "action": "stage",
+    "why": "self-update"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "self-update"
+   },
+   "autoload": false,
+   "pending_why": "next-boot"
+  },
+  {
+   "name": "4.0.0 D6: Self-Update in mixed case is the word it spells",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: pms_word_is - read trimmed and in any case",
+   "in": {
+    "stem": "a-self-updater",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "Self-Update",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "self-update"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "self-update"
+   },
+   "autoload": false,
+   "pending_why": "next-boot"
+  },
+  {
+   "name": "4.0.0 D6: a jailbreak-layer row that says self-update is still the jailbreak layer",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: the jailbreak rule stays first",
+   "in": {
+    "stem": "a-self-updater",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "self-update",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "jailbreak-layer"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "jailbreak-layer"
+   },
+   "autoload": true,
+   "pending_why": "next-boot"
+  },
+  {
+   "name": "4.0.0 E4: the WebKit autoloader installer, run-once and no layer, is still never restarted",
+   "pins": "CONTRACT E4 webkit-autoloader-installer (layer removed, on_update run-once) + AR38 (it stays in NEVER_AUTO): never comes before the policy word",
+   "in": {
+    "stem": "webkit-autoloader-installer",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "run-once",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "4.0.0 E4: Payload Manager, self-update, is still never restarted",
+   "pins": "CONTRACT E4 pldmgr (on_update self-update) + D4.5 (never /loadpayload of Payload Manager): never comes before the policy word",
+   "in": {
+    "stem": "pldmgr",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "self-update",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": true,
+   "pending_why": "next-boot"
+  },
+  {
+   "name": "4.0.0 E7.13: BrowserPS5's installer running is never restarted (NEVER_AUTO += browserps5)",
+   "pins": "CONTRACT E7.13 NEVER_AUTO += browserps5 (pms_keep.h, payloads.py, index.html); E3 browserps5 on_update stage until H16b",
+   "in": {
+    "stem": "browserps5",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "4.0.0 E7.13: PSWloader running is never restarted - the NEVER set comes before the layer",
+   "pins": "CONTRACT E7.13 NEVER_AUTO += pswloader; E3 pswloader layer jailbreak",
+   "in": {
+    "stem": "pswloader",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "4.0.0 E7.13: ps5debug-NG running is never restarted (F7)",
+   "pins": "CONTRACT E7.13 NEVER_AUTO += ps5debug-ng; F7 debugger policy",
+   "in": {
+    "stem": "ps5debug-ng",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": true,
+   "pending_why": "next-boot"
+  },
+  {
+   "name": "4.0.0 E7.13: the Bazzite loader (stem bazzite-bootc-loader) is never restarted",
+   "pins": "CONTRACT E7.13 NEVER_AUTO += bazzite-bootc-loader (the file stem of bazzite-bootc-loader-v3.4.3.elf; the entry key is ps5-bazzite-deck)",
+   "in": {
+    "stem": "bazzite-bootc-loader",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": true,
+    "helper": false,
+    "game_guard": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "never"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "never"
+   },
+   "autoload": false,
+   "pending_why": "restart-console"
+  },
+  {
+   "name": "4.0.0 E7.13: Kraken Mount pressed while a game runs - the game-guard list holds without the catalogue flag (GAME_GUARD += kraken-mount)",
+   "pins": "CONTRACT E7.13 GAME_GUARD += kraken-mount (pms_keep.h, payloads.py, index.html); E3 kraken-mount on_update stage",
+   "in": {
+    "stem": "kraken-mount",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "on_update": "stage",
+    "jailbreak": false,
+    "helper": false,
+    "game_guard": false,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "update": {
+    "action": "stage",
+    "why": "stage-only"
+   },
+   "explicit": {
+    "action": "refuse",
+    "why": "game-running"
+   },
+   "autoload": false,
+   "pending_why": "game-running"
+  }
+ ],
+ "policy_cases": [
+  {
+   "name": "a stem with no PAYLOAD_POLICY row is never restarted by an Update",
+   "facts": {
+    "stem": "unknown-payload",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": null,
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "not-in-catalogue"
+   }
+  },
+  {
+   "name": "a stem with no row is never restarted by a press",
+   "facts": {
+    "stem": "unknown-payload",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": null,
+   "explicit": true,
+   "out": {
+    "action": "refuse",
+    "why": "not-in-catalogue"
+   }
+  },
+  {
+   "name": "restart=1 for a jailbreak stem: refused by the console's own row",
+   "facts": {
+    "stem": "y2jb-loader",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 1,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "s"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "jailbreak-layer"
+   }
+  },
+  {
+   "name": "restart=1&explicit=1 for a helper: refused",
+   "facts": {
+    "stem": "ps5sxhelper",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 1,
+    "game_guard": 0,
+    "on_update": "s"
+   },
+   "explicit": true,
+   "out": {
+    "action": "refuse",
+    "why": "helper"
+   }
+  },
+  {
+   "name": "restart=1 for OmniPad (manual): staged",
+   "facts": {
+    "stem": "omnipad",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "m"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "manual"
+   }
+  },
+  {
+   "name": "restart=1&explicit=1 for OmniPad (manual): refused",
+   "facts": {
+    "stem": "omnipad",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "m"
+   },
+   "explicit": true,
+   "out": {
+    "action": "refuse",
+    "why": "manual"
+   }
+  },
+  {
+   "name": "ShadowMountPlus with a game: the console's game guard holds",
+   "facts": {
+    "stem": "shadowmountplus",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": true,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 1,
+    "on_update": "r"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "game-running"
+   }
+  },
+  {
+   "name": "ShadowMountPlus, no game: restarted",
+   "facts": {
+    "stem": "shadowmountplus",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 1,
+    "on_update": "r"
+   },
+   "explicit": false,
+   "out": {
+    "action": "restart",
+    "why": ""
+   }
+  },
+  {
+   "name": "a stage-only row: an Update stages",
+   "facts": {
+    "stem": "some-payload",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "s"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "stage-only"
+   }
+  },
+  {
+   "name": "a stage-only row: the explicit press restarts",
+   "facts": {
+    "stem": "some-payload",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "s"
+   },
+   "explicit": true,
+   "out": {
+    "action": "restart",
+    "why": ""
+   }
+  },
+  {
+   "name": "kstuff's row: never",
+   "facts": {
+    "stem": "kstuff",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 1,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "s"
+   },
+   "explicit": true,
+   "out": {
+    "action": "refuse",
+    "why": "never"
+   }
+  },
+  {
+   "name": "ours by an Update: never",
+   "facts": {
+    "stem": "pkg-mutant-shop",
+    "plat": "PS5",
+    "running": true,
+    "ours": true,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "s"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "never"
+   }
+  },
+  {
+   "name": "ours by a press: the console never restarts itself, the PC hands over",
+   "facts": {
+    "stem": "pkg-mutant-shop",
+    "plat": "PS5",
+    "running": true,
+    "ours": true,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "s"
+   },
+   "explicit": true,
+   "out": {
+    "action": "refuse",
+    "why": "ours"
+   }
+  },
+  {
+   "name": "ftpsrv with the PC pushing to this console (pc_busy): staged",
+   "facts": {
+    "stem": "ftpsrv",
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": true
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "r"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "transfer-running"
+   }
+  },
+  {
+   "name": "a stopped payload with a row: not running",
+   "facts": {
+    "stem": "ftpsrv",
+    "plat": "PS5",
+    "running": false,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "r"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "not-running"
+   }
+  },
+  {
+   "name": "the PS4 never restarts, row or not",
+   "facts": {
+    "stem": "ftpsrv",
+    "plat": "PS4",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "r"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "ps4-cannot-stop"
+   }
+  },
+  {
+   "name": "4.0.0 D6: an 'o' (run-once) row - an Update stages",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: pms_policy_word('o')",
+   "facts": {
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false,
+    "stem": "an-installer"
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "o"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "run-once"
+   }
+  },
+  {
+   "name": "4.0.0 D6: an 'o' (run-once) row - a restart=1&explicit=1 is refused",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: pms_policy_word('o') + pms_explicit_restart_decide",
+   "facts": {
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false,
+    "stem": "an-installer"
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "o"
+   },
+   "explicit": true,
+   "out": {
+    "action": "refuse",
+    "why": "run-once"
+   }
+  },
+  {
+   "name": "4.0.0 D6: a 'u' (self-update) row - an Update stages",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: pms_policy_word('u')",
+   "facts": {
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false,
+    "stem": "a-self-updater"
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "u"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "self-update"
+   }
+  },
+  {
+   "name": "4.0.0 D6: a 'u' (self-update) row - a restart=1&explicit=1 is refused",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: pms_policy_word('u') + pms_explicit_restart_decide",
+   "facts": {
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false,
+    "stem": "a-self-updater"
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "u"
+   },
+   "explicit": true,
+   "out": {
+    "action": "refuse",
+    "why": "self-update"
+   }
+  },
+  {
+   "name": "4.0.0 D6: an 'o' row of the jailbreak layer is the jailbreak layer",
+   "pins": "CONTRACT D6 (policy words), shared/pms_keep.h: the row's jailbreak flag is decided first",
+   "facts": {
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false,
+    "stem": "an-installer"
+   },
+   "row": {
+    "jailbreak": 1,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "o"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "jailbreak-layer"
+   }
+  },
+  {
+   "name": "4.0.0 J order 8: a policy char this build does not know reads as stage",
+   "pins": "CONTRACT J order 8 (unknown char = stage) + pms_policy_word",
+   "facts": {
+    "plat": "PS5",
+    "running": true,
+    "ours": false,
+    "game_running": false,
+    "transfer_running": false,
+    "stem": "some-payload"
+   },
+   "row": {
+    "jailbreak": 0,
+    "helper": 0,
+    "game_guard": 0,
+    "on_update": "z"
+   },
+   "explicit": false,
+   "out": {
+    "action": "stage",
+    "why": "stage-only"
+   }
+  }
+ ],
+ "_said": {
+  "run-once": "An installer is run once, never restarted",
+  "self-update": "It switches to the new copy itself at its next start"
+ },
+ "_refuse": {
+  "run-once": "%s is an installer and is never restarted by this app - run it from its tile to run it again.",
+  "self-update": "%s switches to the new copy by itself the next time it starts - it is not restarted from here."
+ }
+}

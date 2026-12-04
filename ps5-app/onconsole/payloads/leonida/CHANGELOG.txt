@@ -1,0 +1,119 @@
+Leonida Menu v0.5b: full changelog
+==================================
+Loader 1.8, GTA VI 01.002.001, FW 11.40 / 13.42, everything since v0.4b1
+
+ADDED
+-----
+
+Radio Menu
+- Leonida Player: your own MP3s as a second station on the radio wheel, with title, artist and cover (how-to at the end)
+- AirPlay: Auto pause (leave the car or turn the radio off = the phone pauses, back in = play)
+- Volume (%) 0–400 for AirPlay and the Player
+- The AirPlay station plays MP3s from /data/leonida/music when no phone is connected
+- Split into Controls, Stations & songs, Options, AirPlay, Leonida Player
+
+Vehicle Menu
+- Max out nearby cars (chrome): every car within 60 m gets the best part of every category, top wheels, chrome paint and max performance
+- Spawn by name (type it), No speed cap (over 335 mph), R2 boost to (km/h), Traffic density (%)
+- Stance & wheels: ride height, camber, track width, wheels front / rear, light tint
+- Flying car: press R1 twice to go down
+- Vehicle Customize: 3 568 parts show their real name instead of "Spoiler 3" (names: OpenVI-CE GTA6-StringsDatabase, ahmed605, ViceViewerVI)
+- Car camera presets, first person in the car
+
+Weapon Menu
+- Aimbot: Aimbot (hold L2) (head / body), Silent aim, Silent aim mode (Normal / Knock down), filters for animals, cops and people in cars; never you, your partner, bodyguards or Spooner peds
+- Weapon Editor: Max out (best parts) and Max out + gold
+- Put moved weapons back, Remove all weapons (reset owned) (press twice in 3 s: fixes saves where every gun shows "Owned")
+- New Hidden weapons class
+
+Player Model Menu
+- Outfit Changer -> Worn items: everything you wear in groups (Tops, Face…), Cross takes a piece off and puts it back, Left / Right changes the variant; works on ready outfits too, plus facial hair, brows, piercings, make-up
+- Remove all tattoos (you or the nearest ped), Their ready outfits (dress the other protagonist)
+- Soft swap: Keep the model's walk & voice, Lock outfit (the game can't change your clothes)
+
+Animations Menu
+- Quick -> Paired (ready): fist bump, hug, kiss, cheers, dance together… synced with Jason / Lucia like the game does it
+- Play animations on bodyguards and Spooner peds (Play on), Outfit Changer (dress it) for Spooner peds
+
+Fun Menu
+- Alien & UFO: Fly UFO (the game's UFO with its lights, you're invisible while flying), turn into a cow, Back to my character
+- Launch everything into the sky (+ loop), Crazy traffic, Magnet mode, Pinball mode, Black hole follows aim
+- Blood & gore: No blood / Extra gore
+Misc Menu -> VI-Patches Menu: 25 VI-Patch patches in-game
+- FPS: Game / 40 / 60 / Unlock (replaces 60 FPS mode)
+- No Bloom, Dark edges, Motion blur, Vignette, DOF, Lens flare, Weather fix / Classic / Off, First person, Freecam, Mandy / Vicky replaces Lucia, No clothing, Uncensored, Close game fix
+- (restart): Resolution, PS5 Pro preset, Ultrawide, Skip intro logos: saved and applied at the next start
+
+Settings Menu
+- Disable all mods: one press turns every mod off (use it when a mission softlocks); your menu settings stay
+- Open menu: left / right button: pick your own combo (it is kept only after it opened the menu once, so you can't lock yourself out)
+- Layout -> Animations: smooth open / close, scrolling and scrollbar
+Other: Spawn to inventory / ground for consumables, night vision goggles, Time while menu is open (slow motion)
+- Button names show as real PS5 button icons, Square on any row adds it to Hotkeys, keyboard icon on "Type…" rows, every submenu has its own icon
+
+CHANGED
+-------
+- Self, Fun, Weapon, Settings, Bodyguard and Player Model menus split into clean submenus and sections (nothing removed, Hotkeys still find every option)
+- Auto-drive to waypoint is a simple On / Off (the game ignores the speed, the list is gone)
+- Loader: send it from the PS5 home screen, it waits for GTA VI and loads the menu by itself 10 s after story mode starts; a second loader says "already running"; low memory now ends with "Restart the game" instead of closing the game
+- Menu look: the selection bar jumps straight to the row, page changes are instant (no slide)
+- Long values are cut with "..." and the "2 / 6" counter goes first, so nothing overlaps the label
+- The D-pad button of the open combo waits 0.1 s: opening / closing no longer changes a value
+
+FIXED
+-----
+- Menu stuck on screen after closing it (with Layout -> Animations off): fixed in the updated v0.5b download
+- Auto-drive to waypoint really drives your car now
+- Flying car: crash when jumping off a ramp with the option on (most likely cause)
+- Extras: values no longer overlap the text
+- Give weapon on story Jason / Lucia with full holsters: swaps with a gun from your holster (never the one in your hand), like the trunk
+- Give weapon works when a copy is in your trunk; stored weapons are moved onto you
+- Give all: no endless draw / holster loop, no long switch animation, ammo asked within each gun's limit (fixes "98 refused")
+- Weapon Editor no longer opens blank after you switch guns
+- No recoil / No sway work (camera recoil shake and the aim sway)
+- Back to my character returns to the right character (Lucia came back as Jason) and you have control at once
+- Soft swap: the model stays after a failed mission objective; Mandy / Vicki without Lucia flashes; after loading a save the body gets its full outfit and face, no floating head or stretched shoes
+- Outfit presets load exactly what you saved (no tattoos or body of another outfit: save old presets again)
+- Worn items was always empty, tattoo removal no longer starts "Load this slot on them"
+- Object Spooner: arrow over the selected object; Visible: off on a car no longer hides the driver; map icons go away after delete and move smoothly; Pitch / Roll / Yaw follow Step; attached objects rotate correctly and Scale works on them; lists scroll past 64 rows and no longer stay empty
+- AirPlay: turning it off no longer leaves two stations playing; play / pause after a session ended; no crackling; pauses only when the car radio is really off
+- Peds in a crowd stop what they do before an animation
+- No "?" rows after fast scrolling, Sweat, Circle on a page opened from outside goes back to Main Menu
+
+REMOVED
+-------
+- Phone remote
+- Clear inventory
+- Garage slots (Make personal vehicle stays)
+- Auto skip cutscenes (black screen)
+- Free look in vehicles
+- Freeze (Slow motion stays)
+- Shoulder on foot
+- Strong aim assist (-> Aimbot)
+- Auto-drive speed list
+- Test Menu (the untested GTA V port page)
+- Theme -> GUI looks (only the Leonida look stays; a saved other look switches back to Leonida's colours and layout)
+
+LEONIDA PLAYER: YOUR OWN MP3 RADIO
+----------------------------------
+1. Connect over FTP: any FTP app (FileZilla, WinSCP, Cyberduck…), host = your PS5 IP, port 2121, folder /data/leonida/player/ (the loader creates it; if it's missing, create it)
+2. Copy your songs, best one folder per song:
+/data/leonida/player/
+  Vice Nights/
+    song.mp3        - the song (required)
+    cover.jpg       - picture on the radio wheel (optional)
+    info.json       - title / artist (optional)
+  Artist - Title.mp3  - loose MP3s play too
+- info.json: {"title": "Vice Nights", "artist": "Lucia"} (both optional). Without it: the MP3 tags, else the file name (Artist - Title.mp3)
+- Cover: the first .jpg / .jpeg / .png of the folder, up to 2048×2048, JPEG baseline (not progressive). No cover = the Leonida icon
+3. In the game: Radio Menu -> Leonida Player -> Leonida Player on the wheel ON, get in a car, open the radio wheel, pick Leonida Player
+- Same page: Play / pause, Next song, Previous song, Shuffle, louder: Radio Menu -> Options -> Volume (%) (up to 400 %)
+- It keeps playing when you leave the car while that car's radio stays on the Player
+Limits: 256 songs, 64 MB per MP3, MP3 only, folder names < 64 and file names < 128 characters, no " / \ : * ? < > |, not starting with a dot. New songs are picked up at the next song. "Copy MP3s to /data/leonida/player" = the folder is empty or wrong.
+
+DOWNLOAD
+--------
+- LeonidaLoader_v0.5b.elf, CHANGELOG.txt, language.json, TRANSLATING.md, CONFIG.md
+- Send the loader (home screen or story mode), open with R3 + D-pad Right
+- Translators: language.json has new lines, the old ones did not change: copy your translations over
+- Bugs -> #bugs, Ideas -> #ideas
