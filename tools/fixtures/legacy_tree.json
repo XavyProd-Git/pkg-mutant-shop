@@ -1,0 +1,28 @@
+{
+  "_README": "A SYNTHETIC listing in the shape of a 3.99.5 PC's two folders (Mutant Games and Mutant Payloads & HomeBrews), for tools/test_migration_e2e.py. Every name is invented. `make`: ps4 (a small readable PS4 package, pkg_builder.cnt), ps5 (a small readable PS5 package, pkg_builder.fih), ps5_app (a readable PS5 application package), zero (an empty file), filler (`size` bytes of zeros, a few KiB at most), param_json (a PS5 folder dump's sce_sys/param.json), elf (a small ELF), note (a release note mutant-release.json), text (a small text file). Paths use / and are relative to the drive.",
+  "files": [
+    {"path": "Mutant Games/PS4/Racer Game/Racer-Game-CUSA00102.pkg", "make": "ps4", "title": "Racer Game", "title_id": "CUSA00102"},
+    {"path": "Mutant Games/PS4/Racer Game/Racer-Game-CUSA00102-UPDATE-v01.04.pkg", "make": "ps4", "title": "Racer Game", "title_id": "CUSA00102", "category": "gp", "app_ver": "01.04"},
+    {"path": "Mutant Games/PS4/Racer Game/Racer-Game-Pack-CUSA00102-DLC.pkg", "make": "ps4", "title": "Racer Game Pack", "title_id": "CUSA00102", "category": "ac"},
+    {"path": "Mutant Games/PS4/Unsafe Name (CUSA00103).pkg", "make": "zero"},
+    {"path": "Mutant Games/PS4/Nested/Deeper/Deep-Game-CUSA00104.pkg", "make": "ps4", "title": "Deep Game", "title_id": "CUSA00104"},
+    {"path": "Mutant Games/PS4/Two Copies/Twin-CUSA00110.pkg", "make": "ps4", "title": "Twin", "title_id": "CUSA00110"},
+    {"path": "Mutant Games/PS4/Other Copy/Twin-CUSA00110.pkg", "make": "ps4", "title": "Twin", "title_id": "CUSA00110"},
+    {"path": "Mutant Games/PS5/Digger-PPSA00105.pkg", "make": "ps5", "title": "Digger", "title_id": "PPSA00105"},
+    {"path": "Mutant Games/PS5/EP9999-PPSA00106_00-SOMEGAME00000000-A0100-V0100.pkg", "make": "zero"},
+    {"path": "Mutant Games/PS5/Split Game/Split-Game-PPSA00107_0.pkg", "make": "filler", "size": 2048},
+    {"path": "Mutant Games/PS5/Split Game/Split-Game-PPSA00107_1.pkg", "make": "filler", "size": 2048},
+    {"path": "Mutant Games/PS5/Split Game/Split-Game-PPSA00107_sc.pkg", "make": "zero"},
+    {"path": "Mutant Games/PS5/[PS5] PPSA00108 - Backup Game.ffpfsc", "make": "filler", "size": 4096},
+    {"path": "Mutant Games/PS5/Dump Game (PPSA00109)/sce_sys/param.json", "make": "param_json", "title": "Dump Game", "title_id": "PPSA00109"},
+    {"path": "Mutant Games/PS5/Dump Game (PPSA00109)/eboot.bin", "make": "zero"},
+    {"path": "Mutant Payloads & HomeBrews/Payloads/PS5/Fake Loader/fakeloader.elf", "make": "elf"},
+    {"path": "Mutant Payloads & HomeBrews/Payloads/PS5/Fake Loader/mutant-release.json", "make": "note", "tag": "v1.2", "repo": "example/fake-loader", "asset": "fakeloader.elf"},
+    {"path": "Mutant Payloads & HomeBrews/Payloads/PS5/Other Tool/othertool.elf", "make": "elf"},
+    {"path": "Mutant Payloads & HomeBrews/Payloads/PS4/Old Tool/oldtool.elf", "make": "elf"},
+    {"path": "Mutant Payloads & HomeBrews/Homebrews/PS4/Fake App/Fake-App-FAKE00001.pkg", "make": "ps4", "title": "Fake App", "title_id": "FAKE00001"},
+    {"path": "Mutant Payloads & HomeBrews/Homebrews/PS5/Fake PS5 App/FakeApp-PS5.pkg", "make": "ps5_app", "title": "Fake PS5 App", "title_id": "FAKE00002"},
+    {"path": "Mutant Payloads & HomeBrews/Homebrews/PS5/Fake PS5 App/mutant-release.json", "make": "note", "tag": "1.0", "repo": "example/fake-ps5-app", "asset": "FakeApp-PS5.pkg"},
+    {"path": "Mutant Payloads & HomeBrews/Extras/readme.txt", "make": "text", "text": "an extra folder of the user's own"}
+  ]
+}

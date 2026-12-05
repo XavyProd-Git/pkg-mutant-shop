@@ -1,0 +1,1433 @@
+{
+ "_README": [
+  "THE SECTIONS AND THE ONE SORT, AS EVERY LANE MUST GIVE THEM (CONTRACT F1-F4, AR37).",
+  "  Written by hand from the contract; nothing here is produced by an implementation it tests.",
+  "",
+  "sections   the closed set, in the strip's order (F1). labels: each one's G3 key and English.",
+  "entries    {payloads|homebrews: {curated key: section}} - every entry of assets/payloads/curated.json",
+  "           (3.99.5's 43 and 4.0.0's 22) and its section, F1's table;",
+  "           curated.json and payloads.section_of are held to this map, both ways (an",
+  "           entry missing from either side fails).",
+  "rules      section_of(row) for a row with no valid section, in order: a game block or a path under",
+  "           Game Mods/ -> games; emulates -> emulators; layer jailbreak -> jailbreak; kind homebrew ->",
+  "           apps; else system. A valid `section` on the row wins. payloads.section_of and the page's",
+  "           phbSectionOf (kept for an older PC or catalogue) give `want` for every row.",
+  "strips     phbSecsPaint's buttons for `tab` over `items`: \"all\" first, then \"<section> <count>\"",
+  "           for each non-empty section, F1's order. A row with no platform serves both tabs; a row",
+  "           with no section is counted where section_of puts it. The counts equal the grid's.",
+  "fold       NAME_FOLD (F2): every letter of U+00C0-U+017F (Latin-1 Supplement, Latin Extended-A; the",
+  "           multiplication and division signs are no letters) -> the lowercase ASCII it stands for",
+  "           in the key. A composed letter is its base letter; the rest are written out (ae, oe, ss,",
+  "           th, d, o, h, i, ij, k, l, n, ng, t, s). Never NFKD, never String.prototype.normalize -",
+  "           both lanes carry this table literally and every entry must hold.",
+  "name_keys  name_key(s) = phbNameKey(s): each character through `fold` (others unchanged), then",
+  "           lowercase, then the LEADING characters that are not [a-z0-9] dropped.",
+  "sorts      a list of strings sorted by (name_key, the original string by code units) - A NAME WHOSE KEY",
+  "           IS EMPTY AFTER EVERY OTHER ONE (nothing of it is a Latin letter or a digit: Cyrillic, kana,",
+  "           decoration alone), those among themselves by the original string's code units. item_sorts:",
+  "           the same over items, the key reading `title`, else `id`; want = the ids in order. Used by",
+  "           phbSort, phbGetList, the Games groups, the console sweep and _payloads_updates (F2).",
+  "lib_sorts  the library grid (index.html's name and platform sorts, which used localeCompare): by",
+  "           name = the sort above; by platform = the platform, then the sort above (so an empty key is",
+  "           last among its platform's).",
+  "games      phbFillGames (F4) over `items` on `tab` with the library's names: groups in order - \"\"",
+  "           (Every game: game.title_ids []) first, then by the name key of the group's name: the",
+  "           library's name for the group's id (game.title_ids[0]) when `library` has it, else",
+  "           game.name; inside a group the items by the name key of title-or-id. Never merged.",
+  "",
+  "WHICH LANE MUST NEWLY PASS WHAT: all of it is new in 4.0.0 - payloads.SECTIONS / section_of /",
+  "  name_key, phbSectionOf / phbNameKey / phbSort / phbSecsPaint / phbFillGames and the",
+  "  library comparator (tools/test_phb_sections.py), the `section` values.",
+  "",
+  "PERTURBED (its own reference runner - the spec name_key above, never a lane):",
+  "# PERTURBED: (its reference runner over this table) an NFKD fold -> 33 rows (name_keys Strasse, AEther, OEuvre, Lodz ... and their fold entries); a fold without the written-out letters -> 34 rows; no leading strip -> decorated-and-digit-led and 7 name_keys; lowercase BEFORE the fold -> the I-with-dot row (name_keys and fold U+0130); 3.99.5's server key (str.lower) -> 216 rows",
+  "# PERTURBED: (same) section_of with the jailbreak layer before the game block -> game-before-layer, emulates-before-layer; before emulates -> emulates-before-layer; without the Game Mods path rule -> game-mods-path",
+  "# PERTURBED: (same) a strip that counts every tab's items -> ps5-tab, ps4-tab; the sections in reverse order -> ps5-tab, ps4-tab, rule-fills-a-missing-section",
+  "# PERTURBED: (same) phbFillGames with game.name over the library's name / Every game last / the raw string for the key -> groups-library-knows-gta, groups-library-names-astro-otherwise",
+  "# PERTURBED: (the page as it is) 3.99.5's phbSort (localeCompare) -> sorts case-and-accents, decorated-and-digit-led, same-key-three-spellings, same-key-after-fold; the library grid's localeCompare comparators -> lib_sorts library-by-name, library-by-platform"
+ ],
+ "schema": 1,
+ "sections": [
+  "jailbreak",
+  "system",
+  "mounts",
+  "emulators",
+  "apps",
+  "tools",
+  "os",
+  "games"
+ ],
+ "labels": {
+  "jailbreak": {
+   "key": "phb_sec_jailbreak",
+   "en": "Jailbreak & loaders"
+  },
+  "system": {
+   "key": "phb_sec_system",
+   "en": "Network & system"
+  },
+  "mounts": {
+   "key": "phb_sec_mounts",
+   "en": "Mounts"
+  },
+  "emulators": {
+   "key": "phb_sec_emulators",
+   "en": "Emulators"
+  },
+  "apps": {
+   "key": "phb_sec_apps",
+   "en": "Apps & streaming"
+  },
+  "tools": {
+   "key": "phb_sec_tools",
+   "en": "Tools & debug"
+  },
+  "os": {
+   "key": "phb_sec_os",
+   "en": "Other systems"
+  },
+  "games": {
+   "key": "phb_sec_games",
+   "en": "Games"
+  }
+ },
+ "entries": {
+  "payloads": {
+   "kstuff": "jailbreak",
+   "kstuff-ng": "jailbreak",
+   "onionhen": "jailbreak",
+   "hyperhen": "jailbreak",
+   "webkit-autoloader-installer": "jailbreak",
+   "y2jb-autoloader": "jailbreak",
+   "byepervisor-reborn": "jailbreak",
+   "pldmgr": "jailbreak",
+   "ftpsrv": "system",
+   "nanodns": "system",
+   "noupdate": "system",
+   "pkg-mutant-shop": "system",
+   "shadowmountplus": "mounts",
+   "ps4mount": "mounts",
+   "ps4mount-ps4": "mounts",
+   "kraken-mount": "mounts",
+   "browserps5": "apps",
+   "ps5debug-ng": "tools",
+   "ps4debug-ng": "tools",
+   "omnipad-ps5": "tools",
+   "ps5-linux-loader": "os",
+   "ps5-bazzite-deck": "os",
+   "pswloader": "os",
+   "gtavi-unlockfps": "games",
+   "vi-patch": "games",
+   "lpz-framegen": "games",
+   "ps5-mvfg": "games",
+   "leonidaloader": "games",
+   "ps-patch-system": "games"
+  },
+  "homebrews": {
+   "PPSA99169": "emulators",
+   "PPSA99170": "emulators",
+   "dolphinps4": "emulators",
+   "ps5sx2": "emulators",
+   "ps5x360": "emulators",
+   "xpsemu": "emulators",
+   "prosperoeden": "emulators",
+   "ps5cemu-har": "emulators",
+   "porpoise": "emulators",
+   "psp5": "emulators",
+   "vita3k": "emulators",
+   "crema": "emulators",
+   "DCST00001": "emulators",
+   "MRCH00033": "emulators",
+   "PCSX20007": "emulators",
+   "RPCS30010": "emulators",
+   "BGEN00070": "emulators",
+   "BGEN00071": "emulators",
+   "PPSA99247": "emulators",
+   "FAKE77031": "emulators",
+   "VITA00003": "emulators",
+   "PPSA11018": "emulators",
+   "switchlauncher": "emulators",
+   "WINE00002": "emulators",
+   "ITEM00001": "apps",
+   "LAPY20009": "apps",
+   "LAPY20011": "apps",
+   "MOUU12023": "apps",
+   "psbox-cloud-gaming": "apps",
+   "PSBX00001": "apps",
+   "XCLD00003": "apps",
+   "XBOX00001": "tools",
+   "APOL00004": "tools",
+   "ATVX13001": "os",
+   "ATVX16001": "os",
+   "VCFG00001": "games"
+  }
+ },
+ "rules": [
+  {
+   "id": "game-block",
+   "pins": "F1 rule 1: a game block -> games",
+   "item": {
+    "kind": "payload",
+    "platform": "PS5",
+    "game": {
+     "name": "Some Game",
+     "title_ids": [
+      "PPSA00001"
+     ]
+    }
+   },
+   "want": "games"
+  },
+  {
+   "id": "game-mods-path",
+   "pins": "F1 rule 1 / F6: a file under Game Mods\\ -> games",
+   "item": {
+    "kind": "payload",
+    "platform": "PS5",
+    "path": "Game Mods/PS5/GTA 6/menu.elf"
+   },
+   "want": "games"
+  },
+  {
+   "id": "emulates",
+   "pins": "F1 rule 2: emulates -> emulators",
+   "item": {
+    "kind": "homebrew",
+    "platform": "PS5",
+    "emulates": "Dreamcast games"
+   },
+   "want": "emulators"
+  },
+  {
+   "id": "jailbreak-layer",
+   "pins": "F1 rule 3: layer jailbreak -> jailbreak",
+   "item": {
+    "kind": "payload",
+    "platform": "PS5",
+    "layer": "jailbreak"
+   },
+   "want": "jailbreak"
+  },
+  {
+   "id": "homebrew",
+   "pins": "F1 rule 4: kind homebrew -> apps",
+   "item": {
+    "kind": "homebrew",
+    "platform": "PS4"
+   },
+   "want": "apps"
+  },
+  {
+   "id": "payload",
+   "pins": "F1 rule 5: anything else -> system",
+   "item": {
+    "kind": "payload",
+    "platform": "PS4"
+   },
+   "want": "system"
+  },
+  {
+   "id": "game-before-layer",
+   "pins": "F1: in order - a game block beats the jailbreak layer",
+   "item": {
+    "kind": "payload",
+    "platform": "PS5",
+    "layer": "jailbreak",
+    "game": {
+     "name": "",
+     "title_ids": []
+    }
+   },
+   "want": "games"
+  },
+  {
+   "id": "emulates-before-layer",
+   "pins": "F1: in order - emulates beats the jailbreak layer",
+   "item": {
+    "kind": "homebrew",
+    "platform": "PS5",
+    "emulates": "x",
+    "layer": "jailbreak"
+   },
+   "want": "emulators"
+  },
+  {
+   "id": "payloads-path-is-not-game-mods",
+   "pins": "F1: a file under Payloads\\ is not a game item",
+   "item": {
+    "kind": "payload",
+    "platform": "PS5",
+    "path": "Payloads/PS5/Tool/tool.elf"
+   },
+   "want": "system"
+  },
+  {
+   "id": "curated-section-wins",
+   "pins": "F1: an entry's own section beats the rule (the Linux loader is os and keeps its jailbreak warning)",
+   "item": {
+    "kind": "payload",
+    "platform": "PS5",
+    "layer": "jailbreak",
+    "section": "os"
+   },
+   "want": "os"
+  },
+  {
+   "id": "unknown-section-ignored",
+   "pins": "F1: the set is closed - a word outside it is no section; the rule decides",
+   "item": {
+    "kind": "homebrew",
+    "platform": "PS4",
+    "section": "bogus"
+   },
+   "want": "apps"
+  }
+ ],
+ "strips": [
+  {
+   "id": "ps5-tab",
+   "pins": "F3: All first, then the non-empty sections of the selected tab in F1's order, each with its count; an entry with no platform serves both tabs; another tab's items do not count",
+   "tab": "PS5",
+   "items": [
+    {
+     "id": "kstuff",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "jailbreak"
+    },
+    {
+     "id": "pldmgr",
+     "platform": null,
+     "kind": "payload",
+     "section": "jailbreak"
+    },
+    {
+     "id": "ftpsrv",
+     "platform": null,
+     "kind": "payload",
+     "section": "system"
+    },
+    {
+     "id": "shadowmountplus",
+     "platform": null,
+     "kind": "payload",
+     "section": "mounts"
+    },
+    {
+     "id": "kraken-mount",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "mounts"
+    },
+    {
+     "id": "PPSA11018",
+     "platform": "PS5",
+     "kind": "homebrew",
+     "section": "emulators"
+    },
+    {
+     "id": "vi-patch",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games"
+    },
+    {
+     "id": "ps-patch-system",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games"
+    },
+    {
+     "id": "VCFG00001",
+     "platform": "PS4",
+     "kind": "homebrew",
+     "section": "games"
+    },
+    {
+     "id": "XBOX00001",
+     "platform": "PS4",
+     "kind": "homebrew",
+     "section": "tools"
+    },
+    {
+     "id": "ATVX13001",
+     "platform": "PS4",
+     "kind": "homebrew",
+     "section": "os"
+    }
+   ],
+   "want": [
+    "all",
+    "jailbreak 2",
+    "system 1",
+    "mounts 2",
+    "emulators 1",
+    "games 2"
+   ]
+  },
+  {
+   "id": "ps4-tab",
+   "pins": "F3: the same items on the PS4 tab",
+   "tab": "PS4",
+   "items": [
+    {
+     "id": "kstuff",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "jailbreak"
+    },
+    {
+     "id": "pldmgr",
+     "platform": null,
+     "kind": "payload",
+     "section": "jailbreak"
+    },
+    {
+     "id": "ftpsrv",
+     "platform": null,
+     "kind": "payload",
+     "section": "system"
+    },
+    {
+     "id": "shadowmountplus",
+     "platform": null,
+     "kind": "payload",
+     "section": "mounts"
+    },
+    {
+     "id": "kraken-mount",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "mounts"
+    },
+    {
+     "id": "PPSA11018",
+     "platform": "PS5",
+     "kind": "homebrew",
+     "section": "emulators"
+    },
+    {
+     "id": "vi-patch",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games"
+    },
+    {
+     "id": "ps-patch-system",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games"
+    },
+    {
+     "id": "VCFG00001",
+     "platform": "PS4",
+     "kind": "homebrew",
+     "section": "games"
+    },
+    {
+     "id": "XBOX00001",
+     "platform": "PS4",
+     "kind": "homebrew",
+     "section": "tools"
+    },
+    {
+     "id": "ATVX13001",
+     "platform": "PS4",
+     "kind": "homebrew",
+     "section": "os"
+    }
+   ],
+   "want": [
+    "all",
+    "jailbreak 1",
+    "system 1",
+    "mounts 1",
+    "tools 1",
+    "os 1",
+    "games 1"
+   ]
+  },
+  {
+   "id": "rule-fills-a-missing-section",
+   "pins": "F1/F3: a row without a section is counted where section_of puts it (an older PC's catalogue)",
+   "tab": "PS5",
+   "items": [
+    {
+     "id": "an-emulator",
+     "platform": "PS5",
+     "kind": "homebrew",
+     "emulates": "x"
+    },
+    {
+     "id": "a-hen",
+     "platform": "PS5",
+     "kind": "payload",
+     "layer": "jailbreak"
+    },
+    {
+     "id": "an-app",
+     "platform": "PS5",
+     "kind": "homebrew"
+    },
+    {
+     "id": "menu",
+     "platform": "PS5",
+     "kind": "payload",
+     "path": "Game Mods/PS5/GTA 6/menu.elf"
+    }
+   ],
+   "want": [
+    "all",
+    "jailbreak 1",
+    "emulators 1",
+    "apps 1",
+    "games 1"
+   ]
+  },
+  {
+   "id": "empty-tab",
+   "pins": "F3: All alone when the tab has nothing",
+   "tab": "PS4",
+   "items": [],
+   "want": [
+    "all"
+   ]
+  }
+ ],
+ "fold": {
+  "\u00c0": "a",
+  "\u00c1": "a",
+  "\u00c2": "a",
+  "\u00c3": "a",
+  "\u00c4": "a",
+  "\u00c5": "a",
+  "\u00c6": "ae",
+  "\u00c7": "c",
+  "\u00c8": "e",
+  "\u00c9": "e",
+  "\u00ca": "e",
+  "\u00cb": "e",
+  "\u00cc": "i",
+  "\u00cd": "i",
+  "\u00ce": "i",
+  "\u00cf": "i",
+  "\u00d0": "d",
+  "\u00d1": "n",
+  "\u00d2": "o",
+  "\u00d3": "o",
+  "\u00d4": "o",
+  "\u00d5": "o",
+  "\u00d6": "o",
+  "\u00d8": "o",
+  "\u00d9": "u",
+  "\u00da": "u",
+  "\u00db": "u",
+  "\u00dc": "u",
+  "\u00dd": "y",
+  "\u00de": "th",
+  "\u00df": "ss",
+  "\u00e0": "a",
+  "\u00e1": "a",
+  "\u00e2": "a",
+  "\u00e3": "a",
+  "\u00e4": "a",
+  "\u00e5": "a",
+  "\u00e6": "ae",
+  "\u00e7": "c",
+  "\u00e8": "e",
+  "\u00e9": "e",
+  "\u00ea": "e",
+  "\u00eb": "e",
+  "\u00ec": "i",
+  "\u00ed": "i",
+  "\u00ee": "i",
+  "\u00ef": "i",
+  "\u00f0": "d",
+  "\u00f1": "n",
+  "\u00f2": "o",
+  "\u00f3": "o",
+  "\u00f4": "o",
+  "\u00f5": "o",
+  "\u00f6": "o",
+  "\u00f8": "o",
+  "\u00f9": "u",
+  "\u00fa": "u",
+  "\u00fb": "u",
+  "\u00fc": "u",
+  "\u00fd": "y",
+  "\u00fe": "th",
+  "\u00ff": "y",
+  "\u0100": "a",
+  "\u0101": "a",
+  "\u0102": "a",
+  "\u0103": "a",
+  "\u0104": "a",
+  "\u0105": "a",
+  "\u0106": "c",
+  "\u0107": "c",
+  "\u0108": "c",
+  "\u0109": "c",
+  "\u010a": "c",
+  "\u010b": "c",
+  "\u010c": "c",
+  "\u010d": "c",
+  "\u010e": "d",
+  "\u010f": "d",
+  "\u0110": "d",
+  "\u0111": "d",
+  "\u0112": "e",
+  "\u0113": "e",
+  "\u0114": "e",
+  "\u0115": "e",
+  "\u0116": "e",
+  "\u0117": "e",
+  "\u0118": "e",
+  "\u0119": "e",
+  "\u011a": "e",
+  "\u011b": "e",
+  "\u011c": "g",
+  "\u011d": "g",
+  "\u011e": "g",
+  "\u011f": "g",
+  "\u0120": "g",
+  "\u0121": "g",
+  "\u0122": "g",
+  "\u0123": "g",
+  "\u0124": "h",
+  "\u0125": "h",
+  "\u0126": "h",
+  "\u0127": "h",
+  "\u0128": "i",
+  "\u0129": "i",
+  "\u012a": "i",
+  "\u012b": "i",
+  "\u012c": "i",
+  "\u012d": "i",
+  "\u012e": "i",
+  "\u012f": "i",
+  "\u0130": "i",
+  "\u0131": "i",
+  "\u0132": "ij",
+  "\u0133": "ij",
+  "\u0134": "j",
+  "\u0135": "j",
+  "\u0136": "k",
+  "\u0137": "k",
+  "\u0138": "k",
+  "\u0139": "l",
+  "\u013a": "l",
+  "\u013b": "l",
+  "\u013c": "l",
+  "\u013d": "l",
+  "\u013e": "l",
+  "\u013f": "l",
+  "\u0140": "l",
+  "\u0141": "l",
+  "\u0142": "l",
+  "\u0143": "n",
+  "\u0144": "n",
+  "\u0145": "n",
+  "\u0146": "n",
+  "\u0147": "n",
+  "\u0148": "n",
+  "\u0149": "n",
+  "\u014a": "ng",
+  "\u014b": "ng",
+  "\u014c": "o",
+  "\u014d": "o",
+  "\u014e": "o",
+  "\u014f": "o",
+  "\u0150": "o",
+  "\u0151": "o",
+  "\u0152": "oe",
+  "\u0153": "oe",
+  "\u0154": "r",
+  "\u0155": "r",
+  "\u0156": "r",
+  "\u0157": "r",
+  "\u0158": "r",
+  "\u0159": "r",
+  "\u015a": "s",
+  "\u015b": "s",
+  "\u015c": "s",
+  "\u015d": "s",
+  "\u015e": "s",
+  "\u015f": "s",
+  "\u0160": "s",
+  "\u0161": "s",
+  "\u0162": "t",
+  "\u0163": "t",
+  "\u0164": "t",
+  "\u0165": "t",
+  "\u0166": "t",
+  "\u0167": "t",
+  "\u0168": "u",
+  "\u0169": "u",
+  "\u016a": "u",
+  "\u016b": "u",
+  "\u016c": "u",
+  "\u016d": "u",
+  "\u016e": "u",
+  "\u016f": "u",
+  "\u0170": "u",
+  "\u0171": "u",
+  "\u0172": "u",
+  "\u0173": "u",
+  "\u0174": "w",
+  "\u0175": "w",
+  "\u0176": "y",
+  "\u0177": "y",
+  "\u0178": "y",
+  "\u0179": "z",
+  "\u017a": "z",
+  "\u017b": "z",
+  "\u017c": "z",
+  "\u017d": "z",
+  "\u017e": "z",
+  "\u017f": "s"
+ },
+ "name_keys": [
+  {
+   "s": "Kstuff-NG",
+   "key": "kstuff-ng",
+   "pins": "F2: lowercase"
+  },
+  {
+   "s": "\u2605Internet Browser",
+   "key": "internet browser",
+   "pins": "F2: a leading decoration is stripped (sorts under i)"
+  },
+  {
+   "s": "\u00c5ngstr\u00f6m",
+   "key": "angstrom",
+   "pins": "F2: Latin-1 letters fold to their base"
+  },
+  {
+   "s": "\u00c9MULATEUR",
+   "key": "emulateur",
+   "pins": "F2: fold, then lowercase"
+  },
+  {
+   "s": "Stra\u00dfe",
+   "key": "strasse",
+   "pins": "F2: sharp s is ss"
+  },
+  {
+   "s": "\u00c6ther",
+   "key": "aether",
+   "pins": "F2 NAME_FOLD: AE ligature"
+  },
+  {
+   "s": "\u0152uvre",
+   "key": "oeuvre",
+   "pins": "F2 NAME_FOLD: OE ligature (Latin Extended-A)"
+  },
+  {
+   "s": "\u0141\u00f3d\u017a",
+   "key": "lodz",
+   "pins": "F2 NAME_FOLD: L with stroke, o acute, z acute"
+  },
+  {
+   "s": "\u015eI\u015eLI",
+   "key": "sisli",
+   "pins": "F2 NAME_FOLD: S cedilla"
+  },
+  {
+   "s": "\u0130stanbul",
+   "key": "istanbul",
+   "pins": "F2 NAME_FOLD: I with dot above folds BEFORE lowercase (never i + combining dot)"
+  },
+  {
+   "s": "\u0131\u0131",
+   "key": "ii",
+   "pins": "F2 NAME_FOLD: dotless i"
+  },
+  {
+   "s": "\u0132ssel",
+   "key": "ijssel",
+   "pins": "F2 NAME_FOLD: IJ ligature"
+  },
+  {
+   "s": "\u00deorn",
+   "key": "thorn",
+   "pins": "F2 NAME_FOLD: thorn"
+  },
+  {
+   "s": "\u00d0oom",
+   "key": "doom",
+   "pins": "F2 NAME_FOLD: eth"
+  },
+  {
+   "s": "\u00d8re",
+   "key": "ore",
+   "pins": "F2 NAME_FOLD: O with stroke"
+  },
+  {
+   "s": "\u017ftream",
+   "key": "stream",
+   "pins": "F2 NAME_FOLD: long s"
+  },
+  {
+   "s": "  -ps5debug-NG",
+   "key": "ps5debug-ng",
+   "pins": "F2: leading spaces and dashes stripped"
+  },
+  {
+   "s": "(beta) App",
+   "key": "beta) app",
+   "pins": "F2: only LEADING characters that are not [a-z0-9] go"
+  },
+  {
+   "s": "4K Player",
+   "key": "4k player",
+   "pins": "F2: a digit is kept at the front"
+  },
+  {
+   "s": "\u00a1Hola!",
+   "key": "hola!",
+   "pins": "F2: an inverted exclamation mark is no letter - stripped at the front"
+  },
+  {
+   "s": "_hidden",
+   "key": "hidden",
+   "pins": "F2: underscore stripped at the front"
+  },
+  {
+   "s": "",
+   "key": "",
+   "pins": "F2: empty"
+  },
+  {
+   "s": "\u2605\u2605\u2605",
+   "key": "",
+   "pins": "F2: nothing but decoration - an empty key"
+  },
+  {
+   "s": "PS4Mount PS4",
+   "key": "ps4mount ps4",
+   "pins": "F2: spaces inside stay"
+  },
+  {
+   "s": "Zone \u041c\u0438\u0440",
+   "key": "zone \u043c\u0438\u0440",
+   "pins": "F2: a letter outside the table is only lowercased"
+  },
+  {
+   "s": "\u041c\u0438\u0440",
+   "key": "",
+   "pins": "F2: a letter outside the table at the FRONT is stripped like a decoration, so a wholly non-Latin name has an empty key - and sorts after every name that has one (the ruling on F2's empty key; `sorts` empty-keys-last)"
+  },
+  {
+   "s": "Pok\u00e9mon",
+   "key": "pokemon",
+   "pins": "F2: e acute"
+  },
+  {
+   "s": "\u00d1and\u00fa",
+   "key": "nandu",
+   "pins": "F2: n tilde (the contract's own example), u acute"
+  }
+ ],
+ "sorts": [
+  {
+   "id": "case-and-accents",
+   "pins": "F2: one key on every lane; ties broken on the original string by code units (never localeCompare)",
+   "in": [
+    "zeta",
+    "\u00c9mile",
+    "emile",
+    "Alpha",
+    "alpha",
+    "\u00d6lfen",
+    "olfen",
+    "Zeta"
+   ],
+   "want": [
+    "Alpha",
+    "alpha",
+    "emile",
+    "\u00c9mile",
+    "olfen",
+    "\u00d6lfen",
+    "Zeta",
+    "zeta"
+   ]
+  },
+  {
+   "id": "decorated-and-digit-led",
+   "pins": "F2: '\u2605Internet Browser' sorts under i; digits before letters",
+   "in": [
+    "\u2605Internet Browser",
+    "Itemzflow Game Manager",
+    "4K Player",
+    "_hidden",
+    "Zebra",
+    "(beta) App"
+   ],
+   "want": [
+    "4K Player",
+    "(beta) App",
+    "_hidden",
+    "\u2605Internet Browser",
+    "Itemzflow Game Manager",
+    "Zebra"
+   ]
+  },
+  {
+   "id": "ps-names",
+   "pins": "F2: the real PS5 names, where localeCompare (which ignores spaces and dashes at its first level) disagrees with the key's code units",
+   "in": [
+    "ps5debug-NG",
+    "PS Patch System",
+    "ps5-mvfg",
+    "PS5 Bazzite Deck",
+    "PSWloader",
+    "PS4Mount",
+    "PS4Mount PS4",
+    "PSBox Cloud Gaming",
+    "PSFlyCast",
+    "PSP5",
+    "PC5"
+   ],
+   "want": [
+    "PC5",
+    "PS Patch System",
+    "PS4Mount",
+    "PS4Mount PS4",
+    "PS5 Bazzite Deck",
+    "ps5-mvfg",
+    "ps5debug-NG",
+    "PSBox Cloud Gaming",
+    "PSFlyCast",
+    "PSP5",
+    "PSWloader"
+   ]
+  },
+  {
+   "id": "same-key-three-spellings",
+   "pins": "F2: the tie-break is the original string by code units",
+   "in": [
+    "shadowmountplus",
+    "ShadowMountPlus",
+    "SHADOWMOUNTPLUS"
+   ],
+   "want": [
+    "SHADOWMOUNTPLUS",
+    "ShadowMountPlus",
+    "shadowmountplus"
+   ]
+  },
+  {
+   "id": "same-key-after-fold",
+   "pins": "F2: equal keys after the fold, then code units",
+   "in": [
+    "Pok\u00e9mon",
+    "Pokemon",
+    "POK\u00c9MON"
+   ],
+   "want": [
+    "POK\u00c9MON",
+    "Pokemon",
+    "Pok\u00e9mon"
+   ]
+  },
+  {
+   "id": "empty-keys-last",
+   "pins": "F2, the ruling on an empty key: a name with no Latin letter and no digit sorts AFTER every non-empty key, those among themselves by the original string's code units",
+   "in": [
+    "\u041c\u0438\u0440",
+    "Zelda",
+    "\u2605\u2605\u2605",
+    "\u30b2\u30fc\u30e0",
+    "4K Player",
+    "\u0410\u0440\u043a\u0430\u0434\u0430",
+    "\u2605Alpha"
+   ],
+   "want": [
+    "4K Player",
+    "\u2605Alpha",
+    "Zelda",
+    "\u0410\u0440\u043a\u0430\u0434\u0430",
+    "\u041c\u0438\u0440",
+    "\u2605\u2605\u2605",
+    "\u30b2\u30fc\u30e0"
+   ]
+  }
+ ],
+ "item_sorts": [
+  {
+   "id": "title-or-id",
+   "pins": "F2: title, else id",
+   "in": [
+    {
+     "id": "XBOX00001",
+     "title": "OneFamily"
+    },
+    {
+     "id": "ps5debug-ng"
+    },
+    {
+     "id": "leonidaloader",
+     "title": "Leonida Menu"
+    },
+    {
+     "id": "gtavi-unlockfps",
+     "title": "GTA VI FPS Unlocker"
+    },
+    {
+     "id": "vi-patch",
+     "title": "VI-Patch"
+    },
+    {
+     "id": "lpz-framegen",
+     "title": "LPZ Framegen"
+    },
+    {
+     "id": "kraken-mount",
+     "title": "Kraken Mount"
+    }
+   ],
+   "want": [
+    "gtavi-unlockfps",
+    "kraken-mount",
+    "leonidaloader",
+    "lpz-framegen",
+    "XBOX00001",
+    "ps5debug-ng",
+    "vi-patch"
+   ]
+  }
+ ],
+ "lib_sorts": [
+  {
+   "id": "library-by-name",
+   "pins": "F2: the library grid's name sort is the same key (it used localeCompare)",
+   "by": "name",
+   "in": [
+    {
+     "name": "\u014ckami HD",
+     "platform": "PS4"
+    },
+    {
+     "name": "Astro Bot",
+     "platform": "PS5"
+    },
+    {
+     "name": "\u00e9lan",
+     "platform": "PS5"
+    },
+    {
+     "name": "Zelda-like",
+     "platform": "PS4"
+    },
+    {
+     "name": "astro bot",
+     "platform": "PS4"
+    }
+   ],
+   "want": [
+    "Astro Bot",
+    "astro bot",
+    "\u00e9lan",
+    "\u014ckami HD",
+    "Zelda-like"
+   ]
+  },
+  {
+   "id": "library-by-platform",
+   "pins": "F2: the platform sort keys on platform + ' ' + the name key, ties on the original name by code units",
+   "by": "platform",
+   "in": [
+    {
+     "name": "\u014ckami HD",
+     "platform": "PS4"
+    },
+    {
+     "name": "Astro Bot",
+     "platform": "PS5"
+    },
+    {
+     "name": "\u00e9lan",
+     "platform": "PS5"
+    },
+    {
+     "name": "Zelda-like",
+     "platform": "PS4"
+    },
+    {
+     "name": "astro bot",
+     "platform": "PS4"
+    },
+    {
+     "name": "ASTRO BOT",
+     "platform": "PS5"
+    }
+   ],
+   "want": [
+    [
+     "PS4",
+     "astro bot"
+    ],
+    [
+     "PS4",
+     "\u014ckami HD"
+    ],
+    [
+     "PS4",
+     "Zelda-like"
+    ],
+    [
+     "PS5",
+     "ASTRO BOT"
+    ],
+    [
+     "PS5",
+     "Astro Bot"
+    ],
+    [
+     "PS5",
+     "\u00e9lan"
+    ]
+   ]
+  },
+  {
+   "id": "library-empty-key-last-by-name",
+   "pins": "F2, the ruling on an empty key, on the library grid",
+   "by": "name",
+   "in": [
+    {
+     "name": "\u0418\u0433\u0440\u0430",
+     "platform": "PS4"
+    },
+    {
+     "name": "Zelda-like",
+     "platform": "PS5"
+    },
+    {
+     "name": "Astro Bot",
+     "platform": "PS5"
+    }
+   ],
+   "want": [
+    "Astro Bot",
+    "Zelda-like",
+    "\u0418\u0433\u0440\u0430"
+   ]
+  },
+  {
+   "id": "library-empty-key-last-by-platform",
+   "pins": "F2, the ruling on an empty key: last among its own platform's, never after the other platform's",
+   "by": "platform",
+   "in": [
+    {
+     "name": "\u0418\u0433\u0440\u0430",
+     "platform": "PS4"
+    },
+    {
+     "name": "Astro Bot",
+     "platform": "PS5"
+    },
+    {
+     "name": "Zelda-like",
+     "platform": "PS4"
+    }
+   ],
+   "want": [
+    [
+     "PS4",
+     "Zelda-like"
+    ],
+    [
+     "PS4",
+     "\u0418\u0433\u0440\u0430"
+    ],
+    [
+     "PS5",
+     "Astro Bot"
+    ]
+   ]
+  }
+ ],
+ "games": [
+  {
+   "id": "groups-library-knows-gta",
+   "pins": "F4: Every game first, then by the game's name - the library's name wins; game items never merged",
+   "tab": "PS5",
+   "items": [
+    {
+     "id": "vi-patch",
+     "title": "VI-Patch",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Grand Theft Auto VI",
+      "title_ids": [
+       "PPSA38500"
+      ]
+     },
+     "repo": "ZiZc3/VI-Patch"
+    },
+    {
+     "id": "lpz-framegen",
+     "title": "LPZ Framegen",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Grand Theft Auto VI",
+      "title_ids": [
+       "PPSA38500"
+      ]
+     },
+     "repo": "Lilpez/LPZ-Framegen"
+    },
+    {
+     "id": "ps5-mvfg",
+     "title": "ps5-mvfg",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Grand Theft Auto VI",
+      "title_ids": [
+       "PPSA38500"
+      ]
+     },
+     "repo": "Swordpdf/ps5-mvfg"
+    },
+    {
+     "id": "gtavi-unlockfps",
+     "title": "GTA VI FPS Unlocker",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Grand Theft Auto VI",
+      "title_ids": [
+       "PPSA38500",
+       "PPSA01547",
+       "PPSA29660"
+      ]
+     },
+     "repo": "HSgod/ps5-fpsunlocker-gta6"
+    },
+    {
+     "id": "leonidaloader",
+     "title": "Leonida Menu",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Grand Theft Auto VI",
+      "title_ids": [
+       "PPSA38500",
+       "PPSA01547",
+       "PPSA29660"
+      ]
+     },
+     "repo": null
+    },
+    {
+     "id": "ps-patch-system",
+     "title": "PS Patch System",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "",
+      "title_ids": []
+     },
+     "repo": "illusionyy/ps-patch-system"
+    },
+    {
+     "id": "astro-mod",
+     "title": "Astro Mod",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Astro Bot",
+      "title_ids": [
+       "PPSA01234"
+      ]
+     },
+     "repo": "someone/astro-mod"
+    }
+   ],
+   "library": [
+    {
+     "title_id": "PPSA38500",
+     "name": "GRAND THEFT AUTO VI"
+    }
+   ],
+   "want": [
+    {
+     "group": "",
+     "name": "",
+     "items": [
+      "ps-patch-system"
+     ]
+    },
+    {
+     "group": "PPSA01234",
+     "name": "Astro Bot",
+     "items": [
+      "astro-mod"
+     ]
+    },
+    {
+     "group": "PPSA38500",
+     "name": "GRAND THEFT AUTO VI",
+     "items": [
+      "gtavi-unlockfps",
+      "leonidaloader",
+      "lpz-framegen",
+      "ps5-mvfg",
+      "vi-patch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "groups-library-names-astro-otherwise",
+   "pins": "F4: the library's name orders the groups too ('Zzz Astro' after GTA)",
+   "tab": "PS5",
+   "items": [
+    {
+     "id": "vi-patch",
+     "title": "VI-Patch",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Grand Theft Auto VI",
+      "title_ids": [
+       "PPSA38500"
+      ]
+     },
+     "repo": "ZiZc3/VI-Patch"
+    },
+    {
+     "id": "lpz-framegen",
+     "title": "LPZ Framegen",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Grand Theft Auto VI",
+      "title_ids": [
+       "PPSA38500"
+      ]
+     },
+     "repo": "Lilpez/LPZ-Framegen"
+    },
+    {
+     "id": "ps5-mvfg",
+     "title": "ps5-mvfg",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Grand Theft Auto VI",
+      "title_ids": [
+       "PPSA38500"
+      ]
+     },
+     "repo": "Swordpdf/ps5-mvfg"
+    },
+    {
+     "id": "gtavi-unlockfps",
+     "title": "GTA VI FPS Unlocker",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Grand Theft Auto VI",
+      "title_ids": [
+       "PPSA38500",
+       "PPSA01547",
+       "PPSA29660"
+      ]
+     },
+     "repo": "HSgod/ps5-fpsunlocker-gta6"
+    },
+    {
+     "id": "leonidaloader",
+     "title": "Leonida Menu",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Grand Theft Auto VI",
+      "title_ids": [
+       "PPSA38500",
+       "PPSA01547",
+       "PPSA29660"
+      ]
+     },
+     "repo": null
+    },
+    {
+     "id": "ps-patch-system",
+     "title": "PS Patch System",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "",
+      "title_ids": []
+     },
+     "repo": "illusionyy/ps-patch-system"
+    },
+    {
+     "id": "astro-mod",
+     "title": "Astro Mod",
+     "platform": "PS5",
+     "kind": "payload",
+     "section": "games",
+     "game": {
+      "name": "Astro Bot",
+      "title_ids": [
+       "PPSA01234"
+      ]
+     },
+     "repo": "someone/astro-mod"
+    }
+   ],
+   "library": [
+    {
+     "title_id": "PPSA01234",
+     "name": "Zzz Astro"
+    }
+   ],
+   "want": [
+    {
+     "group": "",
+     "name": "",
+     "items": [
+      "ps-patch-system"
+     ]
+    },
+    {
+     "group": "PPSA38500",
+     "name": "Grand Theft Auto VI",
+     "items": [
+      "gtavi-unlockfps",
+      "leonidaloader",
+      "lpz-framegen",
+      "ps5-mvfg",
+      "vi-patch"
+     ]
+    },
+    {
+     "group": "PPSA01234",
+     "name": "Zzz Astro",
+     "items": [
+      "astro-mod"
+     ]
+    }
+   ]
+  }
+ ]
+}

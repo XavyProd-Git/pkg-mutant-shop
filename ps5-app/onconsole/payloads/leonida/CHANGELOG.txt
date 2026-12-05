@@ -1,0 +1,130 @@
+Leonida Menu v0.6: changelog
+============================
+Loader 1.9, GTA VI 01.002.001, FW 11.40 / 13.42, every change since v0.5b
+
+ADDED
+-----
+ViceOnline Menu (Misc Menu)
+- Play story mode together with a friend. Create a private session (name + password); your friend joins with the session ID and the password
+- Sessions are never listed: nobody can browse or count them, and players only see each other after joining. 2 players for now
+- You see the other player's character with their model and outfit, a name tag over their head, a blip on the map and a status bar at the top (host, player, ping)
+- Chat: "Send message" opens the keyboard, the line shows as a notification on both consoles
+- Notifications when a player joins or leaves, and a session screen in your menu's colours
+- Session options: Host the world, Sync area (peds + traffic), Shared world up to (m), Friendly fire, Teleport to player, Bring player here, name tag / map blip / waypoint sharing
+- READ THE NOTE IN THE MENU: this is a test version for exploring the world with a friend, not a full online mode. Animations and other things are not fully synchronised. Please do not post bugs or ideas about it
+
+Game Mods Menu (new, main menu)
+- Radio Menu is here now (nothing in it changed)
+- TV Menu: your own channels on the televisions in the game. Put your M3U playlist at /data/leonida/tv.m3u, pick a channel in the menu, then at a TV hold L2 and go right past Weazel News to "Leonida M3U". Picture and sound play on the TV. HLS and MPEG-TS streams with H.264 video play; DASH, encrypted streams and servers that need a login do not
+- Web Broweser (phone app): a real web browser as an app in the game's phone (JavaScript, video pages). It needs the Leonida Web Server running on a PC in your network: the folder LeonidaWebServer in this zip (Windows, macOS, Linux; read its README.txt). The toggle in Game Mods Menu shows or hides the app
+
+IPL Menu (new, main menu)
+- Hidden maps you can walk in: the Joystation worlds (Street Trash III, Time Jackers, Tenebrae Lux, Bang For Your Buck 1-3) and other hidden places. The menu loads the map, takes you there and puts everything back with "Unload / back"
+- All IPLs: every switched-off map set of the game (1692) in 9 categories
+- Interiors: story interiors you can load and enter
+
+XML Community Menu (new, main menu)
+- One place for files you can share with other players by FTP: teleports, outfits, garage cars, model favorites, Object Spooner maps and vehicle builds. Every entry is its own file in /data/leonida/xml/ (see XML_COMMUNITY.md)
+
+Vehicle Menu
+- Drive in air: new "Lift car (m)" slider takes your car from the ground up to the height you pick (R1 / L1 still fine-tune). The slider switches Drive in air on and a message tells you when the road is ready
+- Spawn Options: "Aircraft spawn in the air" puts you in a plane or helicopter 400 m up with the engine running
+- Customize: the part on the car is marked with * and the list opens on it; Cross on it takes it off and puts the car's own part back (liveries and paint jobs too)
+- Paint > Game shop paints: Paint types (Pearlescent, Flake Glitter, Flip colour shift, Chrome, Brushed Metal and hidden ones), Respray colours by name, Body trim (gold, carbon) and 551 wraps and liveries for any car, Gold and Chrome first
+- Customize > Wheels: rims with the game shop's own pictures and names, rim colour, variant, paint type and size
+- Max out nearby cars: new "Max out look" list (Chrome paint, Chrome (shop), Chrome wrap, Gold wrap)
+- Garage (saved cars) is back, and cars can be saved as shareable XML files. A saved car keeps its Handling sliders and Top speed (%) too
+
+Weapon Menu
+- Inventory: "Reset owned weapons" (press twice) removes every weapon you own the way the game sells one, also the stored ones, so Ammu-Nation offers them again. For saves where every gun shows "Owned". Back up your save first
+- Inventory: "Carry every gun" and "Next carried gun"
+- Gravity gun: Launch power, Grab reach and Pull in / out with L1 / R1 (the weapon wheel stays shut while you hold something)
+- Bullets: "No explosion effects" and "No explosion camera shake" (damage, force and sound stay)
+- Crosshair style: Dot, Simple, Pistol, Shotgun, Sniper... or None for the gun you hold
+- All weapons & variants: every variant of every gun in one list with its picture
+
+Player Model Menu
+- "Favorite current model" (also for possessed peds: a model without a name asks for one and is saved as a file)
+- "Keep look, allow accessories": with Lock outfit or Soft swap your look stays and hats, glasses and vests from the game go on top
+- Outfit Changer: Reset body (your character's own body back, clothes stay)
+- Save current outfit (mission outfits too) into Outfit presets, and outfits as shareable XML files
+- Model favorites (XML), Nearby peds' outfits, Outfit presets on Object Spooner peds
+- "Use Lucia's animations" / "Use Jason's animations" for another model, and Focus on any model
+- Model Changer: animals show the game's own pictures
+
+Bodyguard Menu
+- Outfit Changer (dress guards), outfits per bodyguard or for ALL BODYGUARDS
+- Weapons and the Weapon Editor for bodyguards, consumables for bodyguards
+- "Max chase distance (m)": guards no longer run off after a fleeing target (60 m by default)
+- "Hold fire until I shoot": guards come to you and aim at whoever you aim at, and fire only when you do
+- Vehicle convoy: give your guards up to 3 cars of their own; they drive behind you and get out when you do
+
+Object Spooner Menu
+- Saved maps (XML) and Saved vehicles (XML): everything you built, saved, loaded and shared as files
+- Towing: couple the nearest trailer to your vehicle with the game's own hitch (trucks out of the box, cars get their tow bar fitted), detach it, spawn trailers, six tow-hook / tow-bar props
+
+Animations Menu
+- Playing now: animations on different peds keep playing side by side; the list shows who plays what, stop one with Cross or all at once
+- Walk style (mood): 16 ways to walk using the game's own mood system
+- Animations on a button (R3 + button) and synchronised animations with any ped
+
+World Menu
+- Ped god mode: for your partner and mission allies, for everyone nearby, or for peds you pick from a list
+- Ghost town: no traffic and no pedestrians around you while it is on. Mission and shop characters stay
+
+Misc Menu
+- Effects Menu: the 13 effect sliders of photo mode in normal gameplay (Exposure, Contrast, Saturation, Bloom...), with Reset defaults
+- Overlay Menu: FPS, frame time, CPU and GPU temperature and fan speed next to the minimap
+- ESP: snap line from Top / Centre / Bottom, distance, health bar, name and model, relation, weapon and vehicle over NPCs; "Max NPCs drawn"
+- Mission Replay: replay a finished story mission. Pick it by chapter (pictures and descriptions), press Replay twice and go to its marker on the map; some missions start with a call instead. Restore puts the story back. BACK UP YOUR SAVE FIRST: the game autosaves, and a replay can change story progress. Thanks to PhialsBasement's gta6-mission-replay research
+
+VI-Patches Menu
+- Your VI-Patches choices are saved and switched on by themselves at the next game start (Close game fix, Uncensored, Weather fix, FPS, No bloom, ...)
+- Close game fix now works: send the loader from the PS5 home screen or the title screen, so it goes in before story mode loads
+
+Settings Menu
+- Save settings saves every normal menu setting (about 180), not 25 picked ones. Old config.json files still load
+- Navigation: "Remember submenu rows" (submenus open on the row you left), "Search this page (R3)" (tap R3, type part of a row's name, the cursor jumps to it) and "Button hints"
+
+Teleport Menu
+- Saved locations: save your position with a location name and an author, teleport, delete. Every location is its own file in /data/leonida/xml/teleports/
+- A saved position inside a hidden map of the IPL Menu loads that map first instead of dropping you into the sea
+- Collectible cards show the game's own pictures
+
+CHANGED
+-------
+- The Leonida folder is tidy: settings in /data/leonida/config, your translation in /data/leonida/lang, logs in /data/leonida/logs. The loader moves your files by itself, nothing to do; a file put at the old place still works. The radio folders (music, player) did not move
+- Radio Menu moved from the main menu into Game Mods Menu
+- The menu shows 19 options at once by default (was 18). Settings -> Layout -> Max visible options changes it
+- Vehicle Menu: Stance & wheels is next to Handling. Player Model Menu is sorted into sections. Animations Menu: the Quick lists are above All animations
+- Drive on water: the road is level (no more bumps in waves) and comes up under a car that is already in the water
+- Max performance and Top speed (%) follow you into every car you get into
+- Outfit presets: separate Jason and Lucia submenus instead of one "other protagonist" section
+- Ready outfits: slow outfits get up to 30 s to load, and picking another one no longer waits for the first
+- Make personal vehicle says what it is: a map blip and a car that stays for this session, not a garage car
+- All parts (modded) tells you what it does
+- Give weapon tells you when the game refuses a weapon instead of only playing a sound
+- Remove all weapons only clears what you carry; weapons you own go back to your storage (the v0.5b note that it fixes "Owned" saves was wrong: use Reset owned weapons)
+- Weather Menu: picking weather types or cloud / wind presets very quickly no longer sends every step to the game at once
+- Free camera starts slow and speeds up while you hold the stick, and moves smoothly
+- Names in long lists load a few rows ahead: fewer blank rows while scrolling
+- The loader waits for ps5debug instead of quitting when it is not running yet
+- VI-Patches are no longer dropped after one quick close of the game (only after two in a row)
+- Outfit Changer: the Tattoo (Effect) names can be translated in language.json
+
+FIXED
+-----
+- Give all weapons no longer marks every weapon as owned in your save
+- Outfit Changer: models keep their face after a save load and after dressing bodyguards or nearby peds (Soft swap bodies too)
+- Consumables: "Spawn to ground" really drops the item
+- Object Spooner: map icons no longer stay after Delete all from far away
+- Row icons scroll smoothly with the menu
+- Nitro (fire with L3) is fitted to every car you get into while it is on, no re-toggle needed
+- VI-Patches and Close game fix were lost when the game closed
+- First person in vehicles no longer stays on in the game's own settings (also with the menu not loaded)
+- Spawn by name: no freeze
+- Stance & wheels: works on your current car and no longer breaks the wheels of cars you spawn later
+- No clip hotkey (and other hotkeys) work again
+- Radio Menu -> Options -> Volume (%) now also controls the game's own stations (in a car and on foot with headphones), not only AirPlay / Leonida Player
+- The radio no longer breaks after a car without a radio
+- AirPlay: full phone volume plays at full level (it sounded muted)
