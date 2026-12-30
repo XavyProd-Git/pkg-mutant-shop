@@ -1,0 +1,14 @@
+{
+  "name": "PKG MUTANT SHOP",
+  "short_name": "Mutant Shop",
+  "description": "Install, update and send to your PS5 and PS4 from any device on your network.",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0c0e",
+  "theme_color": "#0e0e10",
+  "icons": [
+    {"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

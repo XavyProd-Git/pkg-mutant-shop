@@ -1,0 +1,773 @@
+{
+ "items": [
+  {
+   "titleId": "LAPY20011",
+   "name": "PS5-Xplorer",
+   "description": "File manager for the PS5",
+   "category": "utility",
+   "categoryLabel": "Utility",
+   "author": "Lapy",
+   "createdAt": "2024-05-10T11:22:06.000Z",
+   "updatedAt": "2026-11-20T02:26:44.842Z",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "01.007.001",
+     "sizeLabel": "99.87 MB",
+     "pv": "PS5 SUPPORTED"
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "01.007.001",
+     "size": 104722574,
+     "sizeLabel": "99.87 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": true,
+     "date": "2026-11-20T02:26:44.769Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.05",
+     "size": 81264640,
+     "sizeLabel": "77.50 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2026-04-24T16:27:54.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.04",
+     "size": 77004800,
+     "sizeLabel": "73.44 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2025-02-24T16:33:43.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.02",
+     "size": 81461248,
+     "sizeLabel": "77.69 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2024-05-10T18:21:07.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "LAPY20009",
+   "name": "PS4-Xplorer 2.0",
+   "description": "File Manager for PS4",
+   "category": "utility",
+   "categoryLabel": "Utility",
+   "author": "Lapy",
+   "createdAt": "2024-05-10T11:22:06.000Z",
+   "updatedAt": "2026-11-20T02:21:18.441Z",
+   "consoles": [
+    "ps4"
+   ],
+   "latest": {
+    "ps4": {
+     "version": "2.10",
+     "sizeLabel": "60.88 MB",
+     "pv": "4.55+"
+    }
+   },
+   "releases": [
+    {
+     "console": "ps4",
+     "version": "2.10",
+     "size": 63832064,
+     "sizeLabel": "60.88 MB",
+     "pv": "4.55+",
+     "active": true,
+     "date": "2026-11-20T02:21:18.422Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.07",
+     "size": 63766528,
+     "sizeLabel": "60.81 MB",
+     "pv": "4.55+",
+     "active": false,
+     "date": "2026-02-12T22:21:32.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.06",
+     "size": 68288512,
+     "sizeLabel": "65.13 MB",
+     "pv": "4.55+",
+     "active": false,
+     "date": "2025-11-26T21:57:57.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.05",
+     "size": 63832064,
+     "sizeLabel": "60.88 MB",
+     "pv": "5.05+",
+     "active": false,
+     "date": "2025-06-20T17:28:37.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.04",
+     "size": 63832064,
+     "sizeLabel": "60.88 MB",
+     "pv": "5.05+",
+     "active": false,
+     "date": "2025-02-23T15:25:12.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.03",
+     "size": 68288512,
+     "sizeLabel": "65.13 MB",
+     "pv": "5.05+",
+     "active": false,
+     "date": "2024-05-10T20:04:08.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.02",
+     "size": 68419584,
+     "sizeLabel": "65.25 MB",
+     "pv": "5.05+",
+     "active": false,
+     "date": "2024-05-10T18:20:58.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "ITEM00001",
+   "name": "Itemzflow Game Manager",
+   "description": "Itemzflow is a Free and Open source PS4 home menu alternativ",
+   "category": "utility",
+   "categoryLabel": "Utility",
+   "author": "LM",
+   "createdAt": "2024-05-10T11:22:06.000Z",
+   "updatedAt": "2025-06-22T22:27:35.000Z",
+   "consoles": [
+    "ps4",
+    "ps5"
+   ],
+   "latest": {
+    "ps4": {
+     "version": "1.08",
+     "sizeLabel": "25.88 MB",
+     "pv": "5.05+ != 6.72"
+    },
+    "ps5": {
+     "version": "1.14",
+     "sizeLabel": "59.94 MB",
+     "pv": "PS5 SUPPORTED"
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "1.14",
+     "size": 62849024,
+     "sizeLabel": "59.94 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": true,
+     "date": "2025-12-22T07:41:54.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.13",
+     "size": 62849024,
+     "sizeLabel": "59.94 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2025-12-02T00:55:52.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.12",
+     "size": 62652416,
+     "sizeLabel": "59.75 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2025-09-05T01:22:08.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.11",
+     "size": 62259200,
+     "sizeLabel": "59.38 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2025-06-11T02:33:42.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.10",
+     "size": 61800448,
+     "sizeLabel": "58.94 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2025-04-28T18:11:48.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.09",
+     "size": 61734912,
+     "sizeLabel": "58.88 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2025-03-28T22:17:06.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "1.08",
+     "size": 27131904,
+     "sizeLabel": "25.88 MB",
+     "pv": "5.05+ != 6.72",
+     "active": true,
+     "date": "2026-05-31T21:59:53.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.08",
+     "size": 60293120,
+     "sizeLabel": "57.50 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2024-12-25T19:56:15.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "1.07",
+     "size": 26738688,
+     "sizeLabel": "25.50 MB",
+     "pv": "5.05+ != 6.72",
+     "active": false,
+     "date": "2025-07-02T20:44:22.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.07",
+     "size": 63700992,
+     "sizeLabel": "60.75 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2024-08-12T18:40:23.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "1.06",
+     "size": 26673152,
+     "sizeLabel": "25.44 MB",
+     "pv": "5.05+ != 6.72",
+     "active": false,
+     "date": "2024-06-28T01:49:31.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.06",
+     "size": 58851328,
+     "sizeLabel": "56.13 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2024-05-10T18:21:00.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "1.05",
+     "size": 26148864,
+     "sizeLabel": "24.94 MB",
+     "pv": "5.05+ != 6.72",
+     "active": false,
+     "date": "2024-06-13T18:04:17.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "1.04",
+     "size": 25952256,
+     "sizeLabel": "24.75 MB",
+     "pv": "5.05+ != 6.72",
+     "active": false,
+     "date": "2024-05-10T18:39:38.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00001",
+   "name": "Edge active",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {},
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "2.2",
+     "size": 3000,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-03T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "2.1",
+     "size": 2100,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-02T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.9",
+     "size": 1900,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00002",
+   "name": "Edge highest",
+   "consoles": [
+    "ps5"
+   ],
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "1.2",
+     "size": 1200,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.10",
+     "size": 1100,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-02T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.9",
+     "size": 1900,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-03T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00003",
+   "name": "Edge alias",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "latest",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "latest",
+     "size": 500,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00004",
+   "name": "Edge value",
+   "consoles": [
+    "ps4",
+    "ps5"
+   ],
+   "latest": {
+    "ps4": {
+     "version": "9.9",
+     "sizeLabel": "",
+     "pv": "ps5"
+    },
+    "ps5": {
+     "version": "3.0",
+     "sizeLabel": "",
+     "pv": "PS5 SUPPORTED"
+    }
+   },
+   "releases": [
+    {
+     "console": "ps4",
+     "version": "9.9",
+     "size": 990,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "2.9",
+     "size": 2999,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2025-12-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "3.0",
+     "size": 3333,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-02T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00005",
+   "name": "Edge rows",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "4.0",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "4.0",
+     "size": 4444,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2025-12-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "4.0",
+     "size": 4040,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-02T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00006",
+   "name": "Edge text",
+   "description": "closes with } and says \"{\" too",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "5.0",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "5.0",
+     "size": 5050,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-02T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00007",
+   "name": "Edge twice, the PS4 one",
+   "consoles": [
+    "ps4"
+   ],
+   "latest": {
+    "ps4": {
+     "version": "6.0",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps4",
+     "version": "6.0",
+     "size": 6060,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-02T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00007",
+   "name": "Edge twice, the PS5 one",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "7.0",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "7.0",
+     "size": 7070,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-02T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00007",
+   "name": "Edge twice, a later one",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "8.0",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "8.0",
+     "size": 8080,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-02T00:00:00.000Z"
+    }
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "value": "dev menu",
+   "label": "Dev Menu"
+  },
+  {
+   "value": "emulator",
+   "label": "Emulator"
+  }
+ ],
+ "_source": "trimmed from https://pkg-zone.com/api/v1/catalog (read 2026-12-01) - LAPY20011, LAPY20009 and ITEM00001 as published; EDGE00001-EDGE00007 are made up",
+ "_README": [
+  "PKG-ZONE'S OWN JSON CATALOGUE, AS THE LANES READ IT (CONTRACT E7.5, Tests E 7). The PC",
+  "  (payloads.direct_latest for an entry with source_api \"pkg-zone\"), the page and both consoles",
+  "  (server.c direct_latest -> github_lane.h) serve THIS FILE as the body of",
+  "  https://pkg-zone.com/api/v1/catalog. `items` is first in the file on purpose: the consoles find",
+  "  the array by its key's first occurrence in the text.",
+  "items: LAPY20011, LAPY20009 and ITEM00001 as https://pkg-zone.com/api/v1/catalog published them",
+  "  (read 2026-12-01, saved in the 4.0.0 inventory), in the catalogue's own order; user, cover and",
+  "  gallery left out, a description cut to its first 60 characters. LAPY20011 (PS5-only, listed",
+  "  just before LAPY20009) is the real neighbour: an entry chosen by anything but its exact title",
+  "  id answers its PS5 build for LAPY20009. EDGE00001-EDGE00007 are made up, the first six copied verbatim from",
+  "  tools/fixtures/pkgzone_catalog_c.json (the corner cases of the console's reader).",
+  "_cases: what a lane answers for each (title id, console), the download `pattern` the catalogue",
+  "  entry is keyed by: version (latest.<console>.version, else the console's active release, else",
+  "  its highest by the version rule), size (THAT release's own `size`; 0 when there is none), the",
+  "  download address, and `error` - the console's sentence when there is no version (\"\" when",
+  "  there is one). A PC or page lane may word its own error; version / size / url are equal on",
+  "  every lane.",
+  "",
+  "PERTURBED:",
+  "# PERTURBED: (a copy of ps5-app/onconsole/server.c, PMS_RELEASE_ASSETS_SERVER_C) the entry matched by a 7-character title-id prefix (`!strcasecmp(t, id)` -> `!strncasecmp(t, id, 7)`) -> xplorer-no-ps5 (LAPY20011's PS5 build answered for LAPY20009), xplorer-ps4, edge-highest, edge-alias, edge-value, edge-rows",
+  "# CHECKED (the same run unperturbed): all 12 _cases and the console's 16 cases pass on server.c's direct_latest over this file."
+ ],
+ "_cases": [
+  {
+   "id": "item-ps5",
+   "pins": "E7.5: the entry by title id and console - latest.ps5, that release's size, the /download/<console>/<ID>/<version> address",
+   "title_id": "ITEM00001",
+   "console": "ps5",
+   "pattern": "/download/ps5/ITEM00001/",
+   "version": "1.14",
+   "size": 62849024,
+   "url": "https://pkg-zone.com/download/ps5/ITEM00001/1.14",
+   "error": ""
+  },
+  {
+   "id": "item-ps4",
+   "pins": "E7.5: the PS4 build of the same entry is its own (1.08, its own size)",
+   "title_id": "ITEM00001",
+   "console": "ps4",
+   "pattern": "/download/ps4/ITEM00001/",
+   "version": "1.08",
+   "size": 27131904,
+   "url": "https://pkg-zone.com/download/ps4/ITEM00001/1.08",
+   "error": ""
+  },
+  {
+   "id": "xplorer-ps4",
+   "pins": "E7.5 / E4 LAPY20009 note_source: pkg-zone publishes 2.10",
+   "title_id": "LAPY20009",
+   "console": "ps4",
+   "pattern": "/download/ps4/LAPY20009/",
+   "version": "2.10",
+   "size": 63832064,
+   "url": "https://pkg-zone.com/download/ps4/LAPY20009/2.10",
+   "error": ""
+  },
+  {
+   "id": "xplorer-no-ps5",
+   "pins": "E7.5: LAPY20009 has no PS5 build - never its neighbour LAPY20011's (a PS5 build listed just before it)",
+   "title_id": "LAPY20009",
+   "console": "ps5",
+   "pattern": "/download/ps5/LAPY20009/",
+   "version": "",
+   "size": 0,
+   "url": "",
+   "error": "that catalogue lists no version of this download for this console"
+  },
+  {
+   "id": "xplorer5-ps5",
+   "pins": "E7.5: the neighbour itself - a version with three parts",
+   "title_id": "LAPY20011",
+   "console": "ps5",
+   "pattern": "/download/ps5/LAPY20011/",
+   "version": "01.007.001",
+   "size": 104722574,
+   "url": "https://pkg-zone.com/download/ps5/LAPY20011/01.007.001",
+   "error": ""
+  },
+  {
+   "id": "not-listed",
+   "pins": "E7.5: an id the catalogue does not list",
+   "title_id": "NOPE00001",
+   "console": "ps5",
+   "pattern": "/download/ps5/NOPE00001/",
+   "version": "",
+   "size": 0,
+   "url": "",
+   "error": "that catalogue does not list this download"
+  },
+  {
+   "id": "edge-active",
+   "pins": "no latest for this console - its ACTIVE release, not the highest",
+   "title_id": "EDGE00001",
+   "console": "ps5",
+   "pattern": "/download/ps5/EDGE00001/",
+   "version": "2.1",
+   "size": 2100,
+   "url": "https://pkg-zone.com/download/ps5/EDGE00001/2.1",
+   "error": ""
+  },
+  {
+   "id": "edge-highest",
+   "pins": "no latest and nothing active - the highest by number (1.10 over 1.9)",
+   "title_id": "EDGE00002",
+   "console": "ps5",
+   "pattern": "/download/ps5/EDGE00002/",
+   "version": "1.10",
+   "size": 1100,
+   "url": "https://pkg-zone.com/download/ps5/EDGE00002/1.10",
+   "error": ""
+  },
+  {
+   "id": "edge-alias",
+   "pins": "a latest that is the alias \"latest\" is no version",
+   "title_id": "EDGE00003",
+   "console": "ps5",
+   "pattern": "/download/ps5/EDGE00003/",
+   "version": "",
+   "size": 0,
+   "url": "",
+   "error": "that catalogue lists no version of this download for this console"
+  },
+  {
+   "id": "edge-value",
+   "pins": "\"ps5\" as a VALUE before the ps5 key is not the key; two rows of 3.0 - the ACTIVE row's size",
+   "title_id": "EDGE00004",
+   "console": "ps5",
+   "pattern": "/download/ps5/EDGE00004/",
+   "version": "3.0",
+   "size": 3333,
+   "url": "https://pkg-zone.com/download/ps5/EDGE00004/3.0",
+   "error": ""
+  },
+  {
+   "id": "edge-rows",
+   "pins": "two rows of one version - the ACTIVE row's size, whichever is listed first",
+   "title_id": "EDGE00005",
+   "console": "ps5",
+   "pattern": "/download/ps5/EDGE00005/",
+   "version": "4.0",
+   "size": 4040,
+   "url": "https://pkg-zone.com/download/ps5/EDGE00005/4.0",
+   "error": ""
+  },
+  {
+   "id": "edge-text",
+   "pins": "a brace or a quote inside a string is text, not where the entry ends",
+   "title_id": "EDGE00006",
+   "console": "ps5",
+   "pattern": "/download/ps5/EDGE00006/",
+   "version": "5.0",
+   "size": 5050,
+   "url": "https://pkg-zone.com/download/ps5/EDGE00006/5.0",
+   "error": ""
+  },
+  {
+   "id": "edge-twice-ps5",
+   "pins": "two entries with one id: the first has no build for this console, so the next one that has answers",
+   "title_id": "EDGE00007",
+   "console": "ps5",
+   "pattern": "/download/ps5/EDGE00007/",
+   "version": "7.0",
+   "size": 7070,
+   "url": "https://pkg-zone.com/download/ps5/EDGE00007/7.0",
+   "error": ""
+  },
+  {
+   "id": "edge-twice-ps4",
+   "pins": "...and the first of them for the console it has a build for",
+   "title_id": "EDGE00007",
+   "console": "ps4",
+   "pattern": "/download/ps4/EDGE00007/",
+   "version": "6.0",
+   "size": 6060,
+   "url": "https://pkg-zone.com/download/ps4/EDGE00007/6.0",
+   "error": ""
+  }
+ ]
+}

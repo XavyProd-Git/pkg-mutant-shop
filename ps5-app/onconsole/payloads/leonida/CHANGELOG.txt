@@ -1,0 +1,42 @@
+Leonida Menu v0.7.1
+===================
+GTA VI 01.002.001 on PS5. Changes since v0.7.
+
+LUA AND LUAU PLUGINS
+--------------------
+- Open Plugin Loader Menu > Lua/Luau Plugins Menu to manage story mode mods.
+- Start, stop or reload individual scripts without restarting GTA VI. Choose Stop all scripts to turn off every active mod at once.
+- Run up to 16 scripts at once. They share a limit of 72 HUD drawing commands per frame.
+- Mods can draw custom panels, show game button icons, display PNG images and place map markers.
+
+LEONIDA SDK 0.1.0 PUBLIC BETA
+-----------------------------
+- Create a mod in your browser with offline SDK Studio. Start with Hello HUD or customize Base Menu in Luau.
+- Base Menu includes submenus, smooth scrolling, toggles, sliders and a button guide. Adjust the colors, size, position, opacity and scroll speed.
+- Get Studio, the API reference and 21 examples separately at https://github.com/xS3Cx/Leonida-SDK-PS5
+
+MENU AND APPEARANCE
+-------------------
+- The new Leonida theme plays an intro the first time you open it, then loops the animated header and footer. Choose Leonida Old for the previous look.
+- Menu hue changes the colors of the panel, controls, header and footer together.
+- Submenus expand and collapse smoothly. Button hints can appear under the menu or at the bottom of the screen, or you can turn them off.
+- Vehicle parts, models, outfits and locations show their names as you browse instead of temporary dots.
+
+GAMEPLAY
+--------
+- Hunger & thirst adds two bars alongside the game's status indicators. Set separate timers, food and drink recovery, warnings and damage when empty.
+- Spawn up to 50 bodyguards, randomize their appearance and dismiss one guard without removing the others. Clones are still limited to eight.
+- Raise the zombie limit to 48 and choose the spawn speed and difficulty, including Horde and Nightmare.
+- Station in every car tunes each vehicle to your favorite station when you get in. You can still change it manually.
+- Teleport with attached trailers. The vehicle spawner also prepares selected models while you browse.
+- Give as pickup places the selected weapon on the ground in front of you.
+- Removed Give all weapons after reports that it could block early story progress. Back up your save before changing your inventory.
+
+FIXES
+-----
+- Reset body restores the character's original build. Infinite stamina now works during gym activities.
+- In view and Possess follow the camera when choosing a pedestrian.
+- Changing the size or type of a looping exhaust effect no longer leaves old effects running.
+- Increased the memory available for translated text from 128 KB to 512 KB. The updated language.json contains 4,240 translatable entries.
+- Fixed the Christmas theme when opening the menu and restored missing controller icons in button hints.
+- VI2GETHER player dots move more smoothly on the minimap.

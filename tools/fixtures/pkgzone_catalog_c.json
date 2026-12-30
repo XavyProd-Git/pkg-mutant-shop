@@ -1,0 +1,826 @@
+{
+ "_source": "trimmed from https://pkg-zone.com/api/v1/catalog (read 2026-12-01): ITEM00001 and LAPY20009 as published, descriptions shortened; the EDGE entries (and the neighbour beside EDGE00009) are made up for the reader's corner cases",
+ "items": [
+  {
+   "titleId": "ITEM00001",
+   "name": "Itemzflow Game Manager",
+   "description": "Itemzflow is a Free and Open source PS4 home menu alternativ",
+   "category": "utility",
+   "categoryLabel": "Utility",
+   "author": "LM",
+   "createdAt": "2024-05-10T11:22:06.000Z",
+   "updatedAt": "2025-06-22T22:27:35.000Z",
+   "consoles": [
+    "ps4",
+    "ps5"
+   ],
+   "latest": {
+    "ps4": {
+     "version": "1.08",
+     "sizeLabel": "25.88 MB",
+     "pv": "5.05+ != 6.72"
+    },
+    "ps5": {
+     "version": "1.14",
+     "sizeLabel": "59.94 MB",
+     "pv": "PS5 SUPPORTED"
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "1.14",
+     "size": 62849024,
+     "sizeLabel": "59.94 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": true,
+     "date": "2025-12-22T07:41:54.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.13",
+     "size": 62849024,
+     "sizeLabel": "59.94 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2025-12-02T00:55:52.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.12",
+     "size": 62652416,
+     "sizeLabel": "59.75 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2025-09-05T01:22:08.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.11",
+     "size": 62259200,
+     "sizeLabel": "59.38 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2025-06-11T02:33:42.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.10",
+     "size": 61800448,
+     "sizeLabel": "58.94 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2025-04-28T18:11:48.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.09",
+     "size": 61734912,
+     "sizeLabel": "58.88 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2025-03-28T22:17:06.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "1.08",
+     "size": 27131904,
+     "sizeLabel": "25.88 MB",
+     "pv": "5.05+ != 6.72",
+     "active": true,
+     "date": "2026-05-31T21:59:53.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.08",
+     "size": 60293120,
+     "sizeLabel": "57.50 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2024-12-25T19:56:15.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "1.07",
+     "size": 26738688,
+     "sizeLabel": "25.50 MB",
+     "pv": "5.05+ != 6.72",
+     "active": false,
+     "date": "2025-07-02T20:44:22.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.07",
+     "size": 63700992,
+     "sizeLabel": "60.75 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2024-08-12T18:40:23.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "1.06",
+     "size": 26673152,
+     "sizeLabel": "25.44 MB",
+     "pv": "5.05+ != 6.72",
+     "active": false,
+     "date": "2024-06-28T01:49:31.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.06",
+     "size": 58851328,
+     "sizeLabel": "56.13 MB",
+     "pv": "PS5 SUPPORTED",
+     "active": false,
+     "date": "2024-05-10T18:21:00.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "1.05",
+     "size": 26148864,
+     "sizeLabel": "24.94 MB",
+     "pv": "5.05+ != 6.72",
+     "active": false,
+     "date": "2024-06-13T18:04:17.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "1.04",
+     "size": 25952256,
+     "sizeLabel": "24.75 MB",
+     "pv": "5.05+ != 6.72",
+     "active": false,
+     "date": "2024-05-10T18:39:38.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "LAPY20009",
+   "name": "PS4-Xplorer 2.0",
+   "description": "File Manager for PS4",
+   "category": "utility",
+   "categoryLabel": "Utility",
+   "author": "Lapy",
+   "createdAt": "2024-05-10T11:22:06.000Z",
+   "updatedAt": "2026-11-20T02:21:18.441Z",
+   "consoles": [
+    "ps4"
+   ],
+   "latest": {
+    "ps4": {
+     "version": "2.10",
+     "sizeLabel": "60.88 MB",
+     "pv": "4.55+"
+    }
+   },
+   "releases": [
+    {
+     "console": "ps4",
+     "version": "2.10",
+     "size": 63832064,
+     "sizeLabel": "60.88 MB",
+     "pv": "4.55+",
+     "active": true,
+     "date": "2026-11-20T02:21:18.422Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.07",
+     "size": 63766528,
+     "sizeLabel": "60.81 MB",
+     "pv": "4.55+",
+     "active": false,
+     "date": "2026-02-12T22:21:32.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.06",
+     "size": 68288512,
+     "sizeLabel": "65.13 MB",
+     "pv": "4.55+",
+     "active": false,
+     "date": "2025-11-26T21:57:57.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.05",
+     "size": 63832064,
+     "sizeLabel": "60.88 MB",
+     "pv": "5.05+",
+     "active": false,
+     "date": "2025-06-20T17:28:37.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.04",
+     "size": 63832064,
+     "sizeLabel": "60.88 MB",
+     "pv": "5.05+",
+     "active": false,
+     "date": "2025-02-23T15:25:12.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.03",
+     "size": 68288512,
+     "sizeLabel": "65.13 MB",
+     "pv": "5.05+",
+     "active": false,
+     "date": "2024-05-10T20:04:08.000Z"
+    },
+    {
+     "console": "ps4",
+     "version": "2.02",
+     "size": 68419584,
+     "sizeLabel": "65.25 MB",
+     "pv": "5.05+",
+     "active": false,
+     "date": "2024-05-10T18:20:58.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00001",
+   "name": "Edge active",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {},
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "2.2",
+     "size": 3000,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-03T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "2.1",
+     "size": 2100,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-02T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.9",
+     "size": 1900,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00002",
+   "name": "Edge highest",
+   "consoles": [
+    "ps5"
+   ],
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "1.2",
+     "size": 1200,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.10",
+     "size": 1100,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-02T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.9",
+     "size": 1900,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-03T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00003",
+   "name": "Edge alias",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "latest",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "latest",
+     "size": 500,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00004",
+   "name": "Edge value",
+   "consoles": [
+    "ps4",
+    "ps5"
+   ],
+   "latest": {
+    "ps4": {
+     "version": "9.9",
+     "sizeLabel": "",
+     "pv": "ps5"
+    },
+    "ps5": {
+     "version": "3.0",
+     "sizeLabel": "",
+     "pv": "PS5 SUPPORTED"
+    }
+   },
+   "releases": [
+    {
+     "console": "ps4",
+     "version": "9.9",
+     "size": 990,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "2.9",
+     "size": 2999,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2025-12-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "3.0",
+     "size": 3333,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-02T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00005",
+   "name": "Edge rows",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "4.0",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "4.0",
+     "size": 4444,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2025-12-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "4.0",
+     "size": 4040,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-02T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00006",
+   "name": "Edge text",
+   "description": "closes with } and says \"{\" too",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "5.0",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "5.0",
+     "size": 5050,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-02T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00007",
+   "name": "Edge nested version",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {},
+   "releases": [
+    {
+     "requires": {
+      "version": "9.60",
+      "active": true,
+      "size": 960
+     },
+     "console": "ps5",
+     "version": "1.2",
+     "size": 1200,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.1",
+     "size": 1100,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00008",
+   "name": "Edge nested latest",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "firmware": {
+      "version": "9.60"
+     },
+     "version": "1.3",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "1.3",
+     "size": 1300,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "related": [
+    {
+     "titleId": "EDGE00009",
+     "name": "Edge related"
+    }
+   ],
+   "titleId": "OTHR00009",
+   "name": "Edge neighbour",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "6.6",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "6.6",
+     "size": 6600,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00009",
+   "name": "Edge related",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "1.4",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "1.4",
+     "size": 1400,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00010",
+   "name": "Edge twice, the PS4's",
+   "consoles": [
+    "ps4"
+   ],
+   "latest": {
+    "ps4": {
+     "version": "5.0",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps4",
+     "version": "5.0",
+     "size": 5000,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00010",
+   "name": "Edge twice, the PS5's",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "1.5",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "1.5",
+     "size": 1500,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00011",
+   "name": "Edge size with an exponent",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "1.6",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "1.6",
+     "size": 1e9,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00012",
+   "name": "Edge size with a point",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "1.7",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "1.7",
+     "size": 62849024.0,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00013",
+   "name": "Edge size no file has",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "1.8",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "1.8",
+     "size": 99999999999999999999999,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00014",
+   "name": "Edge latest as a flag",
+   "consoles": [
+    "ps5"
+   ],
+   "releases": [
+    {
+     "latest": true,
+     "console": "ps5",
+     "version": "1.9",
+     "size": 1900,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.0",
+     "size": 1000,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ],
+   "latest": {
+    "ps5": {
+     "version": "1.9",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   }
+  },
+  {
+   "titleId": "EDGE00015",
+   "name": "Edge value beside the key",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "newest": "ps5",
+    "ps5": {
+     "version": "2.5",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "2.4",
+     "size": 2400,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "2.5",
+     "size": 2500,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-02T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00016",
+   "name": "Edge twice, the first one's latest an alias",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {
+    "ps5": {
+     "version": "latest",
+     "sizeLabel": "",
+     "pv": ""
+    }
+   },
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "9.9",
+     "size": 9900,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "titleId": "EDGE00016",
+   "name": "Edge twice, the one with a build",
+   "consoles": [
+    "ps5"
+   ],
+   "latest": {},
+   "releases": [
+    {
+     "console": "ps5",
+     "version": "1.4",
+     "size": 1400,
+     "sizeLabel": "",
+     "pv": "",
+     "active": false,
+     "date": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "console": "ps5",
+     "version": "1.5",
+     "size": 1500,
+     "sizeLabel": "",
+     "pv": "",
+     "active": true,
+     "date": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "value": "dev menu",
+   "label": "Dev Menu"
+  },
+  {
+   "value": "emulator",
+   "label": "Emulator"
+  }
+ ]
+}
